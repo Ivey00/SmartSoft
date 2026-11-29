@@ -1,0 +1,35 @@
+{
+  "validation": {
+    "dataset_id": "SYNTHETIC-co",
+    "target_unit": "synthetic units",
+    "status": "COMPLETE",
+    "total_samples": 96,
+    "valid_pairs": 96,
+    "excluded_samples": 0,
+    "prediction_coverage": 1.0,
+    "valid_pair_coverage": 1.0,
+    "invalid_prediction_indices": [],
+    "invalid_actual_indices": [],
+    "metrics": {
+      "mae": 0.1256006712319942,
+      "mse": 0.02343686616266524,
+      "rmse": 0.15309103880588582,
+      "nrmse": 0.0255151731343143,
+      "r2": 0.9947918075194078,
+      "pearson_r": 0.9973963796552757,
+      "mean_bias_error": 0.004586062249569293,
+      "median_absolute_error": 0.10445519146248916,
+      "maximum_absolute_error": 0.428329520174092
+    },
+    "undefined": {},
+    "residual_definition": "actual - predicted; positive mean bias means underprediction",
+    "normalization": {
+      "method": "all_finite_actual_target_range",
+      "denominator": 6.0,
+      "unit": "synthetic units",
+      "nrmse_is_percentage": false
+    },
+    "sample_alignment_sha256": "c66cbd58fcd369c2b7c4ef4055ba424b2e4cbcbb032bbb1c3b0457b9f3bb054d",
+    "actual_values_sha256": "3bf18b25657a7af0e220e0d550e0839e03de7e19c5c3da488685909ff3c90dc9"
+  }
+}
