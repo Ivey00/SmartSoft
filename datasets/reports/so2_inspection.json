@@ -1,0 +1,446 @@
+{
+  "dataset_id": "so2",
+  "display_name": "D3 - SO2",
+  "source": "Beijing PRSA",
+  "source_path": "datasets",
+  "loading_status": "success",
+  "inspection_environment": {
+    "python": "3.13.18",
+    "pandas": "3.1.1"
+  },
+  "shape": [
+    420768,
+    14
+  ],
+  "number_of_observations": 420768,
+  "feature_count": 11,
+  "feature_columns": [
+    "PM2.5",
+    "PM10",
+    "NO2",
+    "CO",
+    "O3",
+    "TEMP",
+    "PRES",
+    "DEWP",
+    "RAIN",
+    "wd",
+    "WSPM"
+  ],
+  "column_names": [
+    "timestamp",
+    "station",
+    "PM2.5",
+    "PM10",
+    "NO2",
+    "CO",
+    "O3",
+    "TEMP",
+    "PRES",
+    "DEWP",
+    "RAIN",
+    "wd",
+    "WSPM",
+    "SO2"
+  ],
+  "data_types": {
+    "timestamp": "datetime64[us]",
+    "station": "str",
+    "PM2.5": "float64",
+    "PM10": "float64",
+    "NO2": "float64",
+    "CO": "float64",
+    "O3": "float64",
+    "TEMP": "float64",
+    "PRES": "float64",
+    "DEWP": "float64",
+    "RAIN": "float64",
+    "wd": "str",
+    "WSPM": "float64",
+    "SO2": "float64"
+  },
+  "target": "SO2",
+  "target_unit": "µg/m³",
+  "missing_value_markers": [
+    "NA",
+    ""
+  ],
+  "missing_values": {
+    "timestamp": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "station": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "PM2.5": {
+      "count": 8739,
+      "percentage": 2.0769164955509924
+    },
+    "PM10": {
+      "count": 6449,
+      "percentage": 1.5326735873450452
+    },
+    "NO2": {
+      "count": 12116,
+      "percentage": 2.8794965396608108
+    },
+    "CO": {
+      "count": 20701,
+      "percentage": 4.9198132937866
+    },
+    "O3": {
+      "count": 13277,
+      "percentage": 3.1554205643014677
+    },
+    "TEMP": {
+      "count": 398,
+      "percentage": 0.09458894212487641
+    },
+    "PRES": {
+      "count": 393,
+      "percentage": 0.09340063883185033
+    },
+    "DEWP": {
+      "count": 403,
+      "percentage": 0.0957772454179025
+    },
+    "RAIN": {
+      "count": 390,
+      "percentage": 0.09268765685603468
+    },
+    "wd": {
+      "count": 1822,
+      "percentage": 0.4330177199787056
+    },
+    "WSPM": {
+      "count": 318,
+      "percentage": 0.07557608943645905
+    },
+    "SO2": {
+      "count": 9021,
+      "percentage": 2.143936801277664
+    }
+  },
+  "invalid_minus_200_counts": {
+    "timestamp": 0,
+    "station": 0,
+    "PM2.5": 0,
+    "PM10": 0,
+    "NO2": 0,
+    "CO": 0,
+    "O3": 0,
+    "TEMP": 0,
+    "PRES": 0,
+    "DEWP": 0,
+    "RAIN": 0,
+    "wd": 0,
+    "WSPM": 0,
+    "SO2": 0
+  },
+  "missing_target_count": 9021,
+  "missing_target_percentage": 2.143936801277664,
+  "missing_target_definition": "NaN",
+  "duplicate_rows": 0,
+  "duplicate_timestamps_within_station": 0,
+  "timestamp_range": {
+    "start": "2013-03-01T00:00:00",
+    "end": "2017-02-28T23:00:00"
+  },
+  "sampling_frequency": "1h",
+  "temporal_gap_count": 0,
+  "missing_hourly_observations": 0,
+  "number_of_stations": 12,
+  "observations_per_station": {
+    "Aotizhongxin": 35064,
+    "Changping": 35064,
+    "Dingling": 35064,
+    "Dongsi": 35064,
+    "Guanyuan": 35064,
+    "Gucheng": 35064,
+    "Huairou": 35064,
+    "Nongzhanguan": 35064,
+    "Shunyi": 35064,
+    "Tiantan": 35064,
+    "Wanliu": 35064,
+    "Wanshouxigong": 35064
+  },
+  "time_series": {
+    "Aotizhongxin": {
+      "observations": 35064,
+      "timestamp_start": "2013-03-01T00:00:00",
+      "timestamp_end": "2017-02-28T23:00:00",
+      "duplicate_timestamps": 0,
+      "observed_interval_counts": {
+        "0 days 01:00:00": 35063
+      },
+      "non_hourly_interval_count": 0,
+      "gaps": []
+    },
+    "Changping": {
+      "observations": 35064,
+      "timestamp_start": "2013-03-01T00:00:00",
+      "timestamp_end": "2017-02-28T23:00:00",
+      "duplicate_timestamps": 0,
+      "observed_interval_counts": {
+        "0 days 01:00:00": 35063
+      },
+      "non_hourly_interval_count": 0,
+      "gaps": []
+    },
+    "Dingling": {
+      "observations": 35064,
+      "timestamp_start": "2013-03-01T00:00:00",
+      "timestamp_end": "2017-02-28T23:00:00",
+      "duplicate_timestamps": 0,
+      "observed_interval_counts": {
+        "0 days 01:00:00": 35063
+      },
+      "non_hourly_interval_count": 0,
+      "gaps": []
+    },
+    "Dongsi": {
+      "observations": 35064,
+      "timestamp_start": "2013-03-01T00:00:00",
+      "timestamp_end": "2017-02-28T23:00:00",
+      "duplicate_timestamps": 0,
+      "observed_interval_counts": {
+        "0 days 01:00:00": 35063
+      },
+      "non_hourly_interval_count": 0,
+      "gaps": []
+    },
+    "Guanyuan": {
+      "observations": 35064,
+      "timestamp_start": "2013-03-01T00:00:00",
+      "timestamp_end": "2017-02-28T23:00:00",
+      "duplicate_timestamps": 0,
+      "observed_interval_counts": {
+        "0 days 01:00:00": 35063
+      },
+      "non_hourly_interval_count": 0,
+      "gaps": []
+    },
+    "Gucheng": {
+      "observations": 35064,
+      "timestamp_start": "2013-03-01T00:00:00",
+      "timestamp_end": "2017-02-28T23:00:00",
+      "duplicate_timestamps": 0,
+      "observed_interval_counts": {
+        "0 days 01:00:00": 35063
+      },
+      "non_hourly_interval_count": 0,
+      "gaps": []
+    },
+    "Huairou": {
+      "observations": 35064,
+      "timestamp_start": "2013-03-01T00:00:00",
+      "timestamp_end": "2017-02-28T23:00:00",
+      "duplicate_timestamps": 0,
+      "observed_interval_counts": {
+        "0 days 01:00:00": 35063
+      },
+      "non_hourly_interval_count": 0,
+      "gaps": []
+    },
+    "Nongzhanguan": {
+      "observations": 35064,
+      "timestamp_start": "2013-03-01T00:00:00",
+      "timestamp_end": "2017-02-28T23:00:00",
+      "duplicate_timestamps": 0,
+      "observed_interval_counts": {
+        "0 days 01:00:00": 35063
+      },
+      "non_hourly_interval_count": 0,
+      "gaps": []
+    },
+    "Shunyi": {
+      "observations": 35064,
+      "timestamp_start": "2013-03-01T00:00:00",
+      "timestamp_end": "2017-02-28T23:00:00",
+      "duplicate_timestamps": 0,
+      "observed_interval_counts": {
+        "0 days 01:00:00": 35063
+      },
+      "non_hourly_interval_count": 0,
+      "gaps": []
+    },
+    "Tiantan": {
+      "observations": 35064,
+      "timestamp_start": "2013-03-01T00:00:00",
+      "timestamp_end": "2017-02-28T23:00:00",
+      "duplicate_timestamps": 0,
+      "observed_interval_counts": {
+        "0 days 01:00:00": 35063
+      },
+      "non_hourly_interval_count": 0,
+      "gaps": []
+    },
+    "Wanliu": {
+      "observations": 35064,
+      "timestamp_start": "2013-03-01T00:00:00",
+      "timestamp_end": "2017-02-28T23:00:00",
+      "duplicate_timestamps": 0,
+      "observed_interval_counts": {
+        "0 days 01:00:00": 35063
+      },
+      "non_hourly_interval_count": 0,
+      "gaps": []
+    },
+    "Wanshouxigong": {
+      "observations": 35064,
+      "timestamp_start": "2013-03-01T00:00:00",
+      "timestamp_end": "2017-02-28T23:00:00",
+      "duplicate_timestamps": 0,
+      "observed_interval_counts": {
+        "0 days 01:00:00": 35063
+      },
+      "non_hourly_interval_count": 0,
+      "gaps": []
+    }
+  },
+  "numerical_descriptive_statistics": {
+    "PM2.5": {
+      "count": 412029.0,
+      "mean": 79.79342813248581,
+      "std": 80.82239126019613,
+      "min": 2.0,
+      "25%": 20.0,
+      "50%": 55.0,
+      "75%": 111.0,
+      "max": 999.0
+    },
+    "PM10": {
+      "count": 414319.0,
+      "mean": 104.60261754831421,
+      "std": 91.77242556561536,
+      "min": 2.0,
+      "25%": 36.0,
+      "50%": 82.0,
+      "75%": 145.0,
+      "max": 999.0
+    },
+    "NO2": {
+      "count": 408652.0,
+      "mean": 50.63858559263138,
+      "std": 35.12791179929233,
+      "min": 1.0265,
+      "25%": 23.0,
+      "50%": 43.0,
+      "75%": 71.0,
+      "max": 290.0
+    },
+    "CO": {
+      "count": 400067.0,
+      "mean": 1230.7664541189351,
+      "std": 1160.1827164041176,
+      "min": 100.0,
+      "25%": 500.0,
+      "50%": 900.0,
+      "75%": 1500.0,
+      "max": 10000.0
+    },
+    "O3": {
+      "count": 407491.0,
+      "mean": 57.37227127961109,
+      "std": 56.66160739844318,
+      "min": 0.2142,
+      "25%": 11.0,
+      "50%": 45.0,
+      "75%": 82.0,
+      "max": 1071.0
+    },
+    "TEMP": {
+      "count": 420370.0,
+      "mean": 13.538975833816359,
+      "std": 11.436139407923784,
+      "min": -19.9,
+      "25%": 3.1,
+      "50%": 14.5,
+      "75%": 23.3,
+      "max": 41.6
+    },
+    "PRES": {
+      "count": 420375.0,
+      "mean": 1010.7469819844987,
+      "std": 10.474054749615195,
+      "min": 982.4,
+      "25%": 1002.3,
+      "50%": 1010.4,
+      "75%": 1019.0,
+      "max": 1042.8
+    },
+    "DEWP": {
+      "count": 420365.0,
+      "mean": 2.490822023717484,
+      "std": 13.793846872139357,
+      "min": -43.4,
+      "25%": -8.9,
+      "50%": 3.1,
+      "75%": 15.1,
+      "max": 29.1
+    },
+    "RAIN": {
+      "count": 420378.0,
+      "mean": 0.06447578132062097,
+      "std": 0.8210041463618168,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 72.5
+    },
+    "WSPM": {
+      "count": 420450.0,
+      "mean": 1.729710548222143,
+      "std": 1.2463855654028804,
+      "min": 0.0,
+      "25%": 0.9,
+      "50%": 1.4,
+      "75%": 2.2,
+      "max": 13.2
+    },
+    "SO2": {
+      "count": 411747.0,
+      "mean": 15.830834699949241,
+      "std": 21.65060311238122,
+      "min": 0.2856,
+      "25%": 3.0,
+      "50%": 7.0,
+      "75%": 20.0,
+      "max": 500.0
+    }
+  },
+  "target_descriptive_statistics": {
+    "count": 411747.0,
+    "mean": 15.830834699949241,
+    "std": 21.65060311238122,
+    "min": 0.2856,
+    "25%": 3.0,
+    "50%": 7.0,
+    "75%": 20.0,
+    "max": 500.0
+  },
+  "descriptive_statistics_policy": "Raw observations; NaN excluded by pandas, -200 retained. No preprocessing applied.",
+  "unique_categorical_values": {
+    "wd": [
+      "E",
+      "ENE",
+      "ESE",
+      "N",
+      "NE",
+      "NNE",
+      "NNW",
+      "NW",
+      "S",
+      "SE",
+      "SSE",
+      "SSW",
+      "SW",
+      "W",
+      "WNW",
+      "WSW"
+    ]
+  }
+}

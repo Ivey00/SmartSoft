@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "runs": [
+    {
+      "manifest": "SYNTHETIC-estimator-A/results/SYNTHETIC-co/20261129T125140-a804a8416991/manifest.json",
+      "run_directory": "SYNTHETIC-estimator-A/results/SYNTHETIC-co/20261129T125140-a804a8416991",
+      "run_id": "20261129T125140-a804a8416991",
+      "model_id": "SYNTHETIC-estimator-A",
+      "dataset_id": "SYNTHETIC-co",
+      "status": "COMPLETED",
+      "synthetic_demo": true,
+      "artifact_paths": {
+        "configuration": "config.json",
+        "predictions": "predictions.csv",
+        "history": "history.csv",
+        "metrics": "metrics.json",
+        "report": "report.md"
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "synthetic_only": true,
+  "no_trained_models": true,
+  "evaluation": {
+    "toy-A": {
+      "dataset_id": "SYNTHETIC",
+      "target_unit": "synthetic units",
+      "status": "COMPLETE",
+      "total_samples": 192,
+      "valid_pairs": 192,
+      "excluded_samples": 0,
+      "prediction_coverage": 1.0,
+      "valid_pair_coverage": 1.0,
+      "invalid_prediction_indices": [],
+      "invalid_actual_indices": [],
+      "metrics": {
+        "mae": 0.14275543835333074,
+        "mse": 0.03126327589623775,
+        "rmse": 0.1768142412144388,
+        "nrmse": 0.02946904020240647,
+        "r2": 0.9930526053563916,
+        "pearson_r": 0.9965236800892493,
+        "mean_bias_error": 0.005465402194970719,
+        "median_absolute_error": 0.12415698165428246,
+        "maximum_absolute_error": 0.5827724932014657
+      },
+      "undefined": {},
+      "residual_definition": "actual - predicted; positive mean bias means underprediction",
+      "normalization": {
+        "method": "all_finite_actual_target_range",
+        "denominator": 6.0,
+        "unit": "synthetic units",
+        "nrmse_is_percentage": false
+      },
+      "sample_alignment_sha256": "0bd94dd27cbeae60724aef86912e22fa5a5f29dd9262739142b63eb2a0d2c1d4",
+      "actual_values_sha256": "c6926183f57816f3092270d0e9d690c52903db9cdf98086c26dc21d239a82504"
+    },
+    "toy-B": {
+      "dataset_id": "SYNTHETIC",
+      "target_unit": "synthetic units",
+      "status": "COMPLETE",
+      "total_samples": 192,
+      "valid_pairs": 192,
+      "excluded_samples": 0,
+      "prediction_coverage": 1.0,
+      "valid_pair_coverage": 1.0,
+      "invalid_prediction_indices": [],
+      "invalid_actual_indices": [],
+      "metrics": {
+        "mae": 0.1672478618256754,
+        "mse": 0.043982451820152,
+        "rmse": 0.20971993663014493,
+        "nrmse": 0.034953322771690824,
+        "r2": 0.990226121817744,
+        "pearson_r": 0.9951466233830916,
+        "mean_bias_error": 0.0169013577704952,
+        "median_absolute_error": 0.14641724826141322,
+        "maximum_absolute_error": 0.5879088921921829
+      },
+      "undefined": {},
+      "residual_definition": "actual - predicted; positive mean bias means underprediction",
+      "normalization": {
+        "method": "all_finite_actual_target_range",
+        "denominator": 6.0,
+        "unit": "synthetic units",
+        "nrmse_is_percentage": false
+      },
+      "sample_alignment_sha256": "0bd94dd27cbeae60724aef86912e22fa5a5f29dd9262739142b63eb2a0d2c1d4",
+      "actual_values_sha256": "c6926183f57816f3092270d0e9d690c52903db9cdf98086c26dc21d239a82504"
+    }
+  },
+  "animations": [
+    "actual_vs_predicted",
+    "residual_evolution",
+    "training_progress",
+    "model_comparison"
+  ]
+}

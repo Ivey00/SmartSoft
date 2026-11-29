@@ -1,0 +1,295 @@
+{
+  "synthetic_only": true,
+  "thresholds_not_scientifically_validated": true,
+  "configuration": {
+    "residual_threshold": 1,
+    "reference_mean": 0.0038035155636526965,
+    "reference_std": 0.16541017536528727,
+    "cusum_k": 0.5,
+    "cusum_h": 5,
+    "alarm_reset_policy": "on_alarm",
+    "warmup_observations": 3,
+    "persistence_observations": 2,
+    "recovery_observations": 3,
+    "frozen_observations": 4,
+    "frozen_tolerance": 0.0,
+    "spike_threshold": 4,
+    "drift_threshold_per_hour": 0.3,
+    "drift_window": 6,
+    "timeout_hours": 2.0,
+    "reference_scope": "train"
+  },
+  "calibration": {
+    "reference_mean": 0.0038035155636526965,
+    "reference_std": 0.16541017536528727,
+    "reference_scope": "train",
+    "calibration_observations": 24,
+    "thresholds": "NOT_CONFIGURED; k/h and physical thresholds must be supplied explicitly."
+  },
+  "faults": {
+    "spike": {
+      "synthetic_ground_truth_only": true,
+      "event": {
+        "synthetic_injection": true,
+        "not_environmental_ground_truth": true,
+        "fault_type": "spike",
+        "column": "actual",
+        "station": "A",
+        "start": "2024-01-02T07:00:00",
+        "end_exclusive": "2024-01-02T08:00:00",
+        "affected_observations": 1,
+        "magnitude": 5,
+        "random_seed": 42,
+        "partition": "validation"
+      },
+      "evaluation": {
+        "ground_truth_required": true,
+        "true_positive_events": 1,
+        "false_positive_alarm_events": 0,
+        "false_negative_events": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm_observation_rate": 0.008403361344537815,
+        "detection_delays_hours": [
+          0.0
+        ],
+        "mean_detection_delay_hours": 0.0,
+        "recovery_delays_hours": [
+          1.0
+        ],
+        "fault_observation_coverage": 1.0,
+        "soft_sensor_availability": 1.0,
+        "output_availability": 1.0,
+        "matches": [
+          {
+            "fault_start": "2024-01-02T07:00:00",
+            "alarm_start": "2024-01-02T07:00:00",
+            "delay_hours": 0.0
+          }
+        ],
+        "matching_policy": "One-to-one chronological interval overlap; unpaired alarm episodes are false positives. All supplied observations used; no real-data fault metrics without annotations."
+      }
+    },
+    "offset": {
+      "synthetic_ground_truth_only": true,
+      "event": {
+        "synthetic_injection": true,
+        "not_environmental_ground_truth": true,
+        "fault_type": "offset",
+        "column": "actual",
+        "station": "A",
+        "start": "2024-01-02T06:00:00",
+        "end_exclusive": "2024-01-02T18:00:00",
+        "affected_observations": 12,
+        "magnitude": 5,
+        "random_seed": 42,
+        "partition": "validation"
+      },
+      "evaluation": {
+        "ground_truth_required": true,
+        "true_positive_events": 1,
+        "false_positive_alarm_events": 0,
+        "false_negative_events": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm_observation_rate": 0.046296296296296294,
+        "detection_delays_hours": [
+          0.0
+        ],
+        "mean_detection_delay_hours": 0.0,
+        "recovery_delays_hours": [
+          5.0
+        ],
+        "fault_observation_coverage": 1.0,
+        "soft_sensor_availability": 1.0,
+        "output_availability": 1.0,
+        "matches": [
+          {
+            "fault_start": "2024-01-02T06:00:00",
+            "alarm_start": "2024-01-02T06:00:00",
+            "delay_hours": 0.0
+          }
+        ],
+        "matching_policy": "One-to-one chronological interval overlap; unpaired alarm episodes are false positives. All supplied observations used; no real-data fault metrics without annotations."
+      }
+    },
+    "drift": {
+      "synthetic_ground_truth_only": true,
+      "event": {
+        "synthetic_injection": true,
+        "not_environmental_ground_truth": true,
+        "fault_type": "drift",
+        "column": "actual",
+        "station": "A",
+        "start": "2024-01-02T06:00:00",
+        "end_exclusive": "2024-01-02T18:00:00",
+        "affected_observations": 12,
+        "magnitude": 5,
+        "random_seed": 42,
+        "partition": "validation"
+      },
+      "evaluation": {
+        "ground_truth_required": true,
+        "true_positive_events": 1,
+        "false_positive_alarm_events": 0,
+        "false_negative_events": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm_observation_rate": 0.046296296296296294,
+        "detection_delays_hours": [
+          2.0
+        ],
+        "mean_detection_delay_hours": 2.0,
+        "recovery_delays_hours": [
+          5.0
+        ],
+        "fault_observation_coverage": 0.8333333333333334,
+        "soft_sensor_availability": 1.0,
+        "output_availability": 1.0,
+        "matches": [
+          {
+            "fault_start": "2024-01-02T06:00:00",
+            "alarm_start": "2024-01-02T08:00:00",
+            "delay_hours": 2.0
+          }
+        ],
+        "matching_policy": "One-to-one chronological interval overlap; unpaired alarm episodes are false positives. All supplied observations used; no real-data fault metrics without annotations."
+      }
+    },
+    "frozen": {
+      "synthetic_ground_truth_only": true,
+      "event": {
+        "synthetic_injection": true,
+        "not_environmental_ground_truth": true,
+        "fault_type": "frozen",
+        "column": "actual",
+        "station": "A",
+        "start": "2024-01-02T06:00:00",
+        "end_exclusive": "2024-01-02T18:00:00",
+        "affected_observations": 12,
+        "magnitude": 5,
+        "random_seed": 42,
+        "partition": "validation"
+      },
+      "evaluation": {
+        "ground_truth_required": true,
+        "true_positive_events": 1,
+        "false_positive_alarm_events": 0,
+        "false_negative_events": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm_observation_rate": 0.046296296296296294,
+        "detection_delays_hours": [
+          3.0
+        ],
+        "mean_detection_delay_hours": 3.0,
+        "recovery_delays_hours": [
+          5.0
+        ],
+        "fault_observation_coverage": 0.75,
+        "soft_sensor_availability": 1.0,
+        "output_availability": 1.0,
+        "matches": [
+          {
+            "fault_start": "2024-01-02T06:00:00",
+            "alarm_start": "2024-01-02T09:00:00",
+            "delay_hours": 3.0
+          }
+        ],
+        "matching_policy": "One-to-one chronological interval overlap; unpaired alarm episodes are false positives. All supplied observations used; no real-data fault metrics without annotations."
+      }
+    },
+    "missing": {
+      "synthetic_ground_truth_only": true,
+      "event": {
+        "synthetic_injection": true,
+        "not_environmental_ground_truth": true,
+        "fault_type": "missing",
+        "column": "actual",
+        "station": "A",
+        "start": "2024-01-02T06:00:00",
+        "end_exclusive": "2024-01-02T18:00:00",
+        "affected_observations": 12,
+        "magnitude": 5,
+        "random_seed": 42,
+        "partition": "validation"
+      },
+      "evaluation": {
+        "ground_truth_required": true,
+        "true_positive_events": 1,
+        "false_positive_alarm_events": 0,
+        "false_negative_events": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm_observation_rate": 0.0,
+        "detection_delays_hours": [
+          0.0
+        ],
+        "mean_detection_delay_hours": 0.0,
+        "recovery_delays_hours": [
+          0.0
+        ],
+        "fault_observation_coverage": 1.0,
+        "soft_sensor_availability": 1.0,
+        "output_availability": 1.0,
+        "matches": [
+          {
+            "fault_start": "2024-01-02T06:00:00",
+            "alarm_start": "2024-01-02T06:00:00",
+            "delay_hours": 0.0
+          }
+        ],
+        "matching_policy": "One-to-one chronological interval overlap; unpaired alarm episodes are false positives. All supplied observations used; no real-data fault metrics without annotations."
+      }
+    },
+    "disconnection": {
+      "synthetic_ground_truth_only": true,
+      "event": {
+        "synthetic_injection": true,
+        "not_environmental_ground_truth": true,
+        "fault_type": "disconnection",
+        "column": "actual",
+        "station": "A",
+        "start": "2024-01-02T06:00:00",
+        "end_exclusive": "2024-01-02T18:00:00",
+        "affected_observations": 12,
+        "magnitude": 5,
+        "random_seed": 42,
+        "partition": "validation"
+      },
+      "evaluation": {
+        "ground_truth_required": true,
+        "true_positive_events": 1,
+        "false_positive_alarm_events": 0,
+        "false_negative_events": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm_observation_rate": 0.0,
+        "detection_delays_hours": [
+          0.0
+        ],
+        "mean_detection_delay_hours": 0.0,
+        "recovery_delays_hours": [
+          0.0
+        ],
+        "fault_observation_coverage": 1.0,
+        "soft_sensor_availability": 1.0,
+        "output_availability": 1.0,
+        "matches": [
+          {
+            "fault_start": "2024-01-02T06:00:00",
+            "alarm_start": "2024-01-02T06:00:00",
+            "delay_hours": 0.0
+          }
+        ],
+        "matching_policy": "One-to-one chronological interval overlap; unpaired alarm episodes are false positives. All supplied observations used; no real-data fault metrics without annotations."
+      }
+    }
+  }
+}
