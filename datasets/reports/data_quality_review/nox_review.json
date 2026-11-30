@@ -1,0 +1,2367 @@
+{
+  "dataset_id": "nox",
+  "source": "AirQualityUCI",
+  "rows": 9357,
+  "station_count": null,
+  "cleaning": {
+    "dataset_id": "nox",
+    "original_rows": 9357,
+    "exact_duplicates_removed": 0,
+    "conflicting_timestamps": 0,
+    "conflicting_observations": 0,
+    "conflict_examples": [],
+    "duplicate_policy": "raise",
+    "original_missing_counts": {
+      "PT08.S1(CO)": 0,
+      "PT08.S2(NMHC)": 0,
+      "PT08.S3(NOx)": 0,
+      "PT08.S4(NO2)": 0,
+      "PT08.S5(O3)": 0,
+      "T": 0,
+      "RH": 0,
+      "AH": 0,
+      "NOx(GT)": 0
+    },
+    "invalid_marker_counts": {
+      "PT08.S1(CO)": 366,
+      "PT08.S2(NMHC)": 366,
+      "PT08.S3(NOx)": 366,
+      "PT08.S4(NO2)": 366,
+      "PT08.S5(O3)": 366,
+      "T": 366,
+      "RH": 366,
+      "AH": 366,
+      "NOx(GT)": 1639
+    },
+    "infinite_value_counts": {
+      "PT08.S1(CO)": 0,
+      "PT08.S2(NMHC)": 0,
+      "PT08.S3(NOx)": 0,
+      "PT08.S4(NO2)": 0,
+      "PT08.S5(O3)": 0,
+      "T": 0,
+      "RH": 0,
+      "AH": 0,
+      "NOx(GT)": 0
+    },
+    "malformed_observations": 0,
+    "cleaned_rows": 9357,
+    "conflict_rows_removed": 0,
+    "missing_feature_counts": {
+      "PT08.S1(CO)": 366,
+      "PT08.S2(NMHC)": 366,
+      "PT08.S3(NOx)": 366,
+      "PT08.S4(NO2)": 366,
+      "PT08.S5(O3)": 366,
+      "T": 366,
+      "RH": 366,
+      "AH": 366
+    },
+    "missing_target_count": 1639,
+    "number_of_stations": null,
+    "temporal_gaps": {
+      "count": 0,
+      "irregular_intervals": 0,
+      "intervals": []
+    },
+    "decisions": [
+      "Only configured missing markers and numerical infinities are replaced with NaN; valid negative temperatures are retained.",
+      "Exact raw duplicates are removed. Conflicting temporal identifiers use the explicit duplicate policy; no averaging.",
+      "Missing targets and temporal metadata are retained. No imputation, outlier correction, or scaling in stateless cleaning.",
+      "Malformed numeric types, missing station IDs, and malformed timestamps cause explicit errors."
+    ]
+  },
+  "missing_values": [
+    {
+      "feature": "PT08.S1(CO)",
+      "missing_before": 366,
+      "missing_before_pct": 3.9115100993908305,
+      "missing_after": 324,
+      "missing_after_pct": 3.4626482847066367,
+      "repaired_cells": 42
+    },
+    {
+      "feature": "PT08.S2(NMHC)",
+      "missing_before": 366,
+      "missing_before_pct": 3.9115100993908305,
+      "missing_after": 324,
+      "missing_after_pct": 3.4626482847066367,
+      "repaired_cells": 42
+    },
+    {
+      "feature": "PT08.S3(NOx)",
+      "missing_before": 366,
+      "missing_before_pct": 3.9115100993908305,
+      "missing_after": 324,
+      "missing_after_pct": 3.4626482847066367,
+      "repaired_cells": 42
+    },
+    {
+      "feature": "PT08.S4(NO2)",
+      "missing_before": 366,
+      "missing_before_pct": 3.9115100993908305,
+      "missing_after": 324,
+      "missing_after_pct": 3.4626482847066367,
+      "repaired_cells": 42
+    },
+    {
+      "feature": "PT08.S5(O3)",
+      "missing_before": 366,
+      "missing_before_pct": 3.9115100993908305,
+      "missing_after": 324,
+      "missing_after_pct": 3.4626482847066367,
+      "repaired_cells": 42
+    },
+    {
+      "feature": "T",
+      "missing_before": 366,
+      "missing_before_pct": 3.9115100993908305,
+      "missing_after": 324,
+      "missing_after_pct": 3.4626482847066367,
+      "repaired_cells": 42
+    },
+    {
+      "feature": "RH",
+      "missing_before": 366,
+      "missing_before_pct": 3.9115100993908305,
+      "missing_after": 324,
+      "missing_after_pct": 3.4626482847066367,
+      "repaired_cells": 42
+    },
+    {
+      "feature": "AH",
+      "missing_before": 366,
+      "missing_before_pct": 3.9115100993908305,
+      "missing_after": 324,
+      "missing_after_pct": 3.4626482847066367,
+      "repaired_cells": 42
+    },
+    {
+      "feature": "NOx(GT)",
+      "missing_before": 1639,
+      "missing_before_pct": 17.51629795874746,
+      "missing_after": 1639,
+      "missing_after_pct": 17.51629795874746,
+      "repaired_cells": 0
+    }
+  ],
+  "missing_run_summaries": {
+    "before_fill": {
+      "PT08.S1(CO)": {
+        "interval_count": 16,
+        "missing_hours": 366,
+        "longest_hours": 76,
+        "median_run_hours": 9.5,
+        "exact_length_distribution": {
+          "1": 3,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "14": 1,
+          "24": 1,
+          "38": 1,
+          "45": 1,
+          "52": 1,
+          "75": 1,
+          "76": 1
+        },
+        "binned_length_distribution": {
+          "1": 3,
+          "2": 0,
+          "3": 1,
+          "4-6": 2,
+          "7-12": 3,
+          "13-24": 2,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S1(CO)",
+            "start": "2005-02-08T17:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 76,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S1(CO)",
+            "start": "2004-12-14T17:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 75,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S1(CO)",
+            "start": "2005-01-02T21:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 52,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S1(CO)",
+            "start": "2004-08-26T06:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 45,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S1(CO)",
+            "start": "2004-06-19T14:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 38,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "PT08.S2(NMHC)": {
+        "interval_count": 16,
+        "missing_hours": 366,
+        "longest_hours": 76,
+        "median_run_hours": 9.5,
+        "exact_length_distribution": {
+          "1": 3,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "14": 1,
+          "24": 1,
+          "38": 1,
+          "45": 1,
+          "52": 1,
+          "75": 1,
+          "76": 1
+        },
+        "binned_length_distribution": {
+          "1": 3,
+          "2": 0,
+          "3": 1,
+          "4-6": 2,
+          "7-12": 3,
+          "13-24": 2,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S2(NMHC)",
+            "start": "2005-02-08T17:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 76,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S2(NMHC)",
+            "start": "2004-12-14T17:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 75,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S2(NMHC)",
+            "start": "2005-01-02T21:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 52,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S2(NMHC)",
+            "start": "2004-08-26T06:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 45,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S2(NMHC)",
+            "start": "2004-06-19T14:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 38,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "PT08.S3(NOx)": {
+        "interval_count": 16,
+        "missing_hours": 366,
+        "longest_hours": 76,
+        "median_run_hours": 9.5,
+        "exact_length_distribution": {
+          "1": 3,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "14": 1,
+          "24": 1,
+          "38": 1,
+          "45": 1,
+          "52": 1,
+          "75": 1,
+          "76": 1
+        },
+        "binned_length_distribution": {
+          "1": 3,
+          "2": 0,
+          "3": 1,
+          "4-6": 2,
+          "7-12": 3,
+          "13-24": 2,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S3(NOx)",
+            "start": "2005-02-08T17:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 76,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S3(NOx)",
+            "start": "2004-12-14T17:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 75,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S3(NOx)",
+            "start": "2005-01-02T21:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 52,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S3(NOx)",
+            "start": "2004-08-26T06:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 45,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S3(NOx)",
+            "start": "2004-06-19T14:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 38,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "PT08.S4(NO2)": {
+        "interval_count": 16,
+        "missing_hours": 366,
+        "longest_hours": 76,
+        "median_run_hours": 9.5,
+        "exact_length_distribution": {
+          "1": 3,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "14": 1,
+          "24": 1,
+          "38": 1,
+          "45": 1,
+          "52": 1,
+          "75": 1,
+          "76": 1
+        },
+        "binned_length_distribution": {
+          "1": 3,
+          "2": 0,
+          "3": 1,
+          "4-6": 2,
+          "7-12": 3,
+          "13-24": 2,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S4(NO2)",
+            "start": "2005-02-08T17:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 76,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S4(NO2)",
+            "start": "2004-12-14T17:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 75,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S4(NO2)",
+            "start": "2005-01-02T21:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 52,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S4(NO2)",
+            "start": "2004-08-26T06:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 45,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S4(NO2)",
+            "start": "2004-06-19T14:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 38,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "PT08.S5(O3)": {
+        "interval_count": 16,
+        "missing_hours": 366,
+        "longest_hours": 76,
+        "median_run_hours": 9.5,
+        "exact_length_distribution": {
+          "1": 3,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "14": 1,
+          "24": 1,
+          "38": 1,
+          "45": 1,
+          "52": 1,
+          "75": 1,
+          "76": 1
+        },
+        "binned_length_distribution": {
+          "1": 3,
+          "2": 0,
+          "3": 1,
+          "4-6": 2,
+          "7-12": 3,
+          "13-24": 2,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S5(O3)",
+            "start": "2005-02-08T17:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 76,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S5(O3)",
+            "start": "2004-12-14T17:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 75,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S5(O3)",
+            "start": "2005-01-02T21:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 52,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S5(O3)",
+            "start": "2004-08-26T06:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 45,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "PT08.S5(O3)",
+            "start": "2004-06-19T14:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 38,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "T": {
+        "interval_count": 16,
+        "missing_hours": 366,
+        "longest_hours": 76,
+        "median_run_hours": 9.5,
+        "exact_length_distribution": {
+          "1": 3,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "14": 1,
+          "24": 1,
+          "38": 1,
+          "45": 1,
+          "52": 1,
+          "75": 1,
+          "76": 1
+        },
+        "binned_length_distribution": {
+          "1": 3,
+          "2": 0,
+          "3": 1,
+          "4-6": 2,
+          "7-12": 3,
+          "13-24": 2,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "T",
+            "start": "2005-02-08T17:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 76,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "T",
+            "start": "2004-12-14T17:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 75,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "T",
+            "start": "2005-01-02T21:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 52,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "T",
+            "start": "2004-08-26T06:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 45,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "T",
+            "start": "2004-06-19T14:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 38,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "RH": {
+        "interval_count": 16,
+        "missing_hours": 366,
+        "longest_hours": 76,
+        "median_run_hours": 9.5,
+        "exact_length_distribution": {
+          "1": 3,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "14": 1,
+          "24": 1,
+          "38": 1,
+          "45": 1,
+          "52": 1,
+          "75": 1,
+          "76": 1
+        },
+        "binned_length_distribution": {
+          "1": 3,
+          "2": 0,
+          "3": 1,
+          "4-6": 2,
+          "7-12": 3,
+          "13-24": 2,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "RH",
+            "start": "2005-02-08T17:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 76,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "RH",
+            "start": "2004-12-14T17:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 75,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "RH",
+            "start": "2005-01-02T21:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 52,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "RH",
+            "start": "2004-08-26T06:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 45,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "RH",
+            "start": "2004-06-19T14:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 38,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "AH": {
+        "interval_count": 16,
+        "missing_hours": 366,
+        "longest_hours": 76,
+        "median_run_hours": 9.5,
+        "exact_length_distribution": {
+          "1": 3,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "14": 1,
+          "24": 1,
+          "38": 1,
+          "45": 1,
+          "52": 1,
+          "75": 1,
+          "76": 1
+        },
+        "binned_length_distribution": {
+          "1": 3,
+          "2": 0,
+          "3": 1,
+          "4-6": 2,
+          "7-12": 3,
+          "13-24": 2,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "AH",
+            "start": "2005-02-08T17:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 76,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "AH",
+            "start": "2004-12-14T17:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 75,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "AH",
+            "start": "2005-01-02T21:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 52,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "AH",
+            "start": "2004-08-26T06:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 45,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "AH",
+            "start": "2004-06-19T14:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 38,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "NOx(GT)": {
+        "interval_count": 344,
+        "missing_hours": 1639,
+        "longest_hours": 173,
+        "median_run_hours": 1.0,
+        "exact_length_distribution": {
+          "1": 321,
+          "2": 2,
+          "12": 1,
+          "19": 1,
+          "20": 1,
+          "24": 1,
+          "29": 1,
+          "30": 1,
+          "32": 1,
+          "33": 1,
+          "39": 1,
+          "41": 1,
+          "46": 1,
+          "48": 1,
+          "54": 1,
+          "57": 1,
+          "73": 1,
+          "84": 1,
+          "96": 1,
+          "116": 1,
+          "142": 1,
+          "146": 1,
+          "173": 1
+        },
+        "binned_length_distribution": {
+          "1": 321,
+          "2": 2,
+          "3": 0,
+          "4-6": 0,
+          "7-12": 1,
+          "13-24": 3,
+          "25-48": 8,
+          "49-168": 8,
+          "169+": 1
+        },
+        "longest_intervals": [
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "NOx(GT)",
+            "start": "2004-10-13T11:00:00",
+            "last_missing_timestamp": "2004-10-20T15:00:00",
+            "end_exclusive": "2004-10-20T16:00:00",
+            "length_hours": 173,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "NOx(GT)",
+            "start": "2004-04-17T03:00:00",
+            "last_missing_timestamp": "2004-04-23T04:00:00",
+            "end_exclusive": "2004-04-23T05:00:00",
+            "length_hours": 146,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "NOx(GT)",
+            "start": "2004-10-01T18:00:00",
+            "last_missing_timestamp": "2004-10-07T15:00:00",
+            "end_exclusive": "2004-10-07T16:00:00",
+            "length_hours": 142,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "NOx(GT)",
+            "start": "2004-09-02T10:00:00",
+            "last_missing_timestamp": "2004-09-07T05:00:00",
+            "end_exclusive": "2004-09-07T06:00:00",
+            "length_hours": 116,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "before_fill",
+            "station": "single_series",
+            "feature": "NOx(GT)",
+            "start": "2004-12-28T01:00:00",
+            "last_missing_timestamp": "2005-01-01T00:00:00",
+            "end_exclusive": "2005-01-01T01:00:00",
+            "length_hours": 96,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      }
+    },
+    "after_fill": {
+      "PT08.S1(CO)": {
+        "interval_count": 12,
+        "missing_hours": 324,
+        "longest_hours": 73,
+        "median_run_hours": 16.0,
+        "exact_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "11": 1,
+          "21": 1,
+          "35": 1,
+          "42": 1,
+          "49": 1,
+          "72": 1,
+          "73": 1
+        },
+        "binned_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4-6": 2,
+          "7-12": 2,
+          "13-24": 1,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S1(CO)",
+            "start": "2005-02-08T20:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 73,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S1(CO)",
+            "start": "2004-12-14T20:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 72,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S1(CO)",
+            "start": "2005-01-03T00:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 49,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S1(CO)",
+            "start": "2004-08-26T09:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 42,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S1(CO)",
+            "start": "2004-06-19T17:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 35,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "PT08.S2(NMHC)": {
+        "interval_count": 12,
+        "missing_hours": 324,
+        "longest_hours": 73,
+        "median_run_hours": 16.0,
+        "exact_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "11": 1,
+          "21": 1,
+          "35": 1,
+          "42": 1,
+          "49": 1,
+          "72": 1,
+          "73": 1
+        },
+        "binned_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4-6": 2,
+          "7-12": 2,
+          "13-24": 1,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S2(NMHC)",
+            "start": "2005-02-08T20:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 73,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S2(NMHC)",
+            "start": "2004-12-14T20:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 72,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S2(NMHC)",
+            "start": "2005-01-03T00:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 49,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S2(NMHC)",
+            "start": "2004-08-26T09:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 42,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S2(NMHC)",
+            "start": "2004-06-19T17:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 35,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "PT08.S3(NOx)": {
+        "interval_count": 12,
+        "missing_hours": 324,
+        "longest_hours": 73,
+        "median_run_hours": 16.0,
+        "exact_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "11": 1,
+          "21": 1,
+          "35": 1,
+          "42": 1,
+          "49": 1,
+          "72": 1,
+          "73": 1
+        },
+        "binned_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4-6": 2,
+          "7-12": 2,
+          "13-24": 1,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S3(NOx)",
+            "start": "2005-02-08T20:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 73,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S3(NOx)",
+            "start": "2004-12-14T20:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 72,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S3(NOx)",
+            "start": "2005-01-03T00:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 49,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S3(NOx)",
+            "start": "2004-08-26T09:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 42,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S3(NOx)",
+            "start": "2004-06-19T17:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 35,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "PT08.S4(NO2)": {
+        "interval_count": 12,
+        "missing_hours": 324,
+        "longest_hours": 73,
+        "median_run_hours": 16.0,
+        "exact_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "11": 1,
+          "21": 1,
+          "35": 1,
+          "42": 1,
+          "49": 1,
+          "72": 1,
+          "73": 1
+        },
+        "binned_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4-6": 2,
+          "7-12": 2,
+          "13-24": 1,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S4(NO2)",
+            "start": "2005-02-08T20:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 73,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S4(NO2)",
+            "start": "2004-12-14T20:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 72,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S4(NO2)",
+            "start": "2005-01-03T00:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 49,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S4(NO2)",
+            "start": "2004-08-26T09:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 42,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S4(NO2)",
+            "start": "2004-06-19T17:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 35,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "PT08.S5(O3)": {
+        "interval_count": 12,
+        "missing_hours": 324,
+        "longest_hours": 73,
+        "median_run_hours": 16.0,
+        "exact_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "11": 1,
+          "21": 1,
+          "35": 1,
+          "42": 1,
+          "49": 1,
+          "72": 1,
+          "73": 1
+        },
+        "binned_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4-6": 2,
+          "7-12": 2,
+          "13-24": 1,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S5(O3)",
+            "start": "2005-02-08T20:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 73,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S5(O3)",
+            "start": "2004-12-14T20:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 72,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S5(O3)",
+            "start": "2005-01-03T00:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 49,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S5(O3)",
+            "start": "2004-08-26T09:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 42,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "PT08.S5(O3)",
+            "start": "2004-06-19T17:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 35,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "T": {
+        "interval_count": 12,
+        "missing_hours": 324,
+        "longest_hours": 73,
+        "median_run_hours": 16.0,
+        "exact_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "11": 1,
+          "21": 1,
+          "35": 1,
+          "42": 1,
+          "49": 1,
+          "72": 1,
+          "73": 1
+        },
+        "binned_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4-6": 2,
+          "7-12": 2,
+          "13-24": 1,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "T",
+            "start": "2005-02-08T20:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 73,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "T",
+            "start": "2004-12-14T20:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 72,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "T",
+            "start": "2005-01-03T00:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 49,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "T",
+            "start": "2004-08-26T09:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 42,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "T",
+            "start": "2004-06-19T17:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 35,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "RH": {
+        "interval_count": 12,
+        "missing_hours": 324,
+        "longest_hours": 73,
+        "median_run_hours": 16.0,
+        "exact_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "11": 1,
+          "21": 1,
+          "35": 1,
+          "42": 1,
+          "49": 1,
+          "72": 1,
+          "73": 1
+        },
+        "binned_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4-6": 2,
+          "7-12": 2,
+          "13-24": 1,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "RH",
+            "start": "2005-02-08T20:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 73,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "RH",
+            "start": "2004-12-14T20:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 72,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "RH",
+            "start": "2005-01-03T00:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 49,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "RH",
+            "start": "2004-08-26T09:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 42,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "RH",
+            "start": "2004-06-19T17:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 35,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "AH": {
+        "interval_count": 12,
+        "missing_hours": 324,
+        "longest_hours": 73,
+        "median_run_hours": 16.0,
+        "exact_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "11": 1,
+          "21": 1,
+          "35": 1,
+          "42": 1,
+          "49": 1,
+          "72": 1,
+          "73": 1
+        },
+        "binned_length_distribution": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4-6": 2,
+          "7-12": 2,
+          "13-24": 1,
+          "25-48": 2,
+          "49-168": 3,
+          "169+": 0
+        },
+        "longest_intervals": [
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "AH",
+            "start": "2005-02-08T20:00:00",
+            "last_missing_timestamp": "2005-02-11T20:00:00",
+            "end_exclusive": "2005-02-11T21:00:00",
+            "length_hours": 73,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "AH",
+            "start": "2004-12-14T20:00:00",
+            "last_missing_timestamp": "2004-12-17T19:00:00",
+            "end_exclusive": "2004-12-17T20:00:00",
+            "length_hours": 72,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "AH",
+            "start": "2005-01-03T00:00:00",
+            "last_missing_timestamp": "2005-01-05T00:00:00",
+            "end_exclusive": "2005-01-05T01:00:00",
+            "length_hours": 49,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "AH",
+            "start": "2004-08-26T09:00:00",
+            "last_missing_timestamp": "2004-08-28T02:00:00",
+            "end_exclusive": "2004-08-28T03:00:00",
+            "length_hours": 42,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "AH",
+            "start": "2004-06-19T17:00:00",
+            "last_missing_timestamp": "2004-06-21T03:00:00",
+            "end_exclusive": "2004-06-21T04:00:00",
+            "length_hours": 35,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      },
+      "NOx(GT)": {
+        "interval_count": 344,
+        "missing_hours": 1639,
+        "longest_hours": 173,
+        "median_run_hours": 1.0,
+        "exact_length_distribution": {
+          "1": 321,
+          "2": 2,
+          "12": 1,
+          "19": 1,
+          "20": 1,
+          "24": 1,
+          "29": 1,
+          "30": 1,
+          "32": 1,
+          "33": 1,
+          "39": 1,
+          "41": 1,
+          "46": 1,
+          "48": 1,
+          "54": 1,
+          "57": 1,
+          "73": 1,
+          "84": 1,
+          "96": 1,
+          "116": 1,
+          "142": 1,
+          "146": 1,
+          "173": 1
+        },
+        "binned_length_distribution": {
+          "1": 321,
+          "2": 2,
+          "3": 0,
+          "4-6": 0,
+          "7-12": 1,
+          "13-24": 3,
+          "25-48": 8,
+          "49-168": 8,
+          "169+": 1
+        },
+        "longest_intervals": [
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "NOx(GT)",
+            "start": "2004-10-13T11:00:00",
+            "last_missing_timestamp": "2004-10-20T15:00:00",
+            "end_exclusive": "2004-10-20T16:00:00",
+            "length_hours": 173,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "NOx(GT)",
+            "start": "2004-04-17T03:00:00",
+            "last_missing_timestamp": "2004-04-23T04:00:00",
+            "end_exclusive": "2004-04-23T05:00:00",
+            "length_hours": 146,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "NOx(GT)",
+            "start": "2004-10-01T18:00:00",
+            "last_missing_timestamp": "2004-10-07T15:00:00",
+            "end_exclusive": "2004-10-07T16:00:00",
+            "length_hours": 142,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "NOx(GT)",
+            "start": "2004-09-02T10:00:00",
+            "last_missing_timestamp": "2004-09-07T05:00:00",
+            "end_exclusive": "2004-09-07T06:00:00",
+            "length_hours": 116,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          },
+          {
+            "stage": "after_fill",
+            "station": "single_series",
+            "feature": "NOx(GT)",
+            "start": "2004-12-28T01:00:00",
+            "last_missing_timestamp": "2005-01-01T00:00:00",
+            "end_exclusive": "2005-01-01T01:00:00",
+            "length_hours": 96,
+            "left_boundary_or_gap": false,
+            "right_boundary_or_gap": false
+          }
+        ]
+      }
+    }
+  },
+  "highest_missing_input_features": [
+    {
+      "feature": "PT08.S1(CO)",
+      "missing_before": 366,
+      "missing_before_pct": 3.9115100993908305,
+      "missing_after": 324,
+      "missing_after_pct": 3.4626482847066367,
+      "repaired_cells": 42
+    },
+    {
+      "feature": "PT08.S2(NMHC)",
+      "missing_before": 366,
+      "missing_before_pct": 3.9115100993908305,
+      "missing_after": 324,
+      "missing_after_pct": 3.4626482847066367,
+      "repaired_cells": 42
+    },
+    {
+      "feature": "PT08.S3(NOx)",
+      "missing_before": 366,
+      "missing_before_pct": 3.9115100993908305,
+      "missing_after": 324,
+      "missing_after_pct": 3.4626482847066367,
+      "repaired_cells": 42
+    }
+  ],
+  "target": "NOx(GT)",
+  "target_unit": "ppb",
+  "reference_policy": {
+    "days": 30,
+    "stations": [
+      {
+        "station": "single_series",
+        "start": "2004-03-10T18:00:00",
+        "end_exclusive": "2004-04-09T18:00:00",
+        "reference_rows": 720,
+        "scored_rows": 8637
+      }
+    ],
+    "limitation": "Illustrative fixed prefix; not a final training split. Seasonal bias and reference contamination are possible. No fit on the full dataset."
+  },
+  "methods": {
+    "sigma": {
+      "scope": "After the diagnostic first-30-day reference",
+      "scored_rows": 8637,
+      "flagged_rows": 3648,
+      "flagged_rows_pct": 42.23688780826676,
+      "flagged_cells": 4502,
+      "common_scope_rows": 8637,
+      "common_scope_flagged_rows": 3648,
+      "common_scope_flagged_rows_pct": 42.23688780826676,
+      "numeric_feature_columns": [
+        "PT08.S1(CO)",
+        "PT08.S2(NMHC)",
+        "PT08.S3(NOx)",
+        "PT08.S4(NO2)",
+        "PT08.S5(O3)",
+        "T",
+        "RH",
+        "AH"
+      ],
+      "categorical_included": [],
+      "target_included": false,
+      "flagged_rows_definition": "Union: any configured numeric feature flagged at a station/timestamp; not a sum of feature counts.",
+      "anomalous_features_per_row": {
+        "0": 4989,
+        "1": 2858,
+        "2": 740,
+        "3": 36,
+        "4": 14
+      }
+    },
+    "hampel": {
+      "scope": "After the diagnostic first-30-day reference",
+      "scored_rows": 8637,
+      "flagged_rows": 3461,
+      "flagged_rows_pct": 40.07178418432326,
+      "flagged_cells": 4263,
+      "common_scope_rows": 8637,
+      "common_scope_flagged_rows": 3461,
+      "common_scope_flagged_rows_pct": 40.07178418432326,
+      "numeric_feature_columns": [
+        "PT08.S1(CO)",
+        "PT08.S2(NMHC)",
+        "PT08.S3(NOx)",
+        "PT08.S4(NO2)",
+        "PT08.S5(O3)",
+        "T",
+        "RH",
+        "AH"
+      ],
+      "categorical_included": [],
+      "target_included": false,
+      "flagged_rows_definition": "Union: any configured numeric feature flagged at a station/timestamp; not a sum of feature counts.",
+      "anomalous_features_per_row": {
+        "0": 5176,
+        "1": 2725,
+        "2": 688,
+        "3": 30,
+        "4": 18
+      }
+    },
+    "rolling_hampel": {
+      "scope": "All rows, past-only references",
+      "scored_rows": 9357,
+      "flagged_rows": 2522,
+      "flagged_rows_pct": 26.95308325317944,
+      "flagged_cells": 3917,
+      "common_scope_rows": 8637,
+      "common_scope_flagged_rows": 2327,
+      "common_scope_flagged_rows_pct": 26.94222530971402,
+      "numeric_feature_columns": [
+        "PT08.S1(CO)",
+        "PT08.S2(NMHC)",
+        "PT08.S3(NOx)",
+        "PT08.S4(NO2)",
+        "PT08.S5(O3)",
+        "T",
+        "RH",
+        "AH"
+      ],
+      "categorical_included": [],
+      "target_included": false,
+      "flagged_rows_definition": "Union: any configured numeric feature flagged at a station/timestamp; not a sum of feature counts.",
+      "anomalous_features_per_row": {
+        "0": 6835,
+        "1": 1711,
+        "2": 449,
+        "3": 221,
+        "4": 70,
+        "5": 61,
+        "6": 10
+      }
+    }
+  },
+  "overlap_common_post_reference_scope": {
+    "sigma__hampel": {
+      "scored_rows": 8637,
+      "intersection_rows": 3402,
+      "union_rows": 3707,
+      "row_jaccard": 0.9177232263285676,
+      "same_feature_intersection_counts": {
+        "PT08.S1(CO)": 2,
+        "PT08.S2(NMHC)": 33,
+        "PT08.S3(NOx)": 41,
+        "PT08.S4(NO2)": 179,
+        "PT08.S5(O3)": 69,
+        "T": 1162,
+        "RH": 0,
+        "AH": 2669
+      },
+      "same_feature_union_counts": {
+        "PT08.S1(CO)": 3,
+        "PT08.S2(NMHC)": 50,
+        "PT08.S3(NOx)": 74,
+        "PT08.S4(NO2)": 208,
+        "PT08.S5(O3)": 91,
+        "T": 1204,
+        "RH": 0,
+        "AH": 2980
+      },
+      "interpretation": "Row overlap can involve different features. Cell overlap requires the same feature and timestamp."
+    },
+    "sigma__rolling_hampel": {
+      "scored_rows": 8637,
+      "intersection_rows": 1023,
+      "union_rows": 4952,
+      "row_jaccard": 0.2065831987075929,
+      "same_feature_intersection_counts": {
+        "PT08.S1(CO)": 0,
+        "PT08.S2(NMHC)": 5,
+        "PT08.S3(NOx)": 20,
+        "PT08.S4(NO2)": 27,
+        "PT08.S5(O3)": 14,
+        "T": 40,
+        "RH": 0,
+        "AH": 420
+      },
+      "same_feature_union_counts": {
+        "PT08.S1(CO)": 272,
+        "PT08.S2(NMHC)": 310,
+        "PT08.S3(NOx)": 479,
+        "PT08.S4(NO2)": 528,
+        "PT08.S5(O3)": 368,
+        "T": 1519,
+        "RH": 375,
+        "AH": 3761
+      },
+      "interpretation": "Row overlap can involve different features. Cell overlap requires the same feature and timestamp."
+    },
+    "hampel__rolling_hampel": {
+      "scored_rows": 8637,
+      "intersection_rows": 989,
+      "union_rows": 4799,
+      "row_jaccard": 0.20608460095853304,
+      "same_feature_intersection_counts": {
+        "PT08.S1(CO)": 0,
+        "PT08.S2(NMHC)": 3,
+        "PT08.S3(NOx)": 34,
+        "PT08.S4(NO2)": 38,
+        "PT08.S5(O3)": 16,
+        "T": 38,
+        "RH": 0,
+        "AH": 371
+      },
+      "same_feature_union_counts": {
+        "PT08.S1(CO)": 271,
+        "PT08.S2(NMHC)": 295,
+        "PT08.S3(NOx)": 498,
+        "PT08.S4(NO2)": 540,
+        "PT08.S5(O3)": 388,
+        "T": 1533,
+        "RH": 375,
+        "AH": 3499
+      },
+      "interpretation": "Row overlap can involve different features. Cell overlap requires the same feature and timestamp."
+    }
+  },
+  "rolling_mad_diagnostics": [
+    {
+      "feature": "PT08.S1(CO)",
+      "available_reference_windows": 9119,
+      "eligible_current_observations": 8949,
+      "zero_mad_windows": 0,
+      "zero_mad_pct_of_available_windows": 0.0,
+      "near_zero_nonzero_mad_windows": 0,
+      "constant_historical_windows": 0,
+      "nonconstant_histories_with_zero_mad": 0,
+      "flags_with_zero_mad": 0,
+      "flags_with_near_zero_nonzero_mad": 0
+    },
+    {
+      "feature": "PT08.S2(NMHC)",
+      "available_reference_windows": 9119,
+      "eligible_current_observations": 8949,
+      "zero_mad_windows": 0,
+      "zero_mad_pct_of_available_windows": 0.0,
+      "near_zero_nonzero_mad_windows": 0,
+      "constant_historical_windows": 0,
+      "nonconstant_histories_with_zero_mad": 0,
+      "flags_with_zero_mad": 0,
+      "flags_with_near_zero_nonzero_mad": 0
+    },
+    {
+      "feature": "PT08.S3(NOx)",
+      "available_reference_windows": 9119,
+      "eligible_current_observations": 8949,
+      "zero_mad_windows": 0,
+      "zero_mad_pct_of_available_windows": 0.0,
+      "near_zero_nonzero_mad_windows": 0,
+      "constant_historical_windows": 0,
+      "nonconstant_histories_with_zero_mad": 0,
+      "flags_with_zero_mad": 0,
+      "flags_with_near_zero_nonzero_mad": 0
+    },
+    {
+      "feature": "PT08.S4(NO2)",
+      "available_reference_windows": 9119,
+      "eligible_current_observations": 8949,
+      "zero_mad_windows": 0,
+      "zero_mad_pct_of_available_windows": 0.0,
+      "near_zero_nonzero_mad_windows": 0,
+      "constant_historical_windows": 0,
+      "nonconstant_histories_with_zero_mad": 0,
+      "flags_with_zero_mad": 0,
+      "flags_with_near_zero_nonzero_mad": 0
+    },
+    {
+      "feature": "PT08.S5(O3)",
+      "available_reference_windows": 9119,
+      "eligible_current_observations": 8949,
+      "zero_mad_windows": 0,
+      "zero_mad_pct_of_available_windows": 0.0,
+      "near_zero_nonzero_mad_windows": 0,
+      "constant_historical_windows": 0,
+      "nonconstant_histories_with_zero_mad": 0,
+      "flags_with_zero_mad": 0,
+      "flags_with_near_zero_nonzero_mad": 0
+    },
+    {
+      "feature": "T",
+      "available_reference_windows": 9119,
+      "eligible_current_observations": 8949,
+      "zero_mad_windows": 0,
+      "zero_mad_pct_of_available_windows": 0.0,
+      "near_zero_nonzero_mad_windows": 0,
+      "constant_historical_windows": 0,
+      "nonconstant_histories_with_zero_mad": 0,
+      "flags_with_zero_mad": 0,
+      "flags_with_near_zero_nonzero_mad": 0
+    },
+    {
+      "feature": "RH",
+      "available_reference_windows": 9119,
+      "eligible_current_observations": 8949,
+      "zero_mad_windows": 0,
+      "zero_mad_pct_of_available_windows": 0.0,
+      "near_zero_nonzero_mad_windows": 0,
+      "constant_historical_windows": 0,
+      "nonconstant_histories_with_zero_mad": 0,
+      "flags_with_zero_mad": 0,
+      "flags_with_near_zero_nonzero_mad": 0
+    },
+    {
+      "feature": "AH",
+      "available_reference_windows": 9119,
+      "eligible_current_observations": 8949,
+      "zero_mad_windows": 0,
+      "zero_mad_pct_of_available_windows": 0.0,
+      "near_zero_nonzero_mad_windows": 0,
+      "constant_historical_windows": 0,
+      "nonconstant_histories_with_zero_mad": 0,
+      "flags_with_zero_mad": 0,
+      "flags_with_near_zero_nonzero_mad": 0
+    }
+  ],
+  "rain_influence": null,
+  "constant_feature_descriptors": [
+    {
+      "station": "single_series",
+      "feature": "PT08.S1(CO)",
+      "finite_observations": 8991,
+      "unique_values": 1041,
+      "mean": 1099.8331664998332,
+      "std": 217.0679648461416,
+      "median": 1063.0,
+      "raw_mad": 142.0,
+      "iqr": 294.0,
+      "zero_fraction_pct": 0.0,
+      "modal_value_fraction": 0.00333667000333667,
+      "constant": false,
+      "near_constant_by_modal_fraction": false,
+      "zero_mad_but_not_constant": false
+    },
+    {
+      "station": "single_series",
+      "feature": "PT08.S2(NMHC)",
+      "finite_observations": 8991,
+      "unique_values": 1245,
+      "mean": 939.1533755978201,
+      "std": 266.8165893822898,
+      "median": 909.0,
+      "raw_mad": 188.0,
+      "iqr": 381.5,
+      "zero_fraction_pct": 0.0,
+      "modal_value_fraction": 0.0027805583361138917,
+      "constant": false,
+      "near_constant_by_modal_fraction": false,
+      "zero_mad_but_not_constant": false
+    },
+    {
+      "station": "single_series",
+      "feature": "PT08.S3(NOx)",
+      "finite_observations": 8991,
+      "unique_values": 1221,
+      "mean": 835.4936047158269,
+      "std": 256.8030377078587,
+      "median": 806.0,
+      "raw_mad": 155.0,
+      "iqr": 311.5,
+      "zero_fraction_pct": 0.0,
+      "modal_value_fraction": 0.0027805583361138917,
+      "constant": false,
+      "near_constant_by_modal_fraction": false,
+      "zero_mad_but_not_constant": false
+    },
+    {
+      "station": "single_series",
+      "feature": "PT08.S4(NO2)",
+      "finite_observations": 8991,
+      "unique_values": 1603,
+      "mean": 1456.2645979312647,
+      "std": 346.1875400282593,
+      "median": 1463.0,
+      "raw_mad": 221.0,
+      "iqr": 447.0,
+      "zero_fraction_pct": 0.0,
+      "modal_value_fraction": 0.002669336002669336,
+      "constant": false,
+      "near_constant_by_modal_fraction": false,
+      "zero_mad_but_not_constant": false
+    },
+    {
+      "station": "single_series",
+      "feature": "PT08.S5(O3)",
+      "finite_observations": 8991,
+      "unique_values": 1743,
+      "mean": 1022.9061283505728,
+      "std": 398.4621269290916,
+      "median": 963.0,
+      "raw_mad": 261.0,
+      "iqr": 542.0,
+      "zero_fraction_pct": 0.0,
+      "modal_value_fraction": 0.0022244466688911132,
+      "constant": false,
+      "near_constant_by_modal_fraction": false,
+      "zero_mad_but_not_constant": false
+    },
+    {
+      "station": "single_series",
+      "feature": "T",
+      "finite_observations": 8991,
+      "unique_values": 436,
+      "mean": 18.317828940051164,
+      "std": 8.831624553911428,
+      "median": 17.8,
+      "raw_mad": 6.300000000000001,
+      "iqr": 12.599999999999998,
+      "zero_fraction_pct": 0.011122233344455567,
+      "modal_value_fraction": 0.006339673006339673,
+      "constant": false,
+      "near_constant_by_modal_fraction": false,
+      "zero_mad_but_not_constant": false
+    },
+    {
+      "station": "single_series",
+      "feature": "RH",
+      "finite_observations": 8991,
+      "unique_values": 753,
+      "mean": 49.2342008675342,
+      "std": 17.315929422673772,
+      "median": 49.6,
+      "raw_mad": 13.299999999999997,
+      "iqr": 26.700000000000003,
+      "zero_fraction_pct": 0.0,
+      "modal_value_fraction": 0.003447892336781226,
+      "constant": false,
+      "near_constant_by_modal_fraction": false,
+      "zero_mad_but_not_constant": false
+    },
+    {
+      "station": "single_series",
+      "feature": "AH",
+      "finite_observations": 8991,
+      "unique_values": 6683,
+      "mean": 1.0255302747191637,
+      "std": 0.4037901489330813,
+      "median": 0.9954,
+      "raw_mad": 0.2860999999999999,
+      "iqr": 0.5769000000000001,
+      "zero_fraction_pct": 0.0,
+      "modal_value_fraction": 0.000667334000667334,
+      "constant": false,
+      "near_constant_by_modal_fraction": false,
+      "zero_mad_but_not_constant": false
+    }
+  ],
+  "rolling_attribution": {
+    "flagged_input_cells": 3917,
+    "flags_with_zero_mad_cells": 0,
+    "zero_mad_flagged_cell_share_pct": 0.0,
+    "near_zero_nonzero_mad_window_count": 0,
+    "constant_station_features": 0,
+    "near_constant_station_features": 0
+  },
+  "descriptor_definitions": {
+    "near_zero_raw_mad": "0 < raw MAD <= 1e-09; absolute, unit-dependent descriptive cutoff, not a new anomaly threshold",
+    "near_constant": "Most frequent finite value accounts for >= 99%, with more than one unique value"
+  },
+  "sequence_availability": [
+    {
+      "stage": "before_fill",
+      "window_hours": 6,
+      "continuous_endpoints": 9352,
+      "excluded_missing_endpoint_target": 1639,
+      "excluded_incomplete_input_history_with_target": 388,
+      "potentially_usable_sequences": 7325
+    },
+    {
+      "stage": "before_fill",
+      "window_hours": 12,
+      "continuous_endpoints": 9346,
+      "excluded_missing_endpoint_target": 1638,
+      "excluded_incomplete_input_history_with_target": 464,
+      "potentially_usable_sequences": 7244
+    },
+    {
+      "stage": "before_fill",
+      "window_hours": 24,
+      "continuous_endpoints": 9334,
+      "excluded_missing_endpoint_target": 1638,
+      "excluded_incomplete_input_history_with_target": 608,
+      "potentially_usable_sequences": 7088
+    },
+    {
+      "stage": "before_fill",
+      "window_hours": 48,
+      "continuous_endpoints": 9310,
+      "excluded_missing_endpoint_target": 1636,
+      "excluded_incomplete_input_history_with_target": 879,
+      "potentially_usable_sequences": 6795
+    },
+    {
+      "stage": "after_fill",
+      "window_hours": 6,
+      "continuous_endpoints": 9352,
+      "excluded_missing_endpoint_target": 1639,
+      "excluded_incomplete_input_history_with_target": 338,
+      "potentially_usable_sequences": 7375
+    },
+    {
+      "stage": "after_fill",
+      "window_hours": 12,
+      "continuous_endpoints": 9346,
+      "excluded_missing_endpoint_target": 1638,
+      "excluded_incomplete_input_history_with_target": 397,
+      "potentially_usable_sequences": 7311
+    },
+    {
+      "stage": "after_fill",
+      "window_hours": 24,
+      "continuous_endpoints": 9334,
+      "excluded_missing_endpoint_target": 1638,
+      "excluded_incomplete_input_history_with_target": 505,
+      "potentially_usable_sequences": 7191
+    },
+    {
+      "stage": "after_fill",
+      "window_hours": 48,
+      "continuous_endpoints": 9310,
+      "excluded_missing_endpoint_target": 1636,
+      "excluded_incomplete_input_history_with_target": 712,
+      "potentially_usable_sequences": 6962
+    }
+  ],
+  "sequence_definition": "W consecutive hourly input rows [t-W+1,t] with every configured input present and y(t) present; no future label horizon. Context labels need not be present. Counts only; no sequences generated. No flags excluded.",
+  "sequence_limitations": "Preliminary full-data completeness counts, not final training samples. Wind direction remains unencoded. No partition boundaries, embargo, or model-specific requirements applied. Do not use for hyperparameter selection.",
+  "peak_preservation": {
+    "target_maximum": 1479.0,
+    "timestamp": "2004-12-13T18:00:00",
+    "station": null,
+    "all_rows_retained": true,
+    "target_values_unchanged_by_filling": true,
+    "confirmed_sensor_failure_labels_available": false,
+    "automatically_corrected_outliers": 0
+  },
+  "step03_rolling_counts_reproduced_exactly": true,
+  "anomaly_feature_counts": {
+    "PT08.S1(CO)": {
+      "sigma": 3,
+      "hampel": 2,
+      "rolling_hampel": 285
+    },
+    "PT08.S2(NMHC)": {
+      "sigma": 50,
+      "hampel": 33,
+      "rolling_hampel": 279
+    },
+    "PT08.S3(NOx)": {
+      "sigma": 41,
+      "hampel": 74,
+      "rolling_hampel": 488
+    },
+    "PT08.S4(NO2)": {
+      "sigma": 182,
+      "hampel": 205,
+      "rolling_hampel": 401
+    },
+    "PT08.S5(O3)": {
+      "sigma": 69,
+      "hampel": 91,
+      "rolling_hampel": 339
+    },
+    "T": {
+      "sigma": 1177,
+      "hampel": 1189,
+      "rolling_hampel": 424
+    },
+    "RH": {
+      "sigma": 0,
+      "hampel": 0,
+      "rolling_hampel": 422
+    },
+    "AH": {
+      "sigma": 2980,
+      "hampel": 2669,
+      "rolling_hampel": 1279
+    }
+  },
+  "figures": [
+    "figures/nox_missingness.png",
+    "figures/nox_missing_intervals.png",
+    "figures/nox_anomaly_counts.png",
+    "figures/nox_mad_influence.png",
+    "figures/nox_station_missing_rates.png",
+    "figures/nox_time_series.png",
+    "figures/nox_monthly_flag_rates.png"
+  ],
+  "source_sha256": {
+    "datasets/AirQualityUCI.csv": "13277ae5d8581e80b7be09d47c7d3d06fe9b8e957078f2cf6e859f955e62f996"
+  }
+}

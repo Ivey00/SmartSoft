@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "datasets": ["co", "nox", "so2", "o3"],
+  "models": ["linear", "mlp", "lstm", "cnn"],
+  "time_series": {
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "sampling_frequency": "1h",
+    "window_size": 24,
+    "stride": 1,
+    "prediction_horizon": 0,
+    "feature_scaling_method": "standard",
+    "scale_target": false,
+    "forward_fill_limit": 3,
+    "training_median_fallback": false,
+    "cross_partition_context": false,
+    "random_seed": 42
+  },
+  "feature_configuration": "get_feature_config(dataset_id); all optional feature groups disabled",
+  "residual_definition": "actual - predicted",
+  "nrmse_definition": "RMSE / explicitly recorded reference target range",
+  "sample_identity": "SHA256(dataset, partition, station, input endpoint, target timestamp, window, horizon, ordered feature schema digest)",
+  "alternative_configuration_policy": "Training/validation experiments only; do not select on final test performance"
+}

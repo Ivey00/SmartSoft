@@ -1,0 +1,1130 @@
+{
+  "dataset_id": "o3",
+  "target_column": "O3",
+  "target_unit": "µg/m³",
+  "source_kind": "raw_csv",
+  "preprocessing_configuration": {
+    "forward_fill_limit": 3,
+    "median_fallback": false,
+    "outlier_method": "rolling_hampel",
+    "threshold": 3.0,
+    "window_hours": 24,
+    "min_history": 6,
+    "outlier_policy": "flag_only"
+  },
+  "feature_names": [
+    "PM2.5",
+    "PM10",
+    "SO2",
+    "NO2",
+    "CO",
+    "TEMP",
+    "PRES",
+    "DEWP",
+    "RAIN",
+    "WSPM",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "month_sin",
+    "month_cos",
+    "wind_dir_sin",
+    "wind_dir_cos"
+  ],
+  "feature_count": 18,
+  "time_series_configuration": {
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "validation_start": null,
+    "test_start": null,
+    "sampling_frequency": "1h",
+    "window_size": 24,
+    "stride": 1,
+    "prediction_horizon": 0,
+    "feature_scaling_method": "standard",
+    "scale_target": false,
+    "forward_fill_limit": 3,
+    "training_median_fallback": false,
+    "missing_input_policy": "reject_sequences",
+    "historical_context_policy": "reset",
+    "cross_partition_context": false,
+    "random_seed": 42
+  },
+  "feature_configuration": {
+    "hour": true,
+    "day_of_week": true,
+    "month": true,
+    "wind_direction": true,
+    "lag_features": false,
+    "rolling_statistics": false,
+    "rate_of_change": false,
+    "missing_indicators": false,
+    "station_encoding": false,
+    "lags": [
+      1,
+      3,
+      6,
+      12,
+      24
+    ],
+    "lag_columns": null,
+    "rolling_windows": [
+      3,
+      6,
+      12,
+      24
+    ],
+    "rolling_stats": [
+      "mean",
+      "std",
+      "min",
+      "max"
+    ],
+    "rolling_columns": null,
+    "rolling_min_periods": 1,
+    "rolling_std_ddof": 1,
+    "difference_columns": null,
+    "unknown_wind": "raise",
+    "unknown_station": "raise"
+  },
+  "cleaning": {
+    "dataset_id": "o3",
+    "original_rows": 420768,
+    "exact_duplicates_removed": 0,
+    "conflicting_timestamps": 0,
+    "conflicting_observations": 0,
+    "conflict_examples": [],
+    "duplicate_policy": "raise",
+    "original_missing_counts": {
+      "PM2.5": 8739,
+      "PM10": 6449,
+      "SO2": 9021,
+      "NO2": 12116,
+      "CO": 20701,
+      "TEMP": 398,
+      "PRES": 393,
+      "DEWP": 403,
+      "RAIN": 390,
+      "wd": 1822,
+      "WSPM": 318,
+      "O3": 13277
+    },
+    "invalid_marker_counts": {
+      "PM2.5": 0,
+      "PM10": 0,
+      "SO2": 0,
+      "NO2": 0,
+      "CO": 0,
+      "TEMP": 0,
+      "PRES": 0,
+      "DEWP": 0,
+      "RAIN": 0,
+      "wd": 0,
+      "WSPM": 0,
+      "O3": 0
+    },
+    "infinite_value_counts": {
+      "PM2.5": 0,
+      "PM10": 0,
+      "SO2": 0,
+      "NO2": 0,
+      "CO": 0,
+      "TEMP": 0,
+      "PRES": 0,
+      "DEWP": 0,
+      "RAIN": 0,
+      "WSPM": 0,
+      "O3": 0
+    },
+    "malformed_observations": 0,
+    "cleaned_rows": 420768,
+    "conflict_rows_removed": 0,
+    "missing_feature_counts": {
+      "PM2.5": 8739,
+      "PM10": 6449,
+      "SO2": 9021,
+      "NO2": 12116,
+      "CO": 20701,
+      "TEMP": 398,
+      "PRES": 393,
+      "DEWP": 403,
+      "RAIN": 390,
+      "wd": 1822,
+      "WSPM": 318
+    },
+    "missing_target_count": 13277,
+    "number_of_stations": 12,
+    "temporal_gaps": {
+      "count": 0,
+      "irregular_intervals": 0,
+      "intervals": []
+    },
+    "decisions": [
+      "Only configured missing markers and numerical infinities are replaced with NaN; valid negative temperatures are retained.",
+      "Exact raw duplicates are removed. Conflicting temporal identifiers use the explicit duplicate policy; no averaging.",
+      "Missing targets and temporal metadata are retained. No imputation, outlier correction, or scaling in stateless cleaning.",
+      "Malformed numeric types, missing station IDs, and malformed timestamps cause explicit errors."
+    ]
+  },
+  "split": {
+    "dataset_id": "o3",
+    "configured_ratios": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "method": "unique_timestamp_cumulative_floor",
+    "validation_start": "2015-12-18T16:00:00",
+    "test_start": "2016-07-24T20:00:00",
+    "global_start": "2013-03-01T00:00:00",
+    "global_end_exclusive": "2017-03-01T00:00:00",
+    "partitions": {
+      "train": {
+        "interval_start_inclusive": "2013-03-01T00:00:00",
+        "interval_end_exclusive": "2015-12-18T16:00:00",
+        "observed_start": "2013-03-01T00:00:00",
+        "observed_end": "2015-12-18T15:00:00",
+        "observations": 294528,
+        "available_targets": 284604,
+        "missing_targets": 9924,
+        "stations": 12,
+        "per_station": {
+          "Aotizhongxin": {
+            "observations": 24544,
+            "available_targets": 23137,
+            "missing_targets": 1407
+          },
+          "Changping": {
+            "observations": 24544,
+            "available_targets": 24061,
+            "missing_targets": 483
+          },
+          "Dingling": {
+            "observations": 24544,
+            "available_targets": 23830,
+            "missing_targets": 714
+          },
+          "Dongsi": {
+            "observations": 24544,
+            "available_targets": 24224,
+            "missing_targets": 320
+          },
+          "Guanyuan": {
+            "observations": 24544,
+            "available_targets": 23485,
+            "missing_targets": 1059
+          },
+          "Gucheng": {
+            "observations": 24544,
+            "available_targets": 23921,
+            "missing_targets": 623
+          },
+          "Huairou": {
+            "observations": 24544,
+            "available_targets": 23582,
+            "missing_targets": 962
+          },
+          "Nongzhanguan": {
+            "observations": 24544,
+            "available_targets": 24162,
+            "missing_targets": 382
+          },
+          "Shunyi": {
+            "observations": 24544,
+            "available_targets": 23997,
+            "missing_targets": 547
+          },
+          "Tiantan": {
+            "observations": 24544,
+            "available_targets": 23826,
+            "missing_targets": 718
+          },
+          "Wanliu": {
+            "observations": 24544,
+            "available_targets": 22707,
+            "missing_targets": 1837
+          },
+          "Wanshouxigong": {
+            "observations": 24544,
+            "available_targets": 23672,
+            "missing_targets": 872
+          }
+        },
+        "actual_row_ratio": 0.6999771845767739,
+        "unique_timestamps": 24544,
+        "actual_timestamp_ratio": 0.6999771845767739
+      },
+      "validation": {
+        "interval_start_inclusive": "2015-12-18T16:00:00",
+        "interval_end_exclusive": "2016-07-24T20:00:00",
+        "observed_start": "2015-12-18T16:00:00",
+        "observed_end": "2016-07-24T19:00:00",
+        "observations": 63120,
+        "available_targets": 61525,
+        "missing_targets": 1595,
+        "stations": 12,
+        "per_station": {
+          "Aotizhongxin": {
+            "observations": 5260,
+            "available_targets": 5100,
+            "missing_targets": 160
+          },
+          "Changping": {
+            "observations": 5260,
+            "available_targets": 5198,
+            "missing_targets": 62
+          },
+          "Dingling": {
+            "observations": 5260,
+            "available_targets": 4862,
+            "missing_targets": 398
+          },
+          "Dongsi": {
+            "observations": 5260,
+            "available_targets": 5068,
+            "missing_targets": 192
+          },
+          "Guanyuan": {
+            "observations": 5260,
+            "available_targets": 5226,
+            "missing_targets": 34
+          },
+          "Gucheng": {
+            "observations": 5260,
+            "available_targets": 5230,
+            "missing_targets": 30
+          },
+          "Huairou": {
+            "observations": 5260,
+            "available_targets": 5180,
+            "missing_targets": 80
+          },
+          "Nongzhanguan": {
+            "observations": 5260,
+            "available_targets": 5224,
+            "missing_targets": 36
+          },
+          "Shunyi": {
+            "observations": 5260,
+            "available_targets": 4970,
+            "missing_targets": 290
+          },
+          "Tiantan": {
+            "observations": 5260,
+            "available_targets": 5218,
+            "missing_targets": 42
+          },
+          "Wanliu": {
+            "observations": 5260,
+            "available_targets": 5113,
+            "missing_targets": 147
+          },
+          "Wanshouxigong": {
+            "observations": 5260,
+            "available_targets": 5136,
+            "missing_targets": 124
+          }
+        },
+        "actual_row_ratio": 0.15001140771161306,
+        "unique_timestamps": 5260,
+        "actual_timestamp_ratio": 0.15001140771161306
+      },
+      "test": {
+        "interval_start_inclusive": "2016-07-24T20:00:00",
+        "interval_end_exclusive": "2017-03-01T00:00:00",
+        "observed_start": "2016-07-24T20:00:00",
+        "observed_end": "2017-02-28T23:00:00",
+        "observations": 63120,
+        "available_targets": 61362,
+        "missing_targets": 1758,
+        "stations": 12,
+        "per_station": {
+          "Aotizhongxin": {
+            "observations": 5260,
+            "available_targets": 5108,
+            "missing_targets": 152
+          },
+          "Changping": {
+            "observations": 5260,
+            "available_targets": 5201,
+            "missing_targets": 59
+          },
+          "Dingling": {
+            "observations": 5260,
+            "available_targets": 5158,
+            "missing_targets": 102
+          },
+          "Dongsi": {
+            "observations": 5260,
+            "available_targets": 5108,
+            "missing_targets": 152
+          },
+          "Guanyuan": {
+            "observations": 5260,
+            "available_targets": 5180,
+            "missing_targets": 80
+          },
+          "Gucheng": {
+            "observations": 5260,
+            "available_targets": 5184,
+            "missing_targets": 76
+          },
+          "Huairou": {
+            "observations": 5260,
+            "available_targets": 5151,
+            "missing_targets": 109
+          },
+          "Nongzhanguan": {
+            "observations": 5260,
+            "available_targets": 5172,
+            "missing_targets": 88
+          },
+          "Shunyi": {
+            "observations": 5260,
+            "available_targets": 4608,
+            "missing_targets": 652
+          },
+          "Tiantan": {
+            "observations": 5260,
+            "available_targets": 5177,
+            "missing_targets": 83
+          },
+          "Wanliu": {
+            "observations": 5260,
+            "available_targets": 5137,
+            "missing_targets": 123
+          },
+          "Wanshouxigong": {
+            "observations": 5260,
+            "available_targets": 5178,
+            "missing_targets": 82
+          }
+        },
+        "actual_row_ratio": 0.15001140771161306,
+        "unique_timestamps": 5260,
+        "actual_timestamp_ratio": 0.15001140771161306
+      }
+    },
+    "policy": "Shared half-open global timestamp intervals across all stations; no shuffling or target filtering before splitting."
+  },
+  "feature_scaler_fit_rows": 277482,
+  "target_scaler_fit_rows": 0,
+  "scaler_fit_scope": "Complete-input training observations, including useful context rows with missing labels; independent target fit uses finite training labels only.",
+  "preprocessing_fit_scope": "Training partition only; anomalies remain flag-only and training median fallback is disabled by default.",
+  "partition_context_policy": "Reset preprocessing, feature and sequence context at each partition boundary. No cross-partition observations used.",
+  "sequence_configuration": "Start candidates 0,stride,2*stride per station, fixed-length windows. Accepted sequences sorted by input endpoint time then station.",
+  "rejection_priority": [
+    "incomplete_window",
+    "target_outside_partition",
+    "temporal_gap",
+    "nonfinite_input_history",
+    "missing_or_nonfinite_target"
+  ],
+  "rejection_semantics": "Exclusive reasons sum to rejected candidates. Overlapping diagnostics can exceed that total; missing/gap checks are defined only where the needed indices exist.",
+  "partitions": {
+    "train": {
+      "observations": 294528,
+      "sequences": 257197,
+      "candidates": 294528,
+      "exclusive_rejections": {
+        "incomplete_window": 276,
+        "target_outside_partition": 0,
+        "temporal_gap": 0,
+        "nonfinite_input_history": 31442,
+        "missing_or_nonfinite_target": 5613
+      },
+      "overlapping_diagnostics": {
+        "incomplete_window": 276,
+        "target_outside_partition": 0,
+        "temporal_gap": 0,
+        "nonfinite_input_history": 31442,
+        "missing_or_nonfinite_target": 9918
+      },
+      "per_station": {
+        "Aotizhongxin": {
+          "observations": 24544,
+          "candidate_sequences": 24544,
+          "valid_sequences": 21330,
+          "rejected_sequences": 3214,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 2468,
+            "missing_or_nonfinite_target": 723
+          },
+          "available_targets": 23137
+        },
+        "Changping": {
+          "observations": 24544,
+          "candidate_sequences": 24544,
+          "valid_sequences": 21645,
+          "rejected_sequences": 2899,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 2682,
+            "missing_or_nonfinite_target": 194
+          },
+          "available_targets": 24061
+        },
+        "Dingling": {
+          "observations": 24544,
+          "candidate_sequences": 24544,
+          "valid_sequences": 20789,
+          "rejected_sequences": 3755,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 3378,
+            "missing_or_nonfinite_target": 354
+          },
+          "available_targets": 23830
+        },
+        "Dongsi": {
+          "observations": 24544,
+          "candidate_sequences": 24544,
+          "valid_sequences": 20105,
+          "rejected_sequences": 4439,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 4281,
+            "missing_or_nonfinite_target": 135
+          },
+          "available_targets": 24224
+        },
+        "Guanyuan": {
+          "observations": 24544,
+          "candidate_sequences": 24544,
+          "valid_sequences": 21744,
+          "rejected_sequences": 2800,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 2255,
+            "missing_or_nonfinite_target": 522
+          },
+          "available_targets": 23485
+        },
+        "Gucheng": {
+          "observations": 24544,
+          "candidate_sequences": 24544,
+          "valid_sequences": 21673,
+          "rejected_sequences": 2871,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 2494,
+            "missing_or_nonfinite_target": 354
+          },
+          "available_targets": 23921
+        },
+        "Huairou": {
+          "observations": 24544,
+          "candidate_sequences": 24544,
+          "valid_sequences": 21384,
+          "rejected_sequences": 3160,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 2641,
+            "missing_or_nonfinite_target": 496
+          },
+          "available_targets": 23582
+        },
+        "Nongzhanguan": {
+          "observations": 24544,
+          "candidate_sequences": 24544,
+          "valid_sequences": 22515,
+          "rejected_sequences": 2029,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 1791,
+            "missing_or_nonfinite_target": 215
+          },
+          "available_targets": 24162
+        },
+        "Shunyi": {
+          "observations": 24544,
+          "candidate_sequences": 24544,
+          "valid_sequences": 21496,
+          "rejected_sequences": 3048,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 2638,
+            "missing_or_nonfinite_target": 387
+          },
+          "available_targets": 23997
+        },
+        "Tiantan": {
+          "observations": 24544,
+          "candidate_sequences": 24544,
+          "valid_sequences": 22006,
+          "rejected_sequences": 2538,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 2050,
+            "missing_or_nonfinite_target": 465
+          },
+          "available_targets": 23826
+        },
+        "Wanliu": {
+          "observations": 24544,
+          "candidate_sequences": 24544,
+          "valid_sequences": 20635,
+          "rejected_sequences": 3909,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 2603,
+            "missing_or_nonfinite_target": 1283
+          },
+          "available_targets": 22707
+        },
+        "Wanshouxigong": {
+          "observations": 24544,
+          "candidate_sequences": 24544,
+          "valid_sequences": 21875,
+          "rejected_sequences": 2669,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 2161,
+            "missing_or_nonfinite_target": 485
+          },
+          "available_targets": 23672
+        }
+      },
+      "shape": [
+        257197,
+        24,
+        18
+      ],
+      "memory": {
+        "resident_array_bytes": 35625528,
+        "materialized_input_bytes": 444436416,
+        "materialized_payload_estimate_bytes": 493818240,
+        "batch_gather_index_bytes": 49381824
+      },
+      "adapter_shapes": {
+        "lstm": [
+          257197,
+          24,
+          18
+        ],
+        "cnn": [
+          257197,
+          18,
+          24
+        ],
+        "mlp": [
+          257197,
+          432
+        ],
+        "linear": [
+          257197,
+          432
+        ]
+      },
+      "first_sample": {
+        "endpoint": "2013-03-01T23:00:00.000000000",
+        "station": "Aotizhongxin",
+        "original_target": 36.0
+      }
+    },
+    "validation": {
+      "observations": 63120,
+      "sequences": 58794,
+      "candidates": 63120,
+      "exclusive_rejections": {
+        "incomplete_window": 276,
+        "target_outside_partition": 0,
+        "temporal_gap": 0,
+        "nonfinite_input_history": 2833,
+        "missing_or_nonfinite_target": 1217
+      },
+      "overlapping_diagnostics": {
+        "incomplete_window": 276,
+        "target_outside_partition": 0,
+        "temporal_gap": 0,
+        "nonfinite_input_history": 2833,
+        "missing_or_nonfinite_target": 1589
+      },
+      "per_station": {
+        "Aotizhongxin": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4885,
+          "rejected_sequences": 375,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 204,
+            "missing_or_nonfinite_target": 148
+          },
+          "available_targets": 5100
+        },
+        "Changping": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4953,
+          "rejected_sequences": 307,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 233,
+            "missing_or_nonfinite_target": 51
+          },
+          "available_targets": 5198
+        },
+        "Dingling": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4524,
+          "rejected_sequences": 736,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 323,
+            "missing_or_nonfinite_target": 390
+          },
+          "available_targets": 4862
+        },
+        "Dongsi": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4877,
+          "rejected_sequences": 383,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 265,
+            "missing_or_nonfinite_target": 95
+          },
+          "available_targets": 5068
+        },
+        "Guanyuan": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 5055,
+          "rejected_sequences": 205,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 150,
+            "missing_or_nonfinite_target": 32
+          },
+          "available_targets": 5226
+        },
+        "Gucheng": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 5112,
+          "rejected_sequences": 148,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 97,
+            "missing_or_nonfinite_target": 28
+          },
+          "available_targets": 5230
+        },
+        "Huairou": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4980,
+          "rejected_sequences": 280,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 195,
+            "missing_or_nonfinite_target": 62
+          },
+          "available_targets": 5180
+        },
+        "Nongzhanguan": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 5101,
+          "rejected_sequences": 159,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 105,
+            "missing_or_nonfinite_target": 31
+          },
+          "available_targets": 5224
+        },
+        "Shunyi": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4507,
+          "rejected_sequences": 753,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 550,
+            "missing_or_nonfinite_target": 180
+          },
+          "available_targets": 4970
+        },
+        "Tiantan": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4947,
+          "rejected_sequences": 313,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 260,
+            "missing_or_nonfinite_target": 30
+          },
+          "available_targets": 5218
+        },
+        "Wanliu": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4905,
+          "rejected_sequences": 355,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 195,
+            "missing_or_nonfinite_target": 137
+          },
+          "available_targets": 5113
+        },
+        "Wanshouxigong": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4948,
+          "rejected_sequences": 312,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 256,
+            "missing_or_nonfinite_target": 33
+          },
+          "available_targets": 5136
+        }
+      },
+      "shape": [
+        58794,
+        24,
+        18
+      ],
+      "memory": {
+        "resident_array_bytes": 7723056,
+        "materialized_input_bytes": 101596032,
+        "materialized_payload_estimate_bytes": 112884480,
+        "batch_gather_index_bytes": 11288448
+      },
+      "adapter_shapes": {
+        "lstm": [
+          58794,
+          24,
+          18
+        ],
+        "cnn": [
+          58794,
+          18,
+          24
+        ],
+        "mlp": [
+          58794,
+          432
+        ],
+        "linear": [
+          58794,
+          432
+        ]
+      },
+      "first_sample": {
+        "endpoint": "2015-12-19T15:00:00.000000000",
+        "station": "Aotizhongxin",
+        "original_target": 17.0
+      }
+    },
+    "test": {
+      "observations": 63120,
+      "sequences": 57296,
+      "candidates": 63120,
+      "exclusive_rejections": {
+        "incomplete_window": 276,
+        "target_outside_partition": 0,
+        "temporal_gap": 0,
+        "nonfinite_input_history": 4402,
+        "missing_or_nonfinite_target": 1146
+      },
+      "overlapping_diagnostics": {
+        "incomplete_window": 276,
+        "target_outside_partition": 0,
+        "temporal_gap": 0,
+        "nonfinite_input_history": 4402,
+        "missing_or_nonfinite_target": 1721
+      },
+      "per_station": {
+        "Aotizhongxin": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4909,
+          "rejected_sequences": 351,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 221,
+            "missing_or_nonfinite_target": 107
+          },
+          "available_targets": 5108
+        },
+        "Changping": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4890,
+          "rejected_sequences": 370,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 307,
+            "missing_or_nonfinite_target": 40
+          },
+          "available_targets": 5201
+        },
+        "Dingling": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4618,
+          "rejected_sequences": 642,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 567,
+            "missing_or_nonfinite_target": 52
+          },
+          "available_targets": 5158
+        },
+        "Dongsi": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4779,
+          "rejected_sequences": 481,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 410,
+            "missing_or_nonfinite_target": 48
+          },
+          "available_targets": 5108
+        },
+        "Guanyuan": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4872,
+          "rejected_sequences": 388,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 314,
+            "missing_or_nonfinite_target": 51
+          },
+          "available_targets": 5180
+        },
+        "Gucheng": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4843,
+          "rejected_sequences": 417,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 346,
+            "missing_or_nonfinite_target": 48
+          },
+          "available_targets": 5184
+        },
+        "Huairou": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4836,
+          "rejected_sequences": 424,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 334,
+            "missing_or_nonfinite_target": 67
+          },
+          "available_targets": 5151
+        },
+        "Nongzhanguan": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4744,
+          "rejected_sequences": 516,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 444,
+            "missing_or_nonfinite_target": 49
+          },
+          "available_targets": 5172
+        },
+        "Shunyi": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4132,
+          "rejected_sequences": 1128,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 649,
+            "missing_or_nonfinite_target": 456
+          },
+          "available_targets": 4608
+        },
+        "Tiantan": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4860,
+          "rejected_sequences": 400,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 312,
+            "missing_or_nonfinite_target": 65
+          },
+          "available_targets": 5177
+        },
+        "Wanliu": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4924,
+          "rejected_sequences": 336,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 212,
+            "missing_or_nonfinite_target": 101
+          },
+          "available_targets": 5137
+        },
+        "Wanshouxigong": {
+          "observations": 5260,
+          "candidate_sequences": 5260,
+          "valid_sequences": 4889,
+          "rejected_sequences": 371,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 286,
+            "missing_or_nonfinite_target": 62
+          },
+          "available_targets": 5178
+        }
+      },
+      "shape": [
+        57296,
+        24,
+        18
+      ],
+      "memory": {
+        "resident_array_bytes": 7687104,
+        "materialized_input_bytes": 99007488,
+        "materialized_payload_estimate_bytes": 110008320,
+        "batch_gather_index_bytes": 11000832
+      },
+      "adapter_shapes": {
+        "lstm": [
+          57296,
+          24,
+          18
+        ],
+        "cnn": [
+          57296,
+          18,
+          24
+        ],
+        "mlp": [
+          57296,
+          432
+        ],
+        "linear": [
+          57296,
+          432
+        ]
+      },
+      "first_sample": {
+        "endpoint": "2016-07-25T19:00:00.000000000",
+        "station": "Changping",
+        "original_target": 54.0
+      }
+    }
+  },
+  "randomness": "Seed recorded for future model work; no randomized splitting, filtering, or sampling occurs here.",
+  "source_sha256": {
+    "datasets/AirQualityUCI.csv": "13277ae5d8581e80b7be09d47c7d3d06fe9b8e957078f2cf6e859f955e62f996",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Aotizhongxin_20130301-20170228.csv": "a94fbcfc71708b6ffdc033360163d91efb7f675e496f6b5860929aa96b96351b",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Changping_20130301-20170228.csv": "a2e21402a6d95fb7043f87959e6e3dcbecb957aac356a6f8028a85b047c772e7",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Dingling_20130301-20170228.csv": "3d8dff81f18a80d9f455876a785642bffe1e9b9924ec1e6b7ce8cca790432eeb",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Dongsi_20130301-20170228.csv": "9c0020214425e5ee2a64d42f97a1f632e1d8f6b53ad50edd85a686cc7999f27e",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Guanyuan_20130301-20170228.csv": "59390fee3b032597b387491f5230e7edb90a8558e30217ebd6d9befbe669fbf9",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Gucheng_20130301-20170228.csv": "10ae48801ea55869fee56a48b885fb1127859c130551888d71673f34216ba951",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Huairou_20130301-20170228.csv": "812dcbe848b3ba2c2d25731064797bff803c46eb0c602156a1fa044df136dc26",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Nongzhanguan_20130301-20170228.csv": "572cf87b65ef543cd55d3a711b28474def224a46b0ec3fc8add8aaf13b67a487",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Shunyi_20130301-20170228.csv": "520b59e4ead3b0cfe7f1ed673e30275de8441e999db6f413d5172d2277b8c15a",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Tiantan_20130301-20170228.csv": "0743e34799cf1ee36195b73321b91baa5625276532e7263c588f68cdef3b4daa",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Wanliu_20130301-20170228.csv": "0b1a6d754a07f0def2f55434ddfa3870dcd0063b7f766a6f66b6c11bb05a377a",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Wanshouxigong_20130301-20170228.csv": "ab1d6a356d6997a45f6d657ad47de1e05a4a08d4a7015b38a329a90665ab74d0"
+  },
+  "leakage_checks": {
+    "training_precedes_validation": true,
+    "validation_precedes_test": true,
+    "statistical_fits": "Training only; verified by synthetic perturbation tests.",
+    "partition_context": "Reset; no cross-partition history."
+  },
+  "figures": [
+    "figures/o3_sequences.png",
+    "figures/o3_stations.png",
+    "figures/o3_sliding_window.html"
+  ]
+}
