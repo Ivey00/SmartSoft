@@ -1,0 +1,9 @@
+stage,station,window_hours,continuous_endpoints,excluded_missing_endpoint_target,excluded_incomplete_input_history_with_target,potentially_usable_sequences
+before_fill,single_series,6,9352,1683,398,7271
+before_fill,single_series,12,9346,1682,478,7186
+before_fill,single_series,24,9334,1682,617,7035
+before_fill,single_series,48,9310,1680,889,6741
+after_fill,single_series,6,9352,1683,352,7317
+after_fill,single_series,12,9346,1682,414,7250
+after_fill,single_series,24,9334,1682,522,7130
+after_fill,single_series,48,9310,1680,734,6896

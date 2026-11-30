@@ -1,0 +1,197 @@
+{
+  "dataset_id": "o3",
+  "status": "success",
+  "scope": "Preliminary diagnostics only, not final model preprocessing or threshold tuning.",
+  "environment": {
+    "python": "3.13.18",
+    "pandas": "3.1.1"
+  },
+  "cleaning": {
+    "dataset_id": "o3",
+    "original_rows": 420768,
+    "exact_duplicates_removed": 0,
+    "conflicting_timestamps": 0,
+    "conflicting_observations": 0,
+    "conflict_examples": [],
+    "duplicate_policy": "raise",
+    "original_missing_counts": {
+      "PM2.5": 8739,
+      "PM10": 6449,
+      "SO2": 9021,
+      "NO2": 12116,
+      "CO": 20701,
+      "TEMP": 398,
+      "PRES": 393,
+      "DEWP": 403,
+      "RAIN": 390,
+      "wd": 1822,
+      "WSPM": 318,
+      "O3": 13277
+    },
+    "invalid_marker_counts": {
+      "PM2.5": 0,
+      "PM10": 0,
+      "SO2": 0,
+      "NO2": 0,
+      "CO": 0,
+      "TEMP": 0,
+      "PRES": 0,
+      "DEWP": 0,
+      "RAIN": 0,
+      "wd": 0,
+      "WSPM": 0,
+      "O3": 0
+    },
+    "infinite_value_counts": {
+      "PM2.5": 0,
+      "PM10": 0,
+      "SO2": 0,
+      "NO2": 0,
+      "CO": 0,
+      "TEMP": 0,
+      "PRES": 0,
+      "DEWP": 0,
+      "RAIN": 0,
+      "WSPM": 0,
+      "O3": 0
+    },
+    "malformed_observations": 0,
+    "cleaned_rows": 420768,
+    "conflict_rows_removed": 0,
+    "missing_feature_counts": {
+      "PM2.5": 8739,
+      "PM10": 6449,
+      "SO2": 9021,
+      "NO2": 12116,
+      "CO": 20701,
+      "TEMP": 398,
+      "PRES": 393,
+      "DEWP": 403,
+      "RAIN": 390,
+      "wd": 1822,
+      "WSPM": 318
+    },
+    "missing_target_count": 13277,
+    "number_of_stations": 12,
+    "temporal_gaps": {
+      "count": 0,
+      "irregular_intervals": 0,
+      "intervals": []
+    },
+    "decisions": [
+      "Only configured missing markers and numerical infinities are replaced with NaN; valid negative temperatures are retained.",
+      "Exact raw duplicates are removed. Conflicting temporal identifiers use the explicit duplicate policy; no averaging.",
+      "Missing targets and temporal metadata are retained. No imputation, outlier correction, or scaling in stateless cleaning.",
+      "Malformed numeric types, missing station IDs, and malformed timestamps cause explicit errors."
+    ]
+  },
+  "causal_fill_diagnostic": {
+    "limit_hours": 3,
+    "median_fallback": false,
+    "repaired_input_counts": {
+      "PM2.5": 4543,
+      "PM10": 3515,
+      "SO2": 4291,
+      "NO2": 5540,
+      "CO": 7200,
+      "TEMP": 318,
+      "PRES": 317,
+      "DEWP": 323,
+      "RAIN": 318,
+      "wd": 1725,
+      "WSPM": 270
+    },
+    "repaired_observations": 15281,
+    "unresolved_feature_counts": {
+      "PM2.5": 4196,
+      "PM10": 2934,
+      "SO2": 4730,
+      "NO2": 6576,
+      "CO": 13501,
+      "TEMP": 80,
+      "PRES": 76,
+      "DEWP": 80,
+      "RAIN": 72,
+      "wd": 97,
+      "WSPM": 48
+    },
+    "unresolved_observations": 19102,
+    "missing_target_count": 13277
+  },
+  "causal_anomalies": {
+    "method": "causal_rolling_hampel",
+    "threshold": 3,
+    "anomaly_counts": {
+      "PM2.5": 62927,
+      "PM10": 51830,
+      "SO2": 68137,
+      "NO2": 39972,
+      "CO": 61734,
+      "TEMP": 17701,
+      "PRES": 51058,
+      "DEWP": 58643,
+      "RAIN": 14650,
+      "WSPM": 23362
+    },
+    "anomalous_observations": 230530,
+    "eligible_counts": {
+      "PM2.5": 411501,
+      "PM10": 413954,
+      "SO2": 411209,
+      "NO2": 408071,
+      "CO": 399216,
+      "TEMP": 420298,
+      "PRES": 420303,
+      "DEWP": 420293,
+      "RAIN": 420306,
+      "WSPM": 420378
+    },
+    "insufficient_reference_counts": {
+      "PM2.5": 528,
+      "PM10": 365,
+      "SO2": 538,
+      "NO2": 581,
+      "CO": 851,
+      "TEMP": 72,
+      "PRES": 72,
+      "DEWP": 72,
+      "RAIN": 72,
+      "WSPM": 72
+    },
+    "policy": "Flag only; high concentrations may be genuine environmental events.",
+    "zero_scale_tolerance": 1e-12,
+    "window_hours": 24,
+    "min_history": 6,
+    "reference_scope": "Past raw inputs in [t-window, t), separately per station; current observation excluded."
+  },
+  "remaining_issues": [
+    "Missing target labels remain unavailable for supervised samples; their rows are retained for historical context.",
+    "Anomaly flags require scientific review; no input or target outlier was automatically corrected.",
+    "No training-dependent imputation/scaling was fitted; chronological splitting is deferred.",
+    "Some input values remain NaN after three-hour forward filling.",
+    "Wind direction remains categorical; encoding is deferred."
+  ],
+  "assumptions": [
+    "Naive source timestamps; one-hour sampling. Any non-hourly step resets forward filling.",
+    "PRSA stations are independent streams; statistics and repairs never cross stations.",
+    "Rolling Hampel uses exact historical median/MAD in [t-24h, t); at least six finite past values.",
+    "Zero MAD uses a 1e-12 numerical tolerance. Low-variance features such as rainfall can generate many review flags.",
+    "Figures show the first seven days of the first station/series, without selecting intervals based on anomalies.",
+    "No processed datasets are exported. PCA anomaly detection is deferred as a possible future extension."
+  ],
+  "figure": "figures/o3_quality_diagnostics.png",
+  "source_sha256": {
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Aotizhongxin_20130301-20170228.csv": "a94fbcfc71708b6ffdc033360163d91efb7f675e496f6b5860929aa96b96351b",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Changping_20130301-20170228.csv": "a2e21402a6d95fb7043f87959e6e3dcbecb957aac356a6f8028a85b047c772e7",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Dingling_20130301-20170228.csv": "3d8dff81f18a80d9f455876a785642bffe1e9b9924ec1e6b7ce8cca790432eeb",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Dongsi_20130301-20170228.csv": "9c0020214425e5ee2a64d42f97a1f632e1d8f6b53ad50edd85a686cc7999f27e",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Guanyuan_20130301-20170228.csv": "59390fee3b032597b387491f5230e7edb90a8558e30217ebd6d9befbe669fbf9",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Gucheng_20130301-20170228.csv": "10ae48801ea55869fee56a48b885fb1127859c130551888d71673f34216ba951",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Huairou_20130301-20170228.csv": "812dcbe848b3ba2c2d25731064797bff803c46eb0c602156a1fa044df136dc26",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Nongzhanguan_20130301-20170228.csv": "572cf87b65ef543cd55d3a711b28474def224a46b0ec3fc8add8aaf13b67a487",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Shunyi_20130301-20170228.csv": "520b59e4ead3b0cfe7f1ed673e30275de8441e999db6f413d5172d2277b8c15a",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Tiantan_20130301-20170228.csv": "0743e34799cf1ee36195b73321b91baa5625276532e7263c588f68cdef3b4daa",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Wanliu_20130301-20170228.csv": "0b1a6d754a07f0def2f55434ddfa3870dcd0063b7f766a6f66b6c11bb05a377a",
+    "datasets/PRSA2017_Data_20130301-20170228/PRSA_Data_20130301-20170228/PRSA_Data_Wanshouxigong_20130301-20170228.csv": "ab1d6a356d6997a45f6d657ad47de1e05a4a08d4a7015b38a329a90665ab74d0"
+  }
+}

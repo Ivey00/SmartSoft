@@ -1,0 +1,3 @@
+# SYNTHETIC supervision demonstrations
+
+Signals and estimates are synthetic fixtures. No model is trained. CUSUM mean/std use a designated synthetic training reference; k/h and other settings are illustrative, not validated thresholds. Statistical alarms create SUSPECT status only. Physical values are not automatically corrected; FAULT requires explicit external confirmation. Missing/confirmed-fault targets can use soft estimates only when independent inputs and estimates are valid. No real-data fault metrics are claimed. Recovery delay describes alarm clearance, not independently verified sensor repair.

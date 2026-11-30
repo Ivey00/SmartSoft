@@ -1,0 +1,33 @@
+# Recommended interpreter: Python 3.11 (64-bit).
+# Resolve in .venv, then freeze to requirements-lock.txt after successful checks.
+
+# Data manipulation and scientific computing
+numpy
+pandas
+scipy
+
+# Machine learning and deep learning
+scikit-learn
+joblib
+torch
+
+# Time-series analysis
+statsmodels
+
+# Scientific visualization and interactive/animated charts
+matplotlib
+pillow
+seaborn
+plotly
+nbformat
+ipywidgets
+anywidget
+
+# Jupyter notebooks
+jupyterlab
+notebook
+ipykernel
+
+# Testing
+pytest
+pytest-cov
