@@ -1,0 +1,9 @@
+stage,window_hours,continuous_endpoints,excluded_missing_endpoint_target,excluded_incomplete_input_history_with_target,potentially_usable_sequences
+before_fill,6,420708,13271,61768,345669
+before_fill,12,420636,13271,97118,310247
+before_fill,24,420492,13271,153382,253839
+before_fill,48,420204,13270,229415,177519
+after_fill,6,420708,13271,19204,388233
+after_fill,12,420636,13271,24195,383170
+after_fill,24,420492,13271,33471,373750
+after_fill,48,420204,13270,50572,356362

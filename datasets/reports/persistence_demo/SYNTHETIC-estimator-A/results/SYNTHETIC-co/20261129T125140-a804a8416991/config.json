@@ -1,0 +1,9 @@
+{
+  "preparation": {},
+  "model_hyperparameters": null,
+  "training_configuration": {
+    "synthetic_fixture": true,
+    "model_trained": false,
+    "device": "cpu"
+  }
+}

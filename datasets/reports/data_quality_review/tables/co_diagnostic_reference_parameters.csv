@@ -1,0 +1,17 @@
+method,station,feature,center,scale,finite_reference_count,zero_scale
+sigma,single_series,PT08.S1(CO),1221.2349570200572,232.5550169587344,698,False
+sigma,single_series,PT08.S2(NMHC),942.3667621776505,255.76868833478514,698,False
+sigma,single_series,PT08.S3(NOx),997.541547277937,262.17514021689624,698,False
+sigma,single_series,PT08.S4(NO2),1586.650429799427,272.2849897130293,698,False
+sigma,single_series,PT08.S5(O3),1022.7163323782235,367.6544289567776,698,False
+sigma,single_series,T,15.037965616045845,4.56613043513654,698,False
+sigma,single_series,RH,50.20214899713468,14.197326455229772,698,False
+sigma,single_series,AH,0.8237946991404012,0.14413964968345583,698,False
+hampel,single_series,PT08.S1(CO),1202.0,257.23109999999997,698,False
+hampel,single_series,PT08.S2(NMHC),933.0,275.0223,698,False
+hampel,single_series,PT08.S3(NOx),946.0,235.7334,698,False
+hampel,single_series,PT08.S4(NO2),1554.0,262.42019999999997,698,False
+hampel,single_series,PT08.S5(O3),991.0,363.9783,698,False
+hampel,single_series,T,14.75,4.59606,698,False
+hampel,single_series,RH,51.75,15.493170000000003,698,False
+hampel,single_series,AH,0.8344,0.1532267099999999,698,False

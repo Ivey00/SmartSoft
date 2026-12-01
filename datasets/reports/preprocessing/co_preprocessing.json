@@ -1,0 +1,162 @@
+{
+  "dataset_id": "co",
+  "status": "success",
+  "scope": "Preliminary diagnostics only, not final model preprocessing or threshold tuning.",
+  "environment": {
+    "python": "3.13.18",
+    "pandas": "3.1.1"
+  },
+  "cleaning": {
+    "dataset_id": "co",
+    "original_rows": 9357,
+    "exact_duplicates_removed": 0,
+    "conflicting_timestamps": 0,
+    "conflicting_observations": 0,
+    "conflict_examples": [],
+    "duplicate_policy": "raise",
+    "original_missing_counts": {
+      "PT08.S1(CO)": 0,
+      "PT08.S2(NMHC)": 0,
+      "PT08.S3(NOx)": 0,
+      "PT08.S4(NO2)": 0,
+      "PT08.S5(O3)": 0,
+      "T": 0,
+      "RH": 0,
+      "AH": 0,
+      "CO(GT)": 0
+    },
+    "invalid_marker_counts": {
+      "PT08.S1(CO)": 366,
+      "PT08.S2(NMHC)": 366,
+      "PT08.S3(NOx)": 366,
+      "PT08.S4(NO2)": 366,
+      "PT08.S5(O3)": 366,
+      "T": 366,
+      "RH": 366,
+      "AH": 366,
+      "CO(GT)": 1683
+    },
+    "infinite_value_counts": {
+      "PT08.S1(CO)": 0,
+      "PT08.S2(NMHC)": 0,
+      "PT08.S3(NOx)": 0,
+      "PT08.S4(NO2)": 0,
+      "PT08.S5(O3)": 0,
+      "T": 0,
+      "RH": 0,
+      "AH": 0,
+      "CO(GT)": 0
+    },
+    "malformed_observations": 0,
+    "cleaned_rows": 9357,
+    "conflict_rows_removed": 0,
+    "missing_feature_counts": {
+      "PT08.S1(CO)": 366,
+      "PT08.S2(NMHC)": 366,
+      "PT08.S3(NOx)": 366,
+      "PT08.S4(NO2)": 366,
+      "PT08.S5(O3)": 366,
+      "T": 366,
+      "RH": 366,
+      "AH": 366
+    },
+    "missing_target_count": 1683,
+    "number_of_stations": null,
+    "temporal_gaps": {
+      "count": 0,
+      "irregular_intervals": 0,
+      "intervals": []
+    },
+    "decisions": [
+      "Only configured missing markers and numerical infinities are replaced with NaN; valid negative temperatures are retained.",
+      "Exact raw duplicates are removed. Conflicting temporal identifiers use the explicit duplicate policy; no averaging.",
+      "Missing targets and temporal metadata are retained. No imputation, outlier correction, or scaling in stateless cleaning.",
+      "Malformed numeric types, missing station IDs, and malformed timestamps cause explicit errors."
+    ]
+  },
+  "causal_fill_diagnostic": {
+    "limit_hours": 3,
+    "median_fallback": false,
+    "repaired_input_counts": {
+      "PT08.S1(CO)": 42,
+      "PT08.S2(NMHC)": 42,
+      "PT08.S3(NOx)": 42,
+      "PT08.S4(NO2)": 42,
+      "PT08.S5(O3)": 42,
+      "T": 42,
+      "RH": 42,
+      "AH": 42
+    },
+    "repaired_observations": 42,
+    "unresolved_feature_counts": {
+      "PT08.S1(CO)": 324,
+      "PT08.S2(NMHC)": 324,
+      "PT08.S3(NOx)": 324,
+      "PT08.S4(NO2)": 324,
+      "PT08.S5(O3)": 324,
+      "T": 324,
+      "RH": 324,
+      "AH": 324
+    },
+    "unresolved_observations": 324,
+    "missing_target_count": 1683
+  },
+  "causal_anomalies": {
+    "method": "causal_rolling_hampel",
+    "threshold": 3,
+    "anomaly_counts": {
+      "PT08.S1(CO)": 285,
+      "PT08.S2(NMHC)": 279,
+      "PT08.S3(NOx)": 488,
+      "PT08.S4(NO2)": 401,
+      "PT08.S5(O3)": 339,
+      "T": 424,
+      "RH": 422,
+      "AH": 1279
+    },
+    "anomalous_observations": 2522,
+    "eligible_counts": {
+      "PT08.S1(CO)": 8949,
+      "PT08.S2(NMHC)": 8949,
+      "PT08.S3(NOx)": 8949,
+      "PT08.S4(NO2)": 8949,
+      "PT08.S5(O3)": 8949,
+      "T": 8949,
+      "RH": 8949,
+      "AH": 8949
+    },
+    "insufficient_reference_counts": {
+      "PT08.S1(CO)": 42,
+      "PT08.S2(NMHC)": 42,
+      "PT08.S3(NOx)": 42,
+      "PT08.S4(NO2)": 42,
+      "PT08.S5(O3)": 42,
+      "T": 42,
+      "RH": 42,
+      "AH": 42
+    },
+    "policy": "Flag only; high concentrations may be genuine environmental events.",
+    "zero_scale_tolerance": 1e-12,
+    "window_hours": 24,
+    "min_history": 6,
+    "reference_scope": "Past raw inputs in [t-window, t), separately per station; current observation excluded."
+  },
+  "remaining_issues": [
+    "Missing target labels remain unavailable for supervised samples; their rows are retained for historical context.",
+    "Anomaly flags require scientific review; no input or target outlier was automatically corrected.",
+    "No training-dependent imputation/scaling was fitted; chronological splitting is deferred.",
+    "Some input values remain NaN after three-hour forward filling."
+  ],
+  "assumptions": [
+    "Naive source timestamps; one-hour sampling. Any non-hourly step resets forward filling.",
+    "PRSA stations are independent streams; statistics and repairs never cross stations.",
+    "Rolling Hampel uses exact historical median/MAD in [t-24h, t); at least six finite past values.",
+    "Zero MAD uses a 1e-12 numerical tolerance. Low-variance features such as rainfall can generate many review flags.",
+    "Figures show the first seven days of the first station/series, without selecting intervals based on anomalies.",
+    "No processed datasets are exported. PCA anomaly detection is deferred as a possible future extension."
+  ],
+  "figure": "figures/co_quality_diagnostics.png",
+  "source_sha256": {
+    "datasets/AirQualityUCI.csv": "13277ae5d8581e80b7be09d47c7d3d06fe9b8e957078f2cf6e859f955e62f996"
+  }
+}

@@ -1,0 +1,9 @@
+feature,available_reference_windows,eligible_current_observations,zero_mad_windows,zero_mad_pct_of_available_windows,near_zero_nonzero_mad_windows,constant_historical_windows,nonconstant_histories_with_zero_mad,flags_with_zero_mad,flags_with_near_zero_nonzero_mad
+PT08.S1(CO),9119,8949,0,0.0,0,0,0,0,0
+PT08.S2(NMHC),9119,8949,0,0.0,0,0,0,0,0
+PT08.S3(NOx),9119,8949,0,0.0,0,0,0,0,0
+PT08.S4(NO2),9119,8949,0,0.0,0,0,0,0,0
+PT08.S5(O3),9119,8949,0,0.0,0,0,0,0,0
+T,9119,8949,0,0.0,0,0,0,0,0
+RH,9119,8949,0,0.0,0,0,0,0,0
+AH,9119,8949,0,0.0,0,0,0,0,0
