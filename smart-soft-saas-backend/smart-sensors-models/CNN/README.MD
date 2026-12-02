@@ -183,3 +183,64 @@ $env:PYTHONPATH = (Join-Path (Get-Location).Path 'smart-soft-saas-backend')
 ```
 
 La suite comprend les tests du modèle, de l’entraînement, de l’évaluation, de l’optimisation et de l’inférence, avec des tests synthétiques pour les contrats qui ne nécessitent pas les datasets réels.
+
+## R?sultats de r?f?rence et analyse finale
+
+Les r?sultats ci-dessous correspondent aux quatre runs de r?f?rence conserv?s dans `results/`.
+Les m?triques sont calcul?es sur la partition de test. La couverture des pr?dictions est de 100 % pour les quatre exp?riences.
+
+| Gaz | Run de r?f?rence | Unit? | MAE | RMSE | NRMSE | R? |
+|---|---|---:|---:|---:|---:|---:|
+| CO | `20261201T175923-ad8334b212cf` | mg/m? | 0.341 | 0.485 | 0.0656 | 0.8514 |
+| NOx | `20261201T202157-0a91e017ad0a` | ppb | 111.846 | 141.397 | 0.1514 | 0.3604 |
+| SO2 | `20261201T233726-636889c227fc` | ?g/m? | 9.072 | 14.696 | 0.0491 | -0.1078 |
+| O3 | `20261202T060541-2d9efe16daaa` | ?g/m? | 12.617 | 18.531 | 0.0371 | 0.8324 |
+
+### Interpr?tation
+
+- **CO** : bonne capacit? explicative sur le jeu de test, avec un R? d'environ 0.85.
+- **NOx** : performance plus limit?e, avec un R? d'environ 0.36. Une am?lioration du mod?le et des variables d'entr?e reste possible.
+- **SO2** : le R? n?gatif indique que le mod?le fait moins bien, sur cette partition, qu'une pr?diction constante ?gale ? la moyenne des valeurs r?elles. Ce r?sultat doit ?tre consid?r? comme une limite importante.
+- **O3** : bonne capacit? explicative, avec un R? d'environ 0.83.
+
+Les NRMSE sont des ratios et non des pourcentages dans les rapports produits. Les MAE et RMSE sont exprim?es dans l'unit? propre ? chaque cible. Il ne faut donc pas comparer directement leurs valeurs absolues entre les gaz.
+
+Les r?sultats par station sont disponibles dans `station_metrics.json` pour SO2 et O3. Les rapports CO et NOx ne disposent pas de m?triques par station.
+
+### Notebook d'analyse
+
+Le notebook `notebooks/CNN_Complete_Analysis.ipynb` regroupe l'analyse des quatre exp?riences de r?f?rence : comparaison des valeurs mesur?es et pr?dites, courbes de perte, erreurs et r?sidus, ainsi que les visualisations par station lorsqu'elles sont disponibles.
+
+Une version HTML export?e est ?galement disponible :
+`notebooks/CNN_Complete_Analysis.html`.
+
+Ces fichiers pr?sentent les r?sultats d?j? enregistr?s. Leur consultation ne lance pas de nouvel entra?nement ni de campagne de pr?diction.
+
+### Inf?rence et persistance
+
+Le module d'inf?rence permet de charger un run termin?, de v?rifier ses artefacts et de produire des estimations ? partir d'observations horaires successives. La gestion des historiques est s?par?e par station pour les datasets PRSA.
+
+Le module de persistance v?rifie notamment les manifestes, les chemins d'artefacts et leurs empreintes, et prend en charge la sauvegarde et la r?cup?ration des r?sultats et de leur provenance.
+
+### Supervision et simulation de d?fauts
+
+Le projet comprend des m?canismes de supervision et des outils de simulation de d?fauts, accompagn?s de tests d?di?s. Les exp?riences de simulation ne sont pas assimil?es ? des mesures r?elles sur des capteurs physiques.
+
+### Validation logicielle
+
+Derni?re ex?cution compl?te de la suite de tests :
+
+- 201 tests collect?s ;
+- 200 tests r?ussis ;
+- 1 test ignor? ;
+- 0 ?chec.
+
+Le test ignor? concerne la v?rification du rejet d'un chemin symbolique et d?pend des permissions de cr?ation de liens symboliques sous Windows.
+
+Les tests couvrent notamment le mod?le, l'entra?nement, l'?valuation, l'optimisation, l'inf?rence, la simulation de d?fauts, la supervision et la persistance.
+
+### Limites et perspectives
+
+Les performances diff?rent selon le gaz et le dataset. Les r?sultats NOx et particuli?rement SO2 montrent qu'une architecture commune ne garantit pas des performances ?quivalentes sur toutes les cibles.
+
+Les pistes d'am?lioration comprennent l'analyse des erreurs par station et par p?riode, l'?tude des variables d'entr?e, l'optimisation des hyperparam?tres et l'?valuation de variantes d'architecture. Toute comparaison future doit conserver le protocole de s?paration temporelle partag? et ?viter d'utiliser le jeu de test pour s?lectionner les mod?les.
