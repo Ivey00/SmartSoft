@@ -1,0 +1,11 @@
+# LSTM-local runtime files; experiment outputs are already ignored by the root.
+.jupyter/
+.ipython/
+t/
+s/
+u/
+v/
+test-runtime/
+__pycache__/
+.cache/
+notebooks/.ipynb_checkpoints/

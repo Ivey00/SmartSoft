@@ -17,11 +17,18 @@ class FaultInjection:
 
 def inject_fault(data: pd.DataFrame, *, column: str, fault_type: str, start: Any,
                  duration_hours: int = 1, magnitude: float = 1, station: str | None = None,
-                 random_seed: int = 42, partition: str = "validation") -> FaultInjection:
+                 random_seed: int = 42, partition: str = "validation",
+                 allow_test_partition: bool = False) -> FaultInjection:
     if fault_type not in {"spike", "offset", "drift", "frozen", "missing", "disconnection"}:
         raise ValueError("Unknown fault type.")
-    if partition not in {"train", "validation", "calibration"}:
-        raise ValueError("Do not inject/tune supervision faults on final test data.")
+    if not isinstance(allow_test_partition, bool):
+        raise TypeError("allow_test_partition must be a bool.")
+    if partition not in {"train", "validation", "calibration", "test"}:
+        raise ValueError("Unknown partition.")
+    if partition == "test" and not allow_test_partition:
+        raise ValueError("Do not inject/tune supervision faults on final test data without explicit opt-in.")
+    if partition == "test" and "partition" not in data:
+        raise ValueError("Explicit test injection requires a partition column labeled test.")
     if duration_hours < 1 or not isinstance(duration_hours,int) or not np.isfinite(magnitude):
         raise ValueError("Fault duration must be positive integer hours and magnitude finite.")
     if fault_type == "drift" and duration_hours < 2: raise ValueError("Gradual drift needs at least two hours.")
@@ -37,7 +44,12 @@ def inject_fault(data: pd.DataFrame, *, column: str, fault_type: str, start: Any
     elif 'station' in data and data.station.nunique()>1:
         raise ValueError('Choose one station for fault injection.')
     if not selected.any(): raise ValueError('Fault interval contains no observations.')
-    if 'partition' in data and data.loc[selected,'partition'].eq('test').any(): raise ValueError('Selected source observations belong to final test data.')
+    if 'partition' in data:
+        source_partitions = data.loc[selected, 'partition']
+        if source_partitions.eq('test').any() and (partition != "test" or not allow_test_partition):
+            raise ValueError('Selected source observations belong to final test data.')
+        if partition == "test" and not source_partitions.eq("test").all():
+            raise ValueError("Test injection requires every selected source observation to be labeled test.")
     positions=data.index[selected]
     if not timestamp.loc[positions].is_monotonic_increasing: raise ValueError('Fault observations must be chronological.')
     rng=np.random.default_rng(random_seed)
