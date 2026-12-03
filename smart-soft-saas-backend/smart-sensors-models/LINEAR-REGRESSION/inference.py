@@ -50,6 +50,10 @@ class LinearSensor:
             input_shape=(1, getattr(self.model, "n_features_in_", None)),
         )
 
+    def predict_batch(self, histories: list[list[dict] | pd.DataFrame]) -> list[dict]:
+        """Estimate each independent history in request order, preserving availability."""
+        return [self.predict_latest(history) for history in histories]
+
     def predict_latest(self, observations: list[dict] | pd.DataFrame) -> dict:
         """Return a JSON-compatible estimate or an explicit availability reason."""
         frame = pd.DataFrame(observations)
@@ -118,10 +122,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_directory", type=Path)
     parser.add_argument("observations", type=Path, help="JSON file containing canonical raw observation records.")
+    parser.add_argument("--batch", action="store_true", help="Accept an array of independent observation histories.")
     args = parser.parse_args()
     sensor = LinearSensor(args.run_directory)
     records = json.loads(args.observations.read_text(encoding="utf-8"))
-    print(json.dumps(sensor.predict_latest(records), allow_nan=False))
+    result = sensor.predict_batch(records) if args.batch else sensor.predict_latest(records)
+    print(json.dumps(result, allow_nan=False))
 
 
 if __name__ == "__main__":
