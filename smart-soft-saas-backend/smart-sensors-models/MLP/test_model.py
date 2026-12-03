@@ -23,3 +23,13 @@ def test_benchmark_input_and_output_shapes(dataset_id: str, expected_width: int)
 
         assert predictions.shape == batch.targets.shape == (batch_size,)
         assert torch.isfinite(predictions).all()
+
+
+@pytest.mark.parametrize("width, hidden", [(336, (96, 48)), (432, (64, 32))])
+def test_backward_produces_finite_gradients(width, hidden):
+    generator = torch.Generator().manual_seed(42)
+    model = GasMLP(width, hidden)
+    inputs = torch.randn(4, width, generator=generator)
+    targets = torch.ones(4)
+    torch.nn.MSELoss()(model(inputs), targets).backward()
+    assert all(parameter.grad is not None and torch.isfinite(parameter.grad).all() for parameter in model.parameters())

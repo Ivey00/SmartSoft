@@ -75,6 +75,10 @@ class MLPInference:
         self.supervisor.reset()
         self._windows.clear()
 
+    def update_many(self, packets) -> list[dict]:
+        """Replay ordered packets; each successful packet advances its station's state."""
+        return [self.update(**packet) for packet in packets]
+
     @torch.inference_mode()
     def update(self, *, timestamp, measurements: Mapping, station: str | None = None,
                measured_value: float | None = None, measurement_received: bool = True,
@@ -140,7 +144,8 @@ class MLPInference:
         )
         self.preprocessor = processor
         self._windows[station] = (moment, window)
-        return {**status, "dataset_id": self.dataset.dataset_id, "target_unit": self.target_unit,
+        return {**status, "model_id": "mlp", "dataset_id": self.dataset.dataset_id, "target_unit": self.target_unit,
+                "prediction_available": estimate is not None,
                 "window_observations": len(window), "required_window_observations": self.window_size,
                 "missing_features": list(missing), "anomalous_features": list(anomalous),
                 "estimate_nonnegative": None if estimate is None else estimate >= 0,

@@ -51,10 +51,16 @@ def load_selection(dataset_id):
 
 @torch.inference_mode()
 def predict_test(model, prepared, batch_size):
-    sequences = prepared.test.sequences
-    adapter = adapt_for_model(prepared.test, "mlp")
+    return predict_partition(model, prepared, batch_size, "test")
+
+
+@torch.inference_mode()
+def predict_partition(model, prepared, batch_size, partition):
+    segment = prepared.partitions[partition]
+    sequences = segment.sequences
+    adapter = adapt_for_model(segment, "mlp")
     if not len(adapter):
-        raise ValueError("Benchmark test partition has no accepted windows.")
+        raise ValueError(f"Benchmark {partition} partition has no accepted windows.")
     model.eval()
     values, identifiers = [], []
     for batch in adapter.iter_batches(batch_size):
@@ -79,7 +85,7 @@ def predict_test(model, prepared, batch_size):
 
     predictions = pd.DataFrame({
         "sample_id": prediction_ids, "timestamp": sequences.target_timestamps, "station": sequences.stations,
-        "dataset_id": prepared.dataset_id, "model_id": "mlp", "partition": "test",
+        "dataset_id": prepared.dataset_id, "model_id": "mlp", "partition": partition,
         "actual": actual, "predicted": predicted, "target_unit": prepared.target_unit,
     })
     return predictions, evaluation, station_metrics
