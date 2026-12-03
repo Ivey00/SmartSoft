@@ -86,3 +86,22 @@ Supply a JSON array with canonical raw observation field names from the shared d
 ```
 
 For a future backend, add the model directory alongside the shared backend on the Python module search path. Load `from inference import LinearSensor`, instantiate `LinearSensor(run_directory)` from a trusted, completed run, and call `predict_latest(records)` for each request. The response uses standard JSON types and includes the gas, run, timestamp, station, physical unit, prediction, availability, and reason. Short histories, gaps and unresolved required inputs produce a null prediction and an explicit reason. The `nonnegative` flag identifies estimates that meet the physical lower bound. Ordinary least squares can produce negative values, which remain visible to preserve the original model output. The method uses fitted preprocessing only and keeps no request history. The host supplies the station's historical observations and chooses the trusted run.
+
+### Complete scientific study
+
+The model has one output. Its equation is `y_hat = intercept + sum(coefficient[lag, feature] * standardized_input[lag, feature])`. The fitted checkpoint stores 336 weights and one intercept for CO and NOx, or 432 weights and one intercept for PRSA. The scikit-learn configuration uses an intercept and unconstrained ordinary least squares. This is a direct least-squares fit with no epoch history or hyperparameter search. The four benchmarks share the same accepted sample counts as the LSTM reference. See `benchmark_replay.json` in each local run for training metrics, sample and target digests, timing, numerical rank, checkpoint size and PRSA station RMSE extremes.
+
+Run the supplementary study from the repository root with the same `$linear`, `$runs`, and `PYTHONPATH` defined above. The original model checkpoints, metrics and predictions remain the baseline. The notebook environment also needs `nbformat`, `nbclient`, `nbconvert`, and `ipykernel`.
+
+```powershell
+.\.venv\Scripts\python.exe "$linear/complete_analysis.py" @runs
+.\.venv\Scripts\python.exe "$linear/build_notebook.py"
+.\.venv\Scripts\python.exe -m pytest -q "$linear/test_linear_regression.py"
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The [executed notebook](notebooks/Linear_Regression_Complete_Analysis.ipynb) and [HTML export](notebooks/Linear_Regression_Complete_Analysis.html) cover dataset quality, fitting, station metrics, timing, supervision and restored inference. Each official run registers coefficient tables and figures, replay diagnostics and supervision artifacts. The local `results/comparison/` folder contains the four-task CSV, JSON, figure and Markdown report. Estimator timings use one-row and 256-row calls on prepared arrays. The total timing includes adapter batching and conversion. Hardware and methodology appear in the timing records.
+
+Each gas uses the first 24 eligible validation residuals at its selected station for calibration and a later contiguous 23-hour validation sequence for six fault replays. The shared supervisor applies residual and CUSUM rules. The annotated fault interval is used to score detection. Statistical suspicion alone retains the trusted physical measurement. Missing or externally confirmed faulty measurements can use an available nonnegative estimate when independent inputs are usable. The saved replay reports include alarm precision, recall, F1, delay, recovery and availability. These are controlled injections on real archived signal pairs. Field detection and calibration across other seasons, stations and severities remain unverified.
+
+For batch requests, call `predict_batch([history_a, history_b])` on the loaded sensor or add `--batch` to the JSON CLI command. Each history is validated independently and outputs retain the original request order. Each history must contain one station, as in the single-estimate interface. Temperature and humidity from a DHT11 alone do not supply the required input schema.

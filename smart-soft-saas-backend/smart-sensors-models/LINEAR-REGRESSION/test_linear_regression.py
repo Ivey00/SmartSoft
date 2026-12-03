@@ -9,12 +9,14 @@ import pytest
 from sklearn.linear_model import LinearRegression
 
 from inference import LinearSensor
+from sensor_experiments import FAULT_TYPES, replay_fault, validation_intervals
 from validate import verify_metrics
 from utils.data_loader import load_dataset
 from utils.feature_engineering import FeatureEngineer
 from utils.persistence import ExperimentRun, read_predictions
 from utils.preprocessing import DatasetPreprocessor
 from utils.scaling import DatasetScaler
+from utils.supervision import SensorSupervisor, SupervisionConfig
 
 
 RUN_IDS = {
@@ -121,3 +123,36 @@ def test_persistence_metrics_and_visualizations(benchmark):
         assert run.read_artifact(key).stat().st_size > 0
     for key in ("test_animation_measured_predicted", "test_animation_residuals"):
         assert "Plotly.addFrames" in run.read_artifact(key).read_text(encoding="utf-8")
+
+
+def test_batch_inference_preserves_request_order_and_availability(benchmark):
+    run, rows, raw = benchmark
+    sensor = LinearSensor(run.directory)
+    complete = observations_at(sensor, raw, rows.iloc[-1])
+    short = complete.iloc[-4:]
+    estimates = sensor.predict_batch([short, complete, short])
+    assert estimates[0] == estimates[2]
+    assert estimates[0]["reason"] == "insufficient_history"
+    assert estimates[1] == sensor.predict_latest(complete)
+    assert sensor.predict_batch([]) == []
+
+
+def test_validation_fault_replay_and_publication_policy(benchmark):
+    _, rows, _ = benchmark
+    calibration, source = validation_intervals(rows)
+    assert calibration.timestamp.max() < source.timestamp.min()
+    assert set(calibration.partition) == set(source.partition) == {"validation"}
+    assert source.timestamp.diff().iloc[1:].eq(pd.Timedelta(hours=1)).all()
+    pristine = source.copy(deep=True)
+    for kind in FAULT_TYPES:
+        trace, record = replay_fault(source, SupervisionConfig(), kind, 1)
+        pd.testing.assert_series_equal(trace.predicted, pristine.predicted)
+        assert trace.fault_mask.sum() == (1 if kind == "spike" else 10)
+        assert record["event"]["partition"] == "validation"
+    pd.testing.assert_frame_equal(source, pristine)
+    blocked = source.assign(prediction_available=False)
+    trace, _ = replay_fault(blocked, SupervisionConfig(), "disconnection", 1)
+    assert not trace.loc[trace.fault_mask, "output_available"].any()
+    state = SensorSupervisor().update(timestamp=source.timestamp.iloc[0], measured_value=10,
+                                      predicted_value=8, inputs_available=True, confirmed_fault=True)
+    assert state["output_source"] == "soft_sensor" and state["output_value"] == 8
