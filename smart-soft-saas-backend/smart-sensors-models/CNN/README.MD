@@ -184,63 +184,108 @@ $env:PYTHONPATH = (Join-Path (Get-Location).Path 'smart-soft-saas-backend')
 
 La suite comprend les tests du modèle, de l’entraînement, de l’évaluation, de l’optimisation et de l’inférence, avec des tests synthétiques pour les contrats qui ne nécessitent pas les datasets réels.
 
-## R?sultats de r?f?rence et analyse finale
+## Résultats de référence et analyse finale
 
-Les r?sultats ci-dessous correspondent aux quatre runs de r?f?rence conserv?s dans `results/`.
-Les m?triques sont calcul?es sur la partition de test. La couverture des pr?dictions est de 100 % pour les quatre exp?riences.
+Les résultats ci-dessous correspondent aux quatre runs de référence conservés dans `results/`.
+Les métriques sont calculées sur la partition de test. La couverture des prédictions est de 100 % pour les quatre expériences.
 
-| Gaz | Run de r?f?rence | Unit? | MAE | RMSE | NRMSE | R? |
+| Gaz | Run de référence | Unité | MAE | RMSE | NRMSE | R² |
 |---|---|---:|---:|---:|---:|---:|
-| CO | `20261201T175923-ad8334b212cf` | mg/m? | 0.341 | 0.485 | 0.0656 | 0.8514 |
+| CO | `20261201T175923-ad8334b212cf` | mg/m³ | 0.341 | 0.485 | 0.0656 | 0.8514 |
 | NOx | `20261201T202157-0a91e017ad0a` | ppb | 111.846 | 141.397 | 0.1514 | 0.3604 |
-| SO2 | `20261201T233726-636889c227fc` | ?g/m? | 9.072 | 14.696 | 0.0491 | -0.1078 |
-| O3 | `20261202T060541-2d9efe16daaa` | ?g/m? | 12.617 | 18.531 | 0.0371 | 0.8324 |
+| SO2 | `20261201T233726-636889c227fc` | µg/m³ | 9.072 | 14.696 | 0.0491 | -0.1078 |
+| O3 | `20261202T060541-2d9efe16daaa` | µg/m³ | 12.617 | 18.531 | 0.0371 | 0.8324 |
 
-### Interpr?tation
+### Interprétation
 
-- **CO** : bonne capacit? explicative sur le jeu de test, avec un R? d'environ 0.85.
-- **NOx** : performance plus limit?e, avec un R? d'environ 0.36. Une am?lioration du mod?le et des variables d'entr?e reste possible.
-- **SO2** : le R? n?gatif indique que le mod?le fait moins bien, sur cette partition, qu'une pr?diction constante ?gale ? la moyenne des valeurs r?elles. Ce r?sultat doit ?tre consid?r? comme une limite importante.
-- **O3** : bonne capacit? explicative, avec un R? d'environ 0.83.
+- **CO** : bonne capacité explicative sur le jeu de test, avec un R² d'environ 0.85.
+- **NOx** : performance plus limitée, avec un R² d'environ 0.36. Une amélioration du modèle et des variables d'entrée reste possible.
+- **SO2** : le R² négatif indique que le modèle fait moins bien, sur cette partition, qu'une prédiction constante égale à la moyenne des valeurs réelles. Ce résultat doit être considéré comme une limite importante.
+- **O3** : bonne capacité explicative, avec un R² d'environ 0.83.
 
-Les NRMSE sont des ratios et non des pourcentages dans les rapports produits. Les MAE et RMSE sont exprim?es dans l'unit? propre ? chaque cible. Il ne faut donc pas comparer directement leurs valeurs absolues entre les gaz.
+Les NRMSE sont des ratios et non des pourcentages dans les rapports produits. Les MAE et RMSE sont exprimées dans l'unité propre à chaque cible. Il ne faut donc pas comparer directement leurs valeurs absolues entre les gaz.
 
-Les r?sultats par station sont disponibles dans `station_metrics.json` pour SO2 et O3. Les rapports CO et NOx ne disposent pas de m?triques par station.
+Les résultats par station sont disponibles dans `station_metrics.json` pour SO2 et O3. Les rapports CO et NOx ne disposent pas de métriques par station.
 
 ### Notebook d'analyse
 
-Le notebook `notebooks/CNN_Complete_Analysis.ipynb` regroupe l'analyse des quatre exp?riences de r?f?rence : comparaison des valeurs mesur?es et pr?dites, courbes de perte, erreurs et r?sidus, ainsi que les visualisations par station lorsqu'elles sont disponibles.
+Le notebook `notebooks/CNN_Complete_Analysis.ipynb` regroupe l'analyse des quatre expériences de référence : comparaison des valeurs mesurées et prédites, courbes de perte, erreurs et résidus, ainsi que les visualisations par station lorsqu'elles sont disponibles.
 
-Une version HTML export?e est ?galement disponible :
+Une version HTML exportée est également disponible :
 `notebooks/CNN_Complete_Analysis.html`.
 
-Ces fichiers pr?sentent les r?sultats d?j? enregistr?s. Leur consultation ne lance pas de nouvel entra?nement ni de campagne de pr?diction.
+Ces fichiers présentent les résultats déjà enregistrés. Leur consultation ne lance pas de nouvel entraînement ni de campagne de prédiction.
 
-### Inf?rence et persistance
+### Inférence et persistance
 
-Le module d'inf?rence permet de charger un run termin?, de v?rifier ses artefacts et de produire des estimations ? partir d'observations horaires successives. La gestion des historiques est s?par?e par station pour les datasets PRSA.
+Le module d'inférence permet de charger un run terminé, de vérifier ses artefacts et de produire des estimations à partir d'observations horaires successives. La gestion des historiques est séparée par station pour les datasets PRSA.
 
-Le module de persistance v?rifie notamment les manifestes, les chemins d'artefacts et leurs empreintes, et prend en charge la sauvegarde et la r?cup?ration des r?sultats et de leur provenance.
+Le module de persistance vérifie notamment les manifestes, les chemins d'artefacts et leurs empreintes, et prend en charge la sauvegarde et la récupération des résultats et de leur provenance.
 
-### Supervision et simulation de d?fauts
+### Supervision et simulation de défauts
 
-Le projet comprend des m?canismes de supervision et des outils de simulation de d?fauts, accompagn?s de tests d?di?s. Les exp?riences de simulation ne sont pas assimil?es ? des mesures r?elles sur des capteurs physiques.
+Le projet comprend des mécanismes de supervision et des outils de simulation de défauts, accompagnés de tests dédiés. Les expériences de simulation ne sont pas assimilées à des mesures réelles sur des capteurs physiques.
 
 ### Validation logicielle
 
-Derni?re ex?cution compl?te de la suite de tests :
+Dernière exécution complète enregistrée avant les dernières modifications STEP07 :
 
-- 201 tests collect?s ;
-- 200 tests r?ussis ;
-- 1 test ignor? ;
-- 0 ?chec.
+- 201 tests collectés ;
+- 200 tests réussis ;
+- 1 test ignoré ;
+- 0 échec.
 
-Le test ignor? concerne la v?rification du rejet d'un chemin symbolique et d?pend des permissions de cr?ation de liens symboliques sous Windows.
+La suite ciblée `test_step07_fault_experiments.py` a également réussi après les dernières modifications STEP07 :
 
-Les tests couvrent notamment le mod?le, l'entra?nement, l'?valuation, l'optimisation, l'inf?rence, la simulation de d?fauts, la supervision et la persistance.
+- 50 tests réussis ;
+- 0 échec.
+
+Le test ignoré concerne la vérification du rejet d'un chemin symbolique et dépend des permissions de création de liens symboliques sous Windows.
+
+Les tests couvrent notamment le modèle, l'entraînement, l'évaluation, l'optimisation, l'inférence, la simulation de défauts, la supervision et la persistance.
+
+## STEP07 — Supervision et détection de défauts
+
+STEP07 évalue les alarmes face à des défauts **synthétiques** injectés dans une copie des observations. Ces scénarios testent le comportement logiciel; ils ne démontrent ni la fréquence de pannes réelles ni une performance industrielle.
+
+`utils/fault_simulation.py` prend en charge six injections : `spike` (déplacement ponctuel), `offset` (décalage constant), `drift` (décalage progressif), `frozen` (répétition de la dernière valeur antérieure), `missing` (valeurs manquantes) et `disconnection` (mesure non reçue).
+
+Le flux STEP07 actuel calibre par station un seuil résiduel et un seuil de différence passée (spike), uniquement avec les prédictions de validation antérieures à la borne exclusive `--calibration-end`. Le seuil résiduel est le quantile 0,99 des résidus absolus centrés. Le seuil spike est le quantile 0,99 des différences absolues entre mesures finies espacées exactement d'une heure. Les références sont gelées avant l'évaluation. Exécuter les tâches PRSA station par station pour isoler calibration et état du superviseur.
+
+**L'implémentation actuelle n'injecte aucun défaut dans le jeu de test.** Elle calibre sur le début de la validation, puis évalue un scénario injecté dans une partie ultérieure de validation à partir de `--evaluation-start`. `--calibration-end` doit être antérieure ou égale au début de l'évaluation. `run_experiment` ne prédit pas sur la partition test et ne la modifie pas. Il s'agit d'une étude synthétique sur validation, pas d'une mesure de généralisation indépendante sur test.
+
+Les épisodes d'alarme et les événements injectés sont appariés chronologiquement un à un selon leur chevauchement temporel. Le résultat rapporte TP/FP/FN par événement, précision, rappel, F1, taux d'observations en fausse alarme, couverture et délais de détection/récupération. Une alarme ou une candidate statistique n'est pas une panne confirmée : `confirmed_fault` reste faux sans confirmation externe. Les valeurs suspectes ne sont pas corrigées automatiquement. Après une mesure manquante, `SensorSupervisor` efface les historiques de mesures et de résidus; il ne franchit pas l'interruption.
+
+### Existing STEP07 experiment artifacts
+
+Deux fichiers JSON historiques CO-spike existent sous `experiments/step07/`. Ils ont été générés par un ancien flux qui injectait dans la partition test. Ils sont conservés sans modification et ne représentent pas les résultats de l'implémentation actuelle.
+
+| Gas | Fault | Experiment ID | Historical status | TP / FP / FN | Precision / recall / F1 | Known limitation |
+|---|---|---|---|---|---|---|
+| CO | spike | `co-spike-42` | exécuté | 0 / 22 / 1 | 0 / 0 / 0 | Spike injecté manqué; 22 épisodes FP; candidate de différence passée après une mesure manquante. |
+| CO | spike | `co-spike-42-calibrated-20261203` | exécuté | 0 / 23 / 1 | 0 / 0 / 0 | Le seuil spike calibré sur validation n'a donné aucun TP; 23 épisodes FP, dont une candidate `past_difference`. |
+
+Dans le scénario calibré, `event_start` vaut 03:00, mais la graine 42 sélectionne le point spike 05:00 dans l'intervalle de 24 heures. La mesure de 04:00 est manquante. Le reset de l'historique à 04:00 est donc la politique prévue; au point injecté de 05:00, il n'y a pas de mesure précédente pour le détecteur `past_difference`. À 06:00, la différence au retour du spike produit la candidate tardive, qui ne chevauche pas l'événement d'une observation. C'est une limite de cette combinaison politique/calibration/scénario, pas une preuve d'un défaut de reset. Le résidu seul n'a pas donné d'alarme sur l'observation injectée.
+
+Ces fichiers couvrent uniquement CO-spike. Ne pas affirmer que les autres combinaisons gaz/défaut ont été expérimentées. Les seuils dédiés aux défauts `spike`, `offset` et `drift` ne sont pas entièrement validés dans le flux actuel; seuls les détecteurs résiduel et différence passée calibrés sont actifs. Un spike ponctuel peut ne pas satisfaire la persistance de deux observations, et un seuil calibré sur les différences ne garantit pas la détection de chaque amplitude injectée. Les alarmes `missing`/`disconnection` signalent une perte de disponibilité, pas une détection statistique du défaut.
+
+Après avoir choisi des dates situées dans la validation, lancer explicitement un scénario :
+
+```powershell
+$env:PYTHONPATH = (Join-Path (Get-Location).Path 'smart-soft-saas-backend')
+.\.venv\Scripts\python.exe smart-soft-saas-backend\smart-sensors-models\CNN\step07_fault_experiments.py `
+  --dataset co --fault spike --run-id 20261201T175923-ad8334b212cf `
+  --duration-hours 24 --magnitude-iqr 3 --seed 42 `
+  --event-start "<validation-date-after-calibration>" `
+  --calibration-end "<exclusive-validation-calibration-cutoff>" `
+  --evaluation-start "<start-of-validation-evaluation-window>" `
+  --write-result
+```
+
+Pour SO2/O3, ajouter `--station <nom-station>` et exécuter chaque station séparément. Sans `--write-result`, le résultat est seulement affiché. Aucun scénario ne se lance automatiquement. La commande utilise un checkpoint existant et calcule les sorties de l'expérience; elle ne réentraîne pas le CNN.
 
 ### Limites et perspectives
 
-Les performances diff?rent selon le gaz et le dataset. Les r?sultats NOx et particuli?rement SO2 montrent qu'une architecture commune ne garantit pas des performances ?quivalentes sur toutes les cibles.
+Les performances diffèrent selon le gaz et le dataset. Les résultats NOx et particulièrement SO2 montrent qu'une architecture commune ne garantit pas des performances équivalentes sur toutes les cibles.
 
-Les pistes d'am?lioration comprennent l'analyse des erreurs par station et par p?riode, l'?tude des variables d'entr?e, l'optimisation des hyperparam?tres et l'?valuation de variantes d'architecture. Toute comparaison future doit conserver le protocole de s?paration temporelle partag? et ?viter d'utiliser le jeu de test pour s?lectionner les mod?les.
+Les pistes d'amélioration comprennent l'analyse des erreurs par station et par période, l'étude des variables d'entrée, l'optimisation des hyperparamètres et l'évaluation de variantes d'architecture. Toute comparaison future doit conserver le protocole de séparation temporelle partagé et éviter d'utiliser le jeu de test pour sélectionner les modèles.

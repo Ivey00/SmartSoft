@@ -125,13 +125,46 @@ def test_supervisor_state_is_isolated_by_station():
     assert next_a["confirmed_fault"] is False
 
 
+def test_missing_measurement_resets_spike_history_without_bridging_gap():
+    supervisor = SensorSupervisor(SupervisionConfig(
+        spike_threshold=2.0, persistence_observations=1, warmup_observations=1,
+    ))
+    start = pd.Timestamp("2024-01-01")
+    supervisor.update(
+        timestamp=start, measured_value=10.0, predicted_value=10.0,
+        inputs_available=True,
+    )
+    missing = supervisor.update(
+        timestamp=start + pd.Timedelta(hours=1), measured_value=None,
+        predicted_value=10.0, inputs_available=True,
+    )
+    first_after_gap = supervisor.update(
+        timestamp=start + pd.Timedelta(hours=2), measured_value=20.0,
+        predicted_value=10.0, inputs_available=True,
+    )
+    return_after_spike = supervisor.update(
+        timestamp=start + pd.Timedelta(hours=3), measured_value=10.0,
+        predicted_value=10.0, inputs_available=True,
+    )
+
+    assert missing["alarm"] is True
+    assert "spike_or_step_candidate" not in first_after_gap["fault_type"]
+    assert first_after_gap["alarm"] is False
+    assert "spike_or_step_candidate" in return_after_spike["fault_type"]
+    assert return_after_spike["alarm"] is True
+
+
 def test_residual_threshold_alone_uses_calibrated_residual_center_without_cusum():
     config = _build_supervision_config(
         {"residual_threshold": 2.0, "warmup_observations": 1, "persistence_observations": 1},
-        {"reference_mean": 10.0, "reference_std": 2.0, "residual_threshold": 2.0},
+        {
+            "reference_mean": 10.0, "reference_std": 2.0,
+            "residual_threshold": 2.0, "spike_threshold": 0.75,
+        },
     )
     assert config.reference_mean == 10.0
     assert config.reference_std is None
+    assert config.spike_threshold == 0.75
     assert config.cusum_k is None and config.cusum_h is None
     supervisor = SensorSupervisor(config)
     start = pd.Timestamp("2024-01-01")
@@ -150,16 +183,41 @@ def test_residual_threshold_alone_uses_calibrated_residual_center_without_cusum(
     assert shifted_alarm is True
 
 
+def test_supervision_config_requires_a_calibrated_spike_threshold():
+    with pytest.raises(ValueError, match="required in the station reference"):
+        _build_supervision_config(
+            {}, {"reference_mean": 0.0, "residual_threshold": 1.0},
+        )
+
+
+@pytest.mark.parametrize("spike_threshold", [None, 0.0, -1.0, np.inf, -np.inf, np.nan])
+def test_supervision_config_rejects_invalid_calibrated_spike_threshold(spike_threshold):
+    with pytest.raises(ValueError, match="finite, positive"):
+        _build_supervision_config(
+            {},
+            {
+                "reference_mean": 0.0,
+                "residual_threshold": 1.0,
+                "spike_threshold": spike_threshold,
+            },
+        )
+
+
 def test_calibrated_residual_reference_keeps_neighboring_configurations_intact():
-    reference = {"reference_mean": 4.0, "reference_std": 1.5, "residual_threshold": 2.5}
+    reference = {
+        "reference_mean": 4.0, "reference_std": 1.5,
+        "residual_threshold": 2.5, "spike_threshold": 0.75,
+    }
     no_detector = _build_supervision_config({}, reference)
     assert no_detector.reference_mean == 4.0
     assert no_detector.residual_threshold == 2.5
+    assert no_detector.spike_threshold == 0.75
     assert no_detector.cusum_h is None
 
     cusum = _build_supervision_config({"cusum_k": 0.5, "cusum_h": 4.0}, reference)
     assert isinstance(cusum, SupervisionConfig)
     assert cusum.residual_threshold == 2.5
+    assert cusum.spike_threshold == 0.75
     assert cusum.reference_mean == 4.0 and cusum.reference_std == 1.5
     assert cusum.cusum_k == 0.5 and cusum.cusum_h == 4.0
 
@@ -168,6 +226,7 @@ def test_calibrated_residual_reference_keeps_neighboring_configurations_intact()
     )
     assert isinstance(combined, SupervisionConfig)
     assert combined.residual_threshold == 2.5
+    assert combined.spike_threshold == 0.75
     assert combined.reference_mean == 4.0 and combined.cusum_h == 4.0
 
 
@@ -344,7 +403,7 @@ def test_window_quality_sorts_station_and_time_without_crossing_stations():
         _window_input_quality(engineered, config, [1], [2], ["A"], window_size=2)
 
 
-def test_repaired_window_keeps_cnn_estimate_available(monkeypatch):
+def test_repaired_window_keeps_cnn_estimate_available_without_using_test(monkeypatch):
     dataset = get_dataset_config("co")
     times = pd.date_range("2024-02-01", periods=8, freq="h")
     test_times = times + pd.Timedelta(days=30)
@@ -379,7 +438,10 @@ def test_repaired_window_keeps_cnn_estimate_available(monkeypatch):
     monkeypatch.setattr(step07, "prepare_dataset", lambda *args, **kwargs: prepared)
     monkeypatch.setattr(step07, "_load_model", lambda *args, **kwargs: (object(), object()))
     monkeypatch.setattr(step07, "predict_validation", lambda *args, **kwargs: predictions.copy())
-    monkeypatch.setattr(step07, "predict_test", lambda *args, **kwargs: test_predictions.copy())
+    monkeypatch.setattr(
+        step07, "predict_test",
+        lambda *args, **kwargs: pytest.fail("STEP07 must not predict or inject into test."),
+    )
     calls = []
 
     class SupervisorSpy:
@@ -432,10 +494,10 @@ def test_repaired_window_keeps_cnn_estimate_available(monkeypatch):
     monkeypatch.setattr(step07, "evaluate_fault_events", evaluate_fault_events_spy)
     result = step07.run_experiment(
         "co", "spike", run_id="synthetic-contract", duration_hours=1,
-        magnitude_iqr_multiplier=2.0, event_start=str(test_times[5]),
-        calibration_end=str(times[3]), evaluation_start=str(test_times[3]),
+        magnitude_iqr_multiplier=2.0, event_start=str(times[5]),
+        calibration_end=str(times[3]), evaluation_start=str(times[3]),
     )
-    repaired_call = next(call for call in calls if call["timestamp"] == test_times[4])
+    repaired_call = next(call for call in calls if call["timestamp"] == times[4])
     assert repaired_call["inputs_available"] is True
     assert repaired_call["predicted_value"] is not None
     station_result = result["station_results"][0]
@@ -465,7 +527,7 @@ def test_repaired_window_keeps_cnn_estimate_available(monkeypatch):
     } == {len(group_observations)}
     assert station_result["supervision_input_availability"]["inputs_available_observations"] == 4
     assert observations[0] == {
-        "timestamp": test_times[3].isoformat(), "alarm": True,
+        "timestamp": times[3].isoformat(), "alarm": True,
         "fault_type": ["spike", "residual", "spike"],
         "detection_method": ["past_difference", "cusum"], "sensor_status": "SUSPECT",
         "output_available": False, "estimate_available": True,
@@ -499,13 +561,16 @@ def test_cli_accepts_explicit_prsa_station(dataset):
 def test_calibration_excludes_evaluation_period_samples():
     predictions = pd.DataFrame({
         "sample_id": ["a", "b", "c", "d"],
-        "timestamp": pd.to_datetime(["2024-01-01", "2024-01-02", "2024-01-03", "2024-01-04"]),
+        "timestamp": pd.date_range("2024-01-01", periods=4, freq="h"),
         "station": [None] * 4,
+        "actual": [10.0, 12.0, 14.0, 16.0],
         "residual": [0.0, 1.0, 100.0, 200.0],
         "partition": ["validation"] * 4,
     })
     refs = calibrate_by_station(
-        predictions, calibration_end="2024-01-03", evaluation_start="2024-01-03",
+        predictions,
+        calibration_end="2024-01-01 02:00",
+        evaluation_start="2024-01-01 02:00",
     )
     assert refs["single_series"]["calibration_observations"] == 2
     assert refs["single_series"]["reference_mean"] == 0.5
@@ -528,12 +593,28 @@ def test_calibration_rejects_test_predictions_and_mixed_partitions():
         calibrate_by_station(frame, calibration_end="2024-01-02", evaluation_start="2024-01-03")
 
 
+def test_spike_calibration_rejects_when_no_consecutive_hourly_pair_exists():
+    predictions = pd.DataFrame({
+        "sample_id": ["a", "b"],
+        "timestamp": pd.date_range("2024-01-01", periods=2, freq="2h"),
+        "station": ["A", "A"],
+        "actual": [10.0, 12.0],
+        "residual": [0.0, 1.0],
+        "partition": ["validation", "validation"],
+    })
+    with pytest.raises(ValueError, match="no valid consecutive hourly measurement pairs"):
+        calibrate_by_station(
+            predictions, calibration_end="2024-01-02", evaluation_start="2024-01-02",
+        )
+
+
 def test_station_residual_thresholds_are_station_specific_and_use_validation_only():
     timestamps = pd.date_range("2024-01-01", periods=4, freq="h")
     predictions = pd.DataFrame({
         "sample_id": [f"{station}-{i}" for station in ("A", "B") for i in range(4)],
         "timestamp": list(timestamps) * 2,
         "station": ["A"] * 4 + ["B"] * 4,
+        "actual": [10.0, 11.0, 13.0, 16.0, 100.0, 110.0, 130.0, 160.0],
         "residual": [0.0, 1.0, 2.0, 3.0, 0.0, 10.0, 20.0, 30.0],
         "partition": ["validation"] * 8,
     })
@@ -546,6 +627,12 @@ def test_station_residual_thresholds_are_station_specific_and_use_validation_onl
     assert refs["B"]["residual_threshold"] == pytest.approx(expected_b)
     assert refs["A"]["residual_threshold"] != refs["B"]["residual_threshold"]
     assert refs["A"]["calibration_observations"] == refs["B"]["calibration_observations"] == 4
+    expected_spike_a = np.quantile(np.array([1., 2., 3.]), 0.99)
+    expected_spike_b = np.quantile(np.array([10., 20., 30.]), 0.99)
+    assert refs["A"]["spike_threshold"] == pytest.approx(expected_spike_a)
+    assert refs["B"]["spike_threshold"] == pytest.approx(expected_spike_b)
+    assert refs["A"]["spike_threshold"] != refs["B"]["spike_threshold"]
+    assert refs["A"]["spike_calibration_pairs"] == refs["B"]["spike_calibration_pairs"] == 3
 
 
 @pytest.mark.parametrize(
@@ -588,7 +675,7 @@ def test_fault_before_evaluation_period_is_rejected():
         )
 
 
-def test_test_evaluation_uses_validation_calibration_without_mutating_sources(monkeypatch):
+def test_evaluation_uses_disjoint_validation_segment_and_never_touches_test(monkeypatch):
     dataset = get_dataset_config("co")
     validation_times = pd.date_range("2024-01-01", periods=8, freq="h")
     test_times = pd.date_range("2024-02-01", periods=8, freq="h")
@@ -603,6 +690,7 @@ def test_test_evaluation_uses_validation_calibration_without_mutating_sources(mo
 
     validation_data, test_data = observations(validation_times, 0), observations(test_times, 20)
     test_before = test_data.copy(deep=True)
+    validation_before = validation_data.copy(deep=True)
     training_data = pd.DataFrame({dataset.target_column: np.arange(1., 11.)})
     prepared = SimpleNamespace(
         dataset_id="co", target_column=dataset.target_column,
@@ -626,12 +714,6 @@ def test_test_evaluation_uses_validation_calibration_without_mutating_sources(mo
     validation_predictions = pred_frame(
         validation_times, validation_data[dataset.target_column], "validation", np.arange(8, dtype=float),
     )
-    test_predictions = pred_frame(
-        test_times, test_data[dataset.target_column], "test", np.zeros(8),
-    )
-    # A deliberately extreme test residual must not alter the validation threshold.
-    test_predictions.loc[test_predictions.index[-1], "predicted"] -= 1e9
-    test_predictions["residual"] = test_predictions["actual"] - test_predictions["predicted"]
     order = []
     monkeypatch.setattr(step07, "prepare_dataset", lambda *args, **kwargs: prepared)
     monkeypatch.setattr(step07, "_load_model", lambda *args, **kwargs: (object(), object()))
@@ -640,29 +722,42 @@ def test_test_evaluation_uses_validation_calibration_without_mutating_sources(mo
         order.append("validation_prediction")
         return validation_predictions.copy()
 
-    def test_predict(*args, **kwargs):
-        order.append("test_prediction")
-        return test_predictions.copy()
-
     monkeypatch.setattr(step07, "predict_validation", validation_predict)
-    monkeypatch.setattr(step07, "predict_test", test_predict)
+    monkeypatch.setattr(
+        step07, "predict_test",
+        lambda *args, **kwargs: pytest.fail("STEP07 must not predict or inject into test."),
+    )
     real_build_config = step07._build_supervision_config
     configured_parameters = []
     configured_residual_thresholds = []
+    configured_spike_thresholds = []
+    supervisor_configs = []
 
     def build_config_spy(parameters, reference):
         configured_parameters.append(parameters.copy())
         config = real_build_config(parameters, reference)
         configured_residual_thresholds.append(config.residual_threshold)
+        configured_spike_thresholds.append(config.spike_threshold)
         return config
 
     monkeypatch.setattr(step07, "_build_supervision_config", build_config_spy)
+    real_supervisor = step07.SensorSupervisor
+
+    def supervisor_spy(config):
+        supervisor_configs.append(config)
+        return real_supervisor(config)
+
+    monkeypatch.setattr(step07, "SensorSupervisor", supervisor_spy)
     real_calibrate = step07.calibrate_by_station
     calibration_partitions = []
+    calibration_sample_ids = []
+    calibration_timestamps = []
 
     def calibrate_spy(frame, **kwargs):
         order.append("calibration")
         calibration_partitions.extend(frame.partition.unique())
+        calibration_sample_ids.extend(frame.sample_id.astype(str).tolist())
+        calibration_timestamps.extend(pd.to_datetime(frame.timestamp).tolist())
         return real_calibrate(frame, **kwargs)
 
     monkeypatch.setattr(step07, "calibrate_by_station", calibrate_spy)
@@ -671,22 +766,39 @@ def test_test_evaluation_uses_validation_calibration_without_mutating_sources(mo
               "persistence_observations": 100}
     result = run_experiment(
         "co", "spike", run_id="synthetic-contract", duration_hours=1,
-        magnitude_iqr_multiplier=2.0, event_start=str(test_times[5]),
-        calibration_end=str(validation_times[5]), evaluation_start=str(test_times[2]),
+        magnitude_iqr_multiplier=2.0, event_start=str(validation_times[6]),
+        calibration_end=str(validation_times[5]), evaluation_start=str(validation_times[5]),
         supervision_parameters=params,
     )
     assert result["scenario_status"] == "executed"
-    assert result["evaluation_partition"] == "test"
+    assert result["evaluation_partition"] == "validation"
     assert result["calibration_partition"] == "validation"
-    assert order == ["validation_prediction", "calibration", "test_prediction"]
+    assert order == ["validation_prediction", "calibration"]
     assert calibration_partitions == ["validation"]
     assert result["calibration_reference_by_station"]["single_series"]["calibration_partition"] == "validation"
     assert result["calibration_reference_by_station"]["single_series"]["calibration_sample_ids"] == [
         "validation-0", "validation-1", "validation-2", "validation-3", "validation-4",
     ]
+    assert calibration_sample_ids == [f"validation-{i}" for i in range(8)]
+    assert set(calibration_timestamps) == set(validation_times)
+    assert set(result["calibration_reference_by_station"]["single_series"]["calibration_sample_ids"]) == {
+        f"validation-{i}" for i in range(5)
+    }
     expected_threshold = np.quantile(np.abs(np.arange(5, dtype=float) - 2.0), 0.99)
     assert result["calibration_reference_by_station"]["single_series"]["residual_threshold"] == pytest.approx(
         expected_threshold,
+    )
+    expected_spike_threshold = np.quantile(
+        np.abs(np.diff(validation_data[dataset.target_column].to_numpy(dtype=float)[:5])),
+        0.99,
+    )
+    calibrated_reference = result["calibration_reference_by_station"]["single_series"]
+    assert calibrated_reference["spike_threshold"] == pytest.approx(expected_spike_threshold)
+    assert calibrated_reference["spike_calibration_pairs"] == 4
+    assert configured_spike_thresholds == [pytest.approx(expected_spike_threshold)]
+    assert len(supervisor_configs) == 1
+    assert supervisor_configs[0].spike_threshold == pytest.approx(
+        calibrated_reference["spike_threshold"],
     )
     assert result["residual_calibration"] == {
         "method": step07.RESIDUAL_CALIBRATION_METHOD,
@@ -697,12 +809,22 @@ def test_test_evaluation_uses_validation_calibration_without_mutating_sources(mo
             "calibration_observations": 5,
         }},
     }
+    assert result["spike_calibration"] == {
+        "method": step07.SPIKE_CALIBRATION_METHOD,
+        "quantile": 0.99,
+        "partition": "validation",
+        "pair_interval": "1h",
+        "by_station": {"single_series": {
+            "spike_threshold": calibrated_reference["spike_threshold"],
+            "calibration_pairs": calibrated_reference["spike_calibration_pairs"],
+        }},
+    }
     assert result["alignment"]["validation_calibration_prediction_rows"] > 0
-    assert result["alignment"]["test_prediction_rows"] == len(test_times)
+    assert result["alignment"]["evaluation_prediction_rows"] == len(validation_times)
     assert result["alignment"]["evaluation_rows_with_cnn_prediction"] > 0
     assert result["alignment"]["sample_id_unique"]
     assert result["alignment"]["timestamps_chronological_per_station"]
-    assert result["injection_integrity"]["source_test_unchanged"]
+    assert result["injection_integrity"]["source_evaluation_unchanged"]
     assert result["injection_integrity"]["timestamps_preserved"]
     assert result["injection_integrity"]["fault_mask_index_aligned"]
     assert result["injection_integrity"]["fault_mask_timestamp_aligned"]
@@ -712,12 +834,13 @@ def test_test_evaluation_uses_validation_calibration_without_mutating_sources(mo
     assert result["supervision_parameters_frozen"] is True
     assert configured_parameters == [params]
     assert configured_residual_thresholds == [pytest.approx(expected_threshold)]
-    assert result["configured_threshold_detectors"] == ["residual"]
+    assert result["configured_threshold_detectors"] == ["residual", "spike_difference"]
     assert result["thresholds_configured"] is True
     metrics = result["station_results"][0]["metrics"]
     assert {"diagnostics", "observation_diagnostics", "metrics", "input_quality",
             "supervision_input_availability"} <= result["station_results"][0].keys()
     assert metrics["ground_truth_required"] is True
     assert "precision" in metrics and "recall" in metrics and "f1" in metrics
-    assert metrics["f1"] == 0.0  # The one extreme test residual is not enough to satisfy persistence.
+    assert metrics["f1"] == 0.0
     pd.testing.assert_frame_equal(test_data, test_before)
+    pd.testing.assert_frame_equal(validation_data, validation_before)
