@@ -1,0 +1,50 @@
+import { test, expect } from '@playwright/test';
+
+test('real-data command center, navigation and responsive layout', async ({page}) => {
+  const errors:string[]=[]; page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/');
+  await expect(page.getByRole('heading',{name:'Command Center.'})).toBeVisible();
+  await expect(page.getByRole('button',{name:/CO Recorded/})).toBeVisible();
+  await expect(page.locator('.pollutant-card')).toHaveCount(4);
+  await expect(page.getByRole('img',{name:'Actual and predicted CO in mg/m³'})).toBeVisible();
+  await page.screenshot({path:'test-results/command-center-desktop.png',fullPage:true});
+  for(const [path,title] of [['/monitoring','Sensor Monitoring.'],['/explorer','Data Explorer.'],['/predictions','Prediction Lab.'],['/comparison','Model Comparison.'],['/intelligence','Sensor Intelligence.'],['/connectivity','Edge & Connectivity.'],['/system','System Information.']]){
+    await page.locator(`nav a[href="${path}"]`).click();
+    await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible();
+  }
+  await page.goto('/');
+  await page.setViewportSize({width:390,height:844});
+  await expect(page.getByRole('heading',{name:'Command Center.'})).toBeVisible();
+  await expect(page.getByRole('img',{name:'Actual and predicted CO in mg/m³'})).toBeVisible();
+  await page.screenshot({path:'test-results/command-center-mobile.png',fullPage:true});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+  await page.getByRole('button',{name:'Open navigation'}).click();
+  await page.locator('nav a[href="/connectivity"]').click();
+  await expect(page.getByText('No devices registered',{exact:true})).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('station filters, real source table and meaningful empty state', async({page})=>{
+  await page.goto('/explorer');
+  await expect(page.getByRole('heading',{name:'Data Explorer.'})).toBeVisible();
+  await page.locator('#pollutant').selectOption('so2');
+  await expect(page.locator('#station')).toBeEnabled();
+  await page.locator('#station').selectOption('Dongsi');
+  await expect(page.locator('tbody tr').first()).toContainText('Dongsi');
+  await page.getByRole('button',{name:'Next page'}).click();
+  await expect(page.locator('.pagination')).toContainText('Rows 26');
+  await page.getByRole('tab',{name:'Missing values'}).click();
+  await expect(page.getByRole('img',{name:'Missing values'})).toBeVisible();
+  await page.locator('nav a[href="/predictions"]').click();
+  await page.getByLabel('Evaluation split').selectOption('train');
+  await expect(page.getByText('No predictions in this interval',{exact:true})).toBeVisible();
+});
+
+test('historical inference executes real saved LSTM and is labeled',async({page})=>{
+  await page.goto('/predictions');
+  await expect(page.getByRole('button',{name:'Run historical inference'})).toBeEnabled();
+  await page.getByRole('button',{name:'Run historical inference'}).click();
+  await expect(page.getByText('VALID',{exact:true})).toBeVisible({timeout:85000});
+  await expect(page.getByText('Model output · never a physical reading',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Export result'})).toBeVisible();
+});
