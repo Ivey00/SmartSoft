@@ -67,6 +67,9 @@ temporary_experiments/
 # Future React frontend: dependencies, builds, caches, and coverage
 node_modules/
 .npm/
+.npm-cache/
+test-results/
+playwright-report/
 .yarn/cache/
 .pnp.*
 .vite/
