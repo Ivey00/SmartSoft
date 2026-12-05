@@ -1,0 +1,12 @@
+[
+  "C:\\Users\\pc dell\\Documents\\MTI\\Smart Sensors\\Project-smart-sensors\\SmartSoft\\.venv\\Scripts\\python.exe",
+  "-u",
+  "C:\\Users\\pc dell\\Documents\\MTI\\Smart Sensors\\Project-smart-sensors\\SmartSoft\\smart-soft-saas-backend\\local_training.py",
+  "--worker",
+  "--model",
+  "cnn",
+  "--dataset",
+  "co",
+  "--output",
+  "C:\\Users\\pc dell\\Documents\\MTI\\Smart Sensors\\Project-smart-sensors\\SmartSoft\\datasets\\reports\\local_training\\20261203T201025-e8f806c1\\cnn_co.json"
+]

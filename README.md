@@ -73,3 +73,6 @@ $env:PYTHONPATH = (Join-Path (Get-Location).Path 'smart-soft-saas-backend')
 Persistence demonstrations create a new synthetic run on each invocation, retaining earlier results. Time-series reports save fitted preparation objects but never massive window arrays. HTML files reuse a local Plotly bundle when exported in directory mode. MP4 is optional and requires an already installed FFmpeg; it is not mandatory.
 
 Read [shared utilities documentation](smart-soft-saas-backend/utils/README.md), [time-series reports](datasets/reports/time_series/time_series_summary.md), and the [consolidated implementation report](datasets/reports/shared_foundation_summary.md). Raw CSVs are unchanged and their initial SHA256 digests are verified. Nothing is committed or pushed automatically. The next stage after approval is Step 10, shared frontend setup.
+# CO₂ extension
+
+CO₂ is available as a fifth pollutant with separate Full-feature and ESP32-compatible profiles. See [the CO₂ workflow](docs/co2.md), [dataset audit](datasets/reports/co2/dataset_audit.md), and `datasets/reports/co2/` for real model results, scientific figures and the executed analysis notebook. Existing CO, NOx, SO₂ and O₃ runs are preserved. Live ESP32/MQTT data remain disconnected.

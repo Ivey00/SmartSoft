@@ -1,0 +1,71 @@
+{
+  "verified_at": "2026-12-03T20:12:34.603391+00:00",
+  "artifact_hashes_verified": 21,
+  "feature_names": [
+    "PM2.5",
+    "PM10",
+    "NO2",
+    "CO",
+    "O3",
+    "TEMP",
+    "PRES",
+    "DEWP",
+    "RAIN",
+    "WSPM",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "month_sin",
+    "month_cos",
+    "wind_dir_sin",
+    "wind_dir_cos"
+  ],
+  "window_size": 24,
+  "partitions": {
+    "validation": {
+      "samples": 59087,
+      "metrics_recalculated": true,
+      "sample_order_verified": true,
+      "physical_targets_verified": true
+    },
+    "test": {
+      "samples": 57601,
+      "metrics_recalculated": true,
+      "sample_order_verified": true,
+      "physical_targets_verified": true
+    }
+  },
+  "historical_inference": {
+    "timestamp": "2015-12-19T18:00:00",
+    "station": "Dongsi",
+    "estimate": 32.73643112182617,
+    "saved_prediction": 32.73642349243164,
+    "target_unit": "µg/m³",
+    "same_pipeline_verified": true
+  },
+  "test_metrics": {
+    "mae": 8.841323310808473,
+    "mse": 223.3411067848219,
+    "rmse": 14.944601258809882,
+    "nrmse": 0.0499819440093976,
+    "r2": -0.14569417151473996,
+    "pearson_r": 0.7268823168150721,
+    "mean_bias_error": -6.984752188796614,
+    "median_absolute_error": 4.6787309646606445,
+    "maximum_absolute_error": 264.26610565185547
+  },
+  "model_id": "mlp",
+  "dataset_id": "so2",
+  "run_id": "20261203T201121-6b99fdcaf386",
+  "artifact_path": "smart-soft-saas-backend\\smart-sensors-models\\MLP\\results\\so2\\20261203T201121-6b99fdcaf386",
+  "reused": false,
+  "execution_wall_seconds": 99.41082330000063,
+  "status": "VERIFIED",
+  "configuration_source": {
+    "path": "smart-soft-saas-backend\\smart-sensors-models\\MLP\\README.MD",
+    "sha256": "050f468ec0af77ad34f78865bf2f249601957b62c226f393bfb6678864ced9a7",
+    "selection_label": "initial",
+    "policy": "Replay the teammate-documented validation-selected configuration; no new search or test-based tuning."
+  }
+}

@@ -1,7 +1,9 @@
-export type TaskId = 'co' | 'nox' | 'so2' | 'o3';
+export type TaskId = 'co' | 'nox' | 'so2' | 'o3' | 'co2' | 'co2_esp32';
+export type ModelId = 'linear' | 'cnn' | 'lstm' | 'mlp';
 export type Row = Record<string, string | number | null | boolean>;
 export interface SensorReading { timestamp: string; value: number | null }
 export interface Dataset {
+  pollutant_id: string; profile: string | null; profile_label: string | null;
   id: TaskId; label: string; source: string; target: string; unit: string; rows: number;
   features: string[]; stations: string[]; station: string | null; start: string; end: string;
   latest: number | null; latest_timestamp: string; last_valid_timestamp: string | null;
@@ -20,6 +22,7 @@ export interface ModelRun {
   prediction_horizon: number; objective: string; artifact_paths: Record<string, string>;
   model_hyperparameters: Record<string, unknown>; training_configuration: Record<string, unknown>;
   preprocessing_configuration: Record<string, unknown>; scaling_configuration: Record<string, unknown>;
+  comparison_groups: Record<string, string | null>; inference_unavailable_reason: string | null;
   split_boundaries: Record<string, unknown>; git: { commit: string; dirty: boolean };
 }
 export interface DeviceConnectivity {
@@ -29,10 +32,22 @@ export interface DeviceConnectivity {
 export interface EdgeDevice { id: string; name: string; state: 'CONNECTED' | 'DISCONNECTED'; last_message: string | null; topics: string[] }
 export interface Alert { id: string; level: 'info' | 'warning' | 'critical'; message: string; source: 'dataset' | 'model' | 'hardware'; timestamp: string | null }
 export interface Catalog {
+  co2_summary?: { profiles: Record<string, { selected_by_validation: { model_id:string; validation:EvaluationMetrics;test:EvaluationMetrics }; baselines: { metrics:Record<string, Record<string, EvaluationMetrics>> } }> } | null;
   version: string; mode: string; python: string; source_count: number; datasets: Dataset[];
-  runs: ModelRun[]; models: { id: string; label: string; trained_tasks: TaskId[] }[];
+  runs: ModelRun[]; models: ModelInfo[];
+  warnings: { path:string; message:string }[];
   hardware: DeviceConnectivity;
 }
+export interface ModelInfo {
+  id: ModelId; label: string; trained_tasks: TaskId[]; evaluated_tasks: TaskId[]; inference_tasks: TaskId[];
+  implementation_available: boolean; directory: string; inference_class: string;
+  input_layout: string; training_history_supported: boolean;
+}
+export interface ModelInformation {
+  model_id:ModelId; label:string; readme:string|null; required_local_results:string;
+  required_artifacts:string[]; provisioning:string; input_layout:string; inference_class:string;
+}
+export interface ComparisonData { dataset_id:TaskId; partition:string; station:string|null; samples:number; series:Row[]; runs:{run_id:string;model_id:ModelId;metrics:EvaluationMetrics}[] }
 export interface Exploration {
   dataset_id: TaskId; station: string | null; total: number; offset: number; columns: string[];
   rows: Row[]; series: Row[]; series_note: string; unit: string;
@@ -59,4 +74,6 @@ export interface Prediction {
   prediction_available: boolean; actual: number | null; target_unit: string;
   input_validation_status: string; execution_ms: number; window_size: number; horizon: number;
   input_source: string;
+  model_id: ModelId; estimate_nonnegative: boolean | null; reason:string|null;
+  limitations:string[]; diagnostic_only:boolean; fallback_enabled:boolean;
 }

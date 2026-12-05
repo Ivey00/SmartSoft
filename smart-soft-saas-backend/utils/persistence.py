@@ -23,6 +23,13 @@ from .result_schema import SCHEMA_VERSION, MODEL_DIRECTORIES, RUN_STATUSES, safe
 DEFAULT_RESULTS_ROOT = PROJECT_ROOT / "smart-soft-saas-backend" / "smart-sensors-models"
 
 
+def _task_source_hashes(dataset_id):
+    if dataset_id in {'co2','co2_esp32'}:
+        from .bolzano import source_hashes
+        return source_hashes()
+    return _source_hashes()
+
+
 def _git_metadata() -> dict:
     def command(args):
         result=subprocess.run(["git",*args],cwd=PROJECT_ROOT,capture_output=True,text=True,check=False)
@@ -183,7 +190,7 @@ def create_experiment(model_id: str, dataset_id: str, *, root: Path | str | None
         'created_at':datetime.now(timezone.utc).isoformat(),'status':'CREATED','random_seed':prepared.config.random_seed if prepared is not None else 42,
         'python_version':platform.python_version(),'dependency_versions':{dist.metadata['Name']:dist.version for dist in distributions() if dist.metadata['Name']},
         'hardware':{**hardware_info(),'device':(training_configuration or {}).get('device','not supplied')},'git':_git_metadata(),
-        'raw_dataset_hashes':{} if synthetic_demo or meta.get('source_kind')=='provided_dataframe' else _source_hashes(),
+        'raw_dataset_hashes':{} if synthetic_demo or meta.get('source_kind')=='provided_dataframe' else _task_source_hashes(dataset_id),
         'data_origin': 'synthetic_fixture' if synthetic_demo else meta.get('source_kind','source_inventory_only'),
         'feature_names':names,'target_name':prepared.target_column if prepared is not None else dataset.target_column if dataset else 'synthetic_target',
         'target_unit':prepared.target_unit if prepared is not None else dataset.target_unit if dataset else 'synthetic units',

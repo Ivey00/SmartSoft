@@ -1,0 +1,66 @@
+{
+  "verified_at": "2026-12-03T20:21:07.878670+00:00",
+  "artifact_hashes_verified": 19,
+  "feature_names": [
+    "PT08.S1(CO)",
+    "PT08.S2(NMHC)",
+    "PT08.S3(NOx)",
+    "PT08.S4(NO2)",
+    "PT08.S5(O3)",
+    "T",
+    "RH",
+    "AH",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "month_sin",
+    "month_cos"
+  ],
+  "window_size": 24,
+  "partitions": {
+    "validation": {
+      "samples": 993,
+      "metrics_recalculated": true,
+      "sample_order_verified": true,
+      "physical_targets_verified": true
+    },
+    "test": {
+      "samples": 1257,
+      "metrics_recalculated": true,
+      "sample_order_verified": true,
+      "physical_targets_verified": true
+    }
+  },
+  "historical_inference": {
+    "timestamp": "2004-12-10T21:00:00",
+    "station": null,
+    "estimate": 1.804543137550354,
+    "saved_prediction": 1.8045432567596436,
+    "target_unit": "mg/m³",
+    "same_pipeline_verified": true
+  },
+  "test_metrics": {
+    "mae": 0.34087512093487243,
+    "mse": 0.2356902830117516,
+    "rmse": 0.4854794362398387,
+    "nrmse": 0.06560532922159983,
+    "r2": 0.8514022991430468,
+    "pearson_r": 0.927621880070398,
+    "mean_bias_error": 0.11857944178404604,
+    "median_absolute_error": 0.22911872863769533,
+    "maximum_absolute_error": 2.1005146980285643
+  },
+  "model_id": "cnn",
+  "dataset_id": "co",
+  "run_id": "20261203T202056-e2fb48020315",
+  "artifact_path": "smart-soft-saas-backend\\smart-sensors-models\\CNN\\results\\co\\20261203T202056-e2fb48020315",
+  "reused": false,
+  "execution_wall_seconds": 14.945329399997718,
+  "status": "VERIFIED",
+  "configuration_source": {
+    "path": "smart-soft-saas-backend\\smart-sensors-models\\CNN\\optimization_results\\co\\20261201T175420-a77394265831\\optimization_summary.json",
+    "sha256": "cceb7a90b64cb96fea7ce2a65c02124ef84544c1fdfe34becd2b07ac2495528e",
+    "policy": "Replay original recorded validation-selected hyperparameters; no new search or test-based tuning."
+  }
+}

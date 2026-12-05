@@ -1,0 +1,7 @@
+{
+  "datasets/bolzano/raw/HomeCoach_5min_2023.csv": "cae6d1374643e37e58fc9c42743d217c622c6beecb01f67204d284999b20a718",
+  "datasets/HomeCoach_5min_2024.csv": "ce2ce1825bdc7b6860b3abe82602f2c60c61f7348eb44449561aa9b05156244b",
+  "datasets/bolzano/raw/HomeCoach_5min_2025.csv": "a1e16a8c7179cc30a306d53b3683b29dc7f2417579b4c99688770a9de70aa4b6",
+  "datasets/bolzano/raw/HomeCoach_5min_2026.csv": "278a8ed64a36c1ae99f11e43e2228bb40e3271e32b296618aa6779c986f3d859",
+  "datasets/processed/bolzano_2024_hourly.csv": "e2916614b24eca52208a1752df7e995a05106599081ee8cacc1d57b0a5485178"
+}

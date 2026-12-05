@@ -10,7 +10,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from .config import FeatureEngineeringConfig, TimeSeriesConfig, get_dataset_config
+from .config import FeatureEngineeringConfig, TimeSeriesConfig, get_dataset_config, get_benchmark_config
 from .data_inspection import _json_safe
 from .data_loader import load_dataset
 from .data_split import PARTITIONS, split_chronologically
@@ -101,7 +101,7 @@ def prepare_dataset(
     independently to every finite training label, never to filled labels.
     ``dataframe`` permits controlled fixtures without changing source files.
     """
-    options = TimeSeriesConfig() if config is None else config
+    options = get_benchmark_config(dataset_id) if config is None else config
     if configuration_overrides:
         options = replace(options, **configuration_overrides)
     dataset = get_dataset_config(dataset_id)
@@ -145,7 +145,7 @@ def prepare_dataset(
         partitions[name] = PreparedPartition(name, processed[name], result, sequences)
     metadata = _json_safe({
         "dataset_id": dataset_id, "target_column": dataset.target_column, "target_unit": dataset.target_unit,
-        "source_kind": "raw_csv" if dataframe is None else "provided_dataframe",
+        "source_kind": ("bolzano_hourly_derived" if dataset_id in {'co2','co2_esp32'} else "raw_csv") if dataframe is None else "provided_dataframe",
         "preprocessing_configuration": {"forward_fill_limit": processor.forward_fill_limit,
             "median_fallback": processor.median_fallback, "outlier_method": processor.outlier_method,
             "threshold": processor.threshold, "window_hours": processor.window_hours,

@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "co2_models_verified": 8,
+  "original_models_reverified": 16,
+  "http_comparisons": 12,
+  "backend": {
+    "tests": 239,
+    "failures": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "startTime": "2026-12-04T00:42:30.200Z",
+    "duration": 168979.40899999999,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "notebook_executed_code_cells": 7,
+  "notebook_errors": 0,
+  "original_manifests_preserved": true,
+  "all_raw_hashes_preserved": true,
+  "production_build": "PASS",
+  "controlled_fault_replays": 12,
+  "live_hardware": "DISCONNECTED",
+  "final_targeted_tests": {
+    "tests": 39,
+    "failures": 0
+  },
+  "missing_co2_source_preserves_original_tasks": true
+}

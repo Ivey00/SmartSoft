@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "pollutant": "co2",
+  "profiles": {"co2": "A: Full-feature", "co2_esp32": "B: ESP32-compatible"},
+  "source_year": 2024,
+  "source_dataset_doi": "10.5281/zenodo.20098783",
+  "sampling_frequency": "1h",
+  "window_size": 24,
+  "prediction_horizon": 0,
+  "train_ratio": 0.7,
+  "val_ratio": 0.15,
+  "test_ratio": 0.15,
+  "forward_fill_limit": 0,
+  "feature_scaling_method": "standard",
+  "scale_target": true,
+  "random_seed": 42,
+  "context_policy": "reset_at_partition_boundaries",
+  "input_history": {"lags_hours": [1,3,6], "rolling_windows_hours": [3,6], "rolling_statistics": ["mean","std"], "past_only": true, "differences": true},
+  "training": {
+    "linear": {"original_trainer": "LINEAR-REGRESSION/train.py:train_dataset", "estimator": "ordinary_least_squares"},
+    "cnn": {"epochs": 40, "batch_size": 64, "learning_rate": 0.001, "patience": 8, "conv_channels": [32,64]},
+    "mlp": {"epochs": 40, "batch_size": 64, "learning_rate": 0.001, "patience": 8, "hidden_dims": [64,32]},
+    "lstm": {"epochs": 40, "batch_size": 64, "learning_rate": 0.001, "patience": 8, "threads": 2, "device": "cpu"}
+  },
+  "selection_policy": "Fixed before training. Architecture unchanged. Best epoch and best model selected by validation MSE only; final test never tunes configurations.",
+  "baseline_policy": "Training-target mean and causal previous-hour measured CO2 are evaluation references; target history never enters either soft-sensor feature schema.",
+  "health_alert_policy": "Not configured; sensor-fault thresholds and synthetic validation fault experiments are separate from health alerts.",
+  "deployment_policy": "Diagnostic historical estimation only; ESP32 schema compatibility is not a validated DHT11 field model or live MQTT connection."
+}

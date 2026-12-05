@@ -137,7 +137,14 @@ def load_prsa(source_path: Path | str | None = None) -> pd.DataFrame:
 def load_dataset(dataset_id: str) -> pd.DataFrame:
     """Return timestamp, optional station, configured predictors, and response."""
     config = get_dataset_config(dataset_id)
-    frame = load_air_quality(config.source_path) if config.source_name == "AirQualityUCI" else load_prsa(config.source_path)
+    if config.source_name == 'Bolzano HomeCoach':
+        frame = _read_csv(config.source_path,parse_dates=['timestamp'])
+        if frame.timestamp.isna().any() or frame.timestamp.duplicated().any() or not frame.timestamp.is_monotonic_increasing:
+            raise ValueError('Processed Bolzano data must have valid, unique chronological hourly timestamps.')
+        if not frame.timestamp.diff().iloc[1:].eq(pd.Timedelta(hours=1)).all():
+            raise ValueError('Processed Bolzano grid must retain missing hourly slots explicitly.')
+    else:
+        frame = load_air_quality(config.source_path) if config.source_name == "AirQualityUCI" else load_prsa(config.source_path)
     columns = [config.timestamp_column]
     if config.station_column:
         columns.append(config.station_column)

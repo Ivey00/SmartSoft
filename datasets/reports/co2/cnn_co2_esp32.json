@@ -1,0 +1,81 @@
+{
+  "verified_at": "2026-12-04T00:29:52.756387+00:00",
+  "artifact_hashes_verified": 20,
+  "feature_names": [
+    "Temperature",
+    "Humidity",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "month_sin",
+    "month_cos",
+    "Temperature_lag_1",
+    "Temperature_lag_3",
+    "Temperature_lag_6",
+    "Humidity_lag_1",
+    "Humidity_lag_3",
+    "Humidity_lag_6",
+    "Temperature_rolling_mean_3",
+    "Temperature_rolling_std_3",
+    "Temperature_rolling_mean_6",
+    "Temperature_rolling_std_6",
+    "Humidity_rolling_mean_3",
+    "Humidity_rolling_std_3",
+    "Humidity_rolling_mean_6",
+    "Humidity_rolling_std_6",
+    "Temperature_delta_1",
+    "Humidity_delta_1"
+  ],
+  "window_size": 24,
+  "partitions": {
+    "validation": {
+      "samples": 1007,
+      "metrics_recalculated": true,
+      "sample_order_verified": true,
+      "physical_targets_verified": true
+    },
+    "test": {
+      "samples": 1104,
+      "metrics_recalculated": true,
+      "sample_order_verified": true,
+      "physical_targets_verified": true
+    }
+  },
+  "historical_inference": {
+    "timestamp": "2024-09-15T16:00:00",
+    "station": null,
+    "estimate": 718.852992147511,
+    "saved_prediction": 718.852992147511,
+    "target_unit": "ppm",
+    "same_pipeline_verified": true
+  },
+  "test_metrics": {
+    "mae": 268.45625746861356,
+    "mse": 129900.77540455478,
+    "rmse": 360.41750152365626,
+    "nrmse": 0.11173715395881559,
+    "r2": 0.4143437691693129,
+    "pearson_r": 0.6905606660686203,
+    "mean_bias_error": 38.91896603600528,
+    "median_absolute_error": 218.2320337326029,
+    "maximum_absolute_error": 2324.7836906249095
+  },
+  "model_id": "cnn",
+  "dataset_id": "co2_esp32",
+  "run_id": "20261204T002938-77552622b050",
+  "artifact_path": "smart-soft-saas-backend\\smart-sensors-models\\CNN\\results\\co2_esp32\\20261204T002938-77552622b050",
+  "status": "VERIFIED",
+  "validation_metrics": {
+    "mae": 186.30274515906092,
+    "mse": 61608.00745273955,
+    "rmse": 248.20960386886634,
+    "nrmse": 0.1442132660942667,
+    "r2": 0.31701729914219023,
+    "pearson_r": 0.5703043249488248,
+    "mean_bias_error": 26.601806899731336,
+    "median_absolute_error": 151.95549693143698,
+    "maximum_absolute_error": 1161.4984478539836
+  },
+  "execution_wall_seconds": 18.21041580000019
+}

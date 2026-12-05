@@ -1,0 +1,246 @@
+{
+  "dataset_id": "co2_esp32",
+  "rows": 8784,
+  "station_count": null,
+  "target": "CO2",
+  "target_unit": "ppm",
+  "missing_values": [
+    {
+      "feature": "Temperature",
+      "missing_before": 122,
+      "missing_after": 122,
+      "missing_before_pct": 1.3888888888888888,
+      "missing_after_pct": 1.3888888888888888,
+      "repaired_cells": 0
+    },
+    {
+      "feature": "Humidity",
+      "missing_before": 122,
+      "missing_after": 122,
+      "missing_before_pct": 1.3888888888888888,
+      "missing_after_pct": 1.3888888888888888,
+      "repaired_cells": 0
+    }
+  ],
+  "cleaning": {
+    "missing_target_count": 122,
+    "temporal_gaps": {
+      "count": 0
+    }
+  },
+  "methods": {
+    "sigma": {
+      "flagged_rows": 113,
+      "flagged_rows_pct": 1.2864298724954462,
+      "scored_rows": 8784,
+      "scope": "Training-fitted reference"
+    },
+    "hampel": {
+      "flagged_rows": 135,
+      "flagged_rows_pct": 1.5368852459016393,
+      "scored_rows": 8784,
+      "scope": "Training-fitted reference"
+    },
+    "rolling_hampel": {
+      "flagged_rows": 2137,
+      "flagged_rows_pct": 24.32832422586521,
+      "scored_rows": 8784,
+      "scope": "Past-only references reset at partition boundaries"
+    }
+  },
+  "anomaly_feature_counts": {
+    "Temperature": {
+      "sigma": 0,
+      "hampel": 0,
+      "rolling_hampel": 746
+    },
+    "Humidity": {
+      "sigma": 113,
+      "hampel": 135,
+      "rolling_hampel": 1658
+    }
+  },
+  "missing_run_summaries": {
+    "Temperature": {
+      "interval_count": 70,
+      "missing_hours": 122,
+      "longest_hours": 25,
+      "median_run_hours": 1.0,
+      "exact_length_distribution": {
+        "1": 63,
+        "2": 3,
+        "4": 1,
+        "10": 1,
+        "14": 1,
+        "25": 1
+      },
+      "binned_length_distribution": {
+        "1": 63,
+        "2": 3,
+        "3": 0,
+        "4-6": 1,
+        "7-12": 1,
+        "13-24": 1,
+        "25-48": 1,
+        "49-168": 0,
+        "169+": 0
+      },
+      "longest_intervals": [
+        {
+          "stage": "before_fill",
+          "station": "single_series",
+          "feature": "Temperature",
+          "start": "2024-11-02T18:00:00",
+          "last_missing_timestamp": "2024-11-03T18:00:00",
+          "end_exclusive": "2024-11-03T19:00:00",
+          "length_hours": 25,
+          "left_boundary_or_gap": false,
+          "right_boundary_or_gap": false
+        },
+        {
+          "stage": "before_fill",
+          "station": "single_series",
+          "feature": "Temperature",
+          "start": "2024-02-15T19:00:00",
+          "last_missing_timestamp": "2024-02-16T08:00:00",
+          "end_exclusive": "2024-02-16T09:00:00",
+          "length_hours": 14,
+          "left_boundary_or_gap": false,
+          "right_boundary_or_gap": false
+        },
+        {
+          "stage": "before_fill",
+          "station": "single_series",
+          "feature": "Temperature",
+          "start": "2024-10-06T08:00:00",
+          "last_missing_timestamp": "2024-10-06T17:00:00",
+          "end_exclusive": "2024-10-06T18:00:00",
+          "length_hours": 10,
+          "left_boundary_or_gap": false,
+          "right_boundary_or_gap": false
+        },
+        {
+          "stage": "before_fill",
+          "station": "single_series",
+          "feature": "Temperature",
+          "start": "2024-07-12T11:00:00",
+          "last_missing_timestamp": "2024-07-12T14:00:00",
+          "end_exclusive": "2024-07-12T15:00:00",
+          "length_hours": 4,
+          "left_boundary_or_gap": false,
+          "right_boundary_or_gap": false
+        },
+        {
+          "stage": "before_fill",
+          "station": "single_series",
+          "feature": "Temperature",
+          "start": "2024-03-07T23:00:00",
+          "last_missing_timestamp": "2024-03-08T00:00:00",
+          "end_exclusive": "2024-03-08T01:00:00",
+          "length_hours": 2,
+          "left_boundary_or_gap": false,
+          "right_boundary_or_gap": false
+        }
+      ]
+    },
+    "Humidity": {
+      "interval_count": 70,
+      "missing_hours": 122,
+      "longest_hours": 25,
+      "median_run_hours": 1.0,
+      "exact_length_distribution": {
+        "1": 63,
+        "2": 3,
+        "4": 1,
+        "10": 1,
+        "14": 1,
+        "25": 1
+      },
+      "binned_length_distribution": {
+        "1": 63,
+        "2": 3,
+        "3": 0,
+        "4-6": 1,
+        "7-12": 1,
+        "13-24": 1,
+        "25-48": 1,
+        "49-168": 0,
+        "169+": 0
+      },
+      "longest_intervals": [
+        {
+          "stage": "before_fill",
+          "station": "single_series",
+          "feature": "Humidity",
+          "start": "2024-11-02T18:00:00",
+          "last_missing_timestamp": "2024-11-03T18:00:00",
+          "end_exclusive": "2024-11-03T19:00:00",
+          "length_hours": 25,
+          "left_boundary_or_gap": false,
+          "right_boundary_or_gap": false
+        },
+        {
+          "stage": "before_fill",
+          "station": "single_series",
+          "feature": "Humidity",
+          "start": "2024-02-15T19:00:00",
+          "last_missing_timestamp": "2024-02-16T08:00:00",
+          "end_exclusive": "2024-02-16T09:00:00",
+          "length_hours": 14,
+          "left_boundary_or_gap": false,
+          "right_boundary_or_gap": false
+        },
+        {
+          "stage": "before_fill",
+          "station": "single_series",
+          "feature": "Humidity",
+          "start": "2024-10-06T08:00:00",
+          "last_missing_timestamp": "2024-10-06T17:00:00",
+          "end_exclusive": "2024-10-06T18:00:00",
+          "length_hours": 10,
+          "left_boundary_or_gap": false,
+          "right_boundary_or_gap": false
+        },
+        {
+          "stage": "before_fill",
+          "station": "single_series",
+          "feature": "Humidity",
+          "start": "2024-07-12T11:00:00",
+          "last_missing_timestamp": "2024-07-12T14:00:00",
+          "end_exclusive": "2024-07-12T15:00:00",
+          "length_hours": 4,
+          "left_boundary_or_gap": false,
+          "right_boundary_or_gap": false
+        },
+        {
+          "stage": "before_fill",
+          "station": "single_series",
+          "feature": "Humidity",
+          "start": "2024-03-07T23:00:00",
+          "last_missing_timestamp": "2024-03-08T00:00:00",
+          "end_exclusive": "2024-03-08T01:00:00",
+          "length_hours": 2,
+          "left_boundary_or_gap": false,
+          "right_boundary_or_gap": false
+        }
+      ]
+    }
+  },
+  "rolling_mad_diagnostics": {
+    "interpretation": "Quantized humidity/noise may create zero-MAD histories. Flags are candidates only."
+  },
+  "constant_feature_descriptors": {
+    "constant_inputs": []
+  },
+  "rain_influence": null,
+  "overlap_common_post_reference_scope": null,
+  "rolling_attribution": null,
+  "figures": [
+    "figures/source_and_distribution.png",
+    "figures/correlation_and_missingness.png",
+    "figures/missing_heatmap.png",
+    "figures/co2_comparison.png",
+    "figures/co2_esp32_comparison.png",
+    "figures/profiles_comparison.png"
+  ]
+}

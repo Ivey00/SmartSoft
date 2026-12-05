@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-12-04T11:32:03.309677+00:00",
+  "python": "3.13.18 (main, Nov 11 2026, 00:19:14) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\pc dell\\Documents\\MTI\\Smart Sensors\\Project-smart-sensors\\SmartSoft\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "logical_cpus": 12,
+  "torch": "2.15.0+cpu",
+  "cuda_available": false,
+  "device": "cpu",
+  "total_ram_gib": 31.692092895507812,
+  "available_ram_gib": 15.070564270019531,
+  "free_disk_gib": 121.6089859008789,
+  "framework_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "joblib": "1.6.0"
+  },
+  "dependency_check": "No broken requirements found."
+}

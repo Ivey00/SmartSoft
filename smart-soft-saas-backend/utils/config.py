@@ -55,11 +55,21 @@ _CONFIGS = {
     ),
 }
 
+# Two feature profiles of one fifth pollutant task. Separate IDs keep fitted
+# schemas, comparisons and inference contracts unambiguous without altering
+# the four existing task definitions or saved artifacts.
+_CONFIGS['co2'] = DatasetConfig('co2','D5 - CO2 / Full-feature','Bolzano HomeCoach',
+    DATASETS_DIR/'processed/bolzano_2024_hourly.csv',('Temperature','Humidity','Noise','Pressure'),'CO2','ppm')
+_CONFIGS['co2_esp32'] = DatasetConfig('co2_esp32','D5 - CO2 / ESP32-compatible','Bolzano HomeCoach',
+    DATASETS_DIR/'processed/bolzano_2024_hourly.csv',('Temperature','Humidity'),'CO2','ppm')
+
+CO2_TASKS = frozenset({'co2','co2_esp32'})
+
 
 def get_dataset_config(dataset_id: str) -> DatasetConfig:
     """Return a task definition; accept a case-insensitive task identifier."""
     if not isinstance(dataset_id, str) or dataset_id.lower() not in _CONFIGS:
-        raise ValueError(f"Unknown dataset ID {dataset_id!r}; choose co, nox, so2, or o3.")
+        raise ValueError(f"Unknown dataset ID {dataset_id!r}; choose {', '.join(_CONFIGS)}.")
     return _CONFIGS[dataset_id.lower()]
 
 
@@ -126,7 +136,17 @@ class FeatureEngineeringConfig:
 def get_feature_config(dataset_id: str) -> FeatureEngineeringConfig:
     """Return the shared default, with wind encoding resolved for the source."""
     dataset = get_dataset_config(dataset_id)
+    if dataset_id in CO2_TASKS:
+        return FeatureEngineeringConfig(wind_direction=False,lag_features=True,lags=(1,3,6),
+            rolling_statistics=True,rolling_windows=(3,6),rolling_min_periods=3,
+            rolling_stats=('mean','std'),rate_of_change=True)
     return FeatureEngineeringConfig(wind_direction="wd" in dataset.categorical_columns)
+
+
+def get_benchmark_config(dataset_id: str) -> 'TimeSeriesConfig':
+    """Task-specific benchmark; legacy defaults remain bit-for-bit unchanged."""
+    get_dataset_config(dataset_id)
+    return TimeSeriesConfig(scale_target=True,forward_fill_limit=0) if dataset_id in CO2_TASKS else TimeSeriesConfig()
 
 
 @dataclass(frozen=True)

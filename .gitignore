@@ -29,6 +29,7 @@ coverage.xml
 datasets/generated/
 datasets/interim/
 datasets/processed/
+datasets/bolzano/raw/
 data/generated/
 data/interim/
 data/processed/

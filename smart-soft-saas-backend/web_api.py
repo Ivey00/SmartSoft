@@ -7,7 +7,7 @@ from __future__ import annotations
 import argparse
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-import importlib.util
+import hashlib
 import json
 import mimetypes
 from pathlib import Path
@@ -23,11 +23,12 @@ import pandas as pd
 
 from utils.config import PROJECT_ROOT, get_dataset_config
 from utils.data_loader import load_dataset
-from utils.persistence import DEFAULT_RESULTS_ROOT, ExperimentRun, discover_runs, read_predictions
+from utils.persistence import DEFAULT_RESULTS_ROOT, MODEL_DIRECTORIES, ExperimentRun, read_predictions
+from model_bridge import create_predictor, implementation_info, inference_readiness, replay_history, inference_context_rows
 
 FRONTEND = PROJECT_ROOT / 'smart-soft-saas-frontend' / 'dist'
 REPORTS = PROJECT_ROOT / 'datasets' / 'reports'
-LABELS = {'co': 'CO', 'nox': 'NOx', 'so2': 'SO₂', 'o3': 'O₃'}
+LABELS = {'co': 'CO', 'nox': 'NOx', 'so2': 'SO₂', 'o3': 'O₃','co2':'CO₂','co2_esp32':'CO₂'}
 MODEL_LABELS = {'linear': 'Linear Regression', 'cnn': 'CNN', 'lstm': 'LSTM', 'mlp': 'MLP'}
 INFERENCE_LOCK = Lock()
 
@@ -44,6 +45,9 @@ def json_safe(value):
 
 def report(task, suffix):
     path = REPORTS / suffix.format(task=task)
+    if task.startswith('co2') and any(part in suffix for part in ('data_quality_review','feature_engineering','time_series')):
+        kind='review' if 'data_quality_review' in suffix else 'features' if 'feature_engineering' in suffix else 'sequences'
+        path=REPORTS/'co2'/f'{task}_{kind}.json'
     return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None
 
 
@@ -56,39 +60,75 @@ def observations(task):
     return frame.replace([np.inf, -np.inf], np.nan)
 
 
-def runs():
+def comparison_group(manifest, metrics):
+    """An explicit comparable cohort; missing alignment proofs never qualify."""
+    if not metrics.get('sample_alignment_sha256') or not metrics.get('actual_values_sha256'):
+        return None
+    fields = ('dataset_id','target_name','target_unit','feature_names','window_size',
+              'prediction_horizon','split_boundaries','preprocessing_configuration',
+              'feature_configuration','scaling_configuration')
+    signature = {key:manifest.get(key) for key in fields}
+    signature.update({key:metrics[key] for key in ('sample_alignment_sha256','actual_values_sha256')})
+    return hashlib.sha256(json.dumps(signature,sort_keys=True).encode()).hexdigest()
+
+
+def inventory():
     records = []
-    for entry in discover_runs():
-        run = ExperimentRun(DEFAULT_RESULTS_ROOT / entry['run_directory'])
-        manifest = run.manifest
-        smoke = bool((manifest.get('training_configuration') or {}).get('smoke'))
-        metrics = json.loads(run.read_artifact('metrics').read_text(encoding='utf-8')) if 'metrics' in manifest['artifact_paths'] else {}
-        records.append({**manifest, 'smoke': smoke, 'metrics': metrics,
-                        'inference_available': manifest['status'] == 'COMPLETED' and not smoke and
-                        manifest['model_id'] == 'lstm' and 'model_checkpoint' in manifest['artifact_paths']})
-    return sorted(records, key=lambda r: r['created_at'], reverse=True)
+    warnings = []
+    for file in sorted(DEFAULT_RESULTS_ROOT.glob('*/results/*/*/manifest.json')):
+        try:
+            if not file.resolve().is_relative_to(DEFAULT_RESULTS_ROOT.resolve()): raise ValueError('Run escapes the trusted model root.')
+            run = ExperimentRun(file.parent)
+            manifest = run.manifest
+            if file.parents[3].name != MODEL_DIRECTORIES.get(manifest['model_id']):
+                raise ValueError('Model family disagrees with its results directory.')
+            if manifest['synthetic_demo']: continue
+            smoke = bool((manifest.get('training_configuration') or {}).get('smoke')) or 'SMOKE ONLY' in manifest.get('objective','').upper()
+            metrics = json.loads(run.read_artifact('metrics').read_text(encoding='utf-8')) if 'metrics' in manifest['artifact_paths'] else {}
+            available, reason = inference_readiness(run)
+            records.append({**manifest, 'smoke':smoke, 'metrics':metrics,
+                            'inference_available':available and not smoke, 'inference_unavailable_reason':reason,
+                            'comparison_groups':{key:comparison_group(manifest,m) for key,m in metrics.items()}})
+        except (ValueError,FileNotFoundError,OSError,KeyError) as exc:
+            warnings.append({'path':file.relative_to(DEFAULT_RESULTS_ROOT).as_posix(),'message':str(exc)})
+    return sorted(records,key=lambda r:r['created_at'],reverse=True), warnings
+
+
+def runs():
+    return inventory()[0]
 
 
 def find_run(run_id):
     # Only discoverable local manifests; never accept a client-provided path.
-    for entry in discover_runs():
-        if entry['run_id'] == run_id:
-            return ExperimentRun(DEFAULT_RESULTS_ROOT / entry['run_directory'])
+    matches = [path.parent for path in DEFAULT_RESULTS_ROOT.glob('*/results/*/*/manifest.json')
+               if path.parent.name == run_id and path.resolve().is_relative_to(DEFAULT_RESULTS_ROOT.resolve())]
+    if len(matches) == 1:
+        run = ExperimentRun(matches[0])
+        if run.manifest['run_id'] == run_id and not run.manifest['synthetic_demo']: return run
     raise ValueError('Unknown saved experiment.')
 
 
 def catalog():
-    records = runs()
+    records, warnings = inventory()
     tasks = []
     for task, label in LABELS.items():
         c = get_dataset_config(task)
-        f = observations(task)
+        try:
+            f = observations(task)
+        except (FileNotFoundError,ValueError,OSError) as exc:
+            if not task.startswith('co2'): raise
+            warnings.append({'path':c.source_path.relative_to(PROJECT_ROOT).as_posix(),
+                             'message':f'CO2 source unavailable for {task}; original tasks remain available. {exc}'})
+            continue
         station = str(f.station.iloc[0]) if 'station' in f else None
         single = f[f.station == station] if station else f
         latest = single.iloc[-1]
         valid = single.dropna(subset=[c.target_column])
         recent = single.tail(72)
         tasks.append(dict(id=task, label=label, source=c.source_name, target=c.target_column,
+            pollutant_id='co2' if task.startswith('co2') else task,
+            profile='esp32' if task=='co2_esp32' else 'full' if task=='co2' else None,
+            profile_label='B · ESP32-compatible' if task=='co2_esp32' else 'A · Full-feature' if task=='co2' else None,
             unit=c.target_unit, rows=len(f), features=list(c.feature_columns),
             stations=sorted(f.station.unique().tolist()) if 'station' in f else [],
             start=f.timestamp.min(), end=f.timestamp.max(), station=station,
@@ -97,9 +137,13 @@ def catalog():
             missing_target_pct=float(f[c.target_column].isna().mean()*100),
             trend=recent[['timestamp', c.target_column]].rename(columns={c.target_column:'value'}).to_dict('records')))
     return dict(version='1.0.0', mode='historical', datasets=tasks, runs=records,
-                models=[{'id': k, 'label': v, 'trained_tasks': sorted({r['dataset_id'] for r in records if r['model_id'] == k and not r['smoke']})} for k,v in MODEL_LABELS.items()],
+                models=[{'id': k, 'label': v, **implementation_info(k),
+                         'trained_tasks':sorted({r['dataset_id'] for r in records if r['model_id'] == k and not r['smoke'] and r['status']=='COMPLETED' and 'model_checkpoint' in r['artifact_paths']}),
+                         'evaluated_tasks':sorted({r['dataset_id'] for r in records if r['model_id'] == k and not r['smoke'] and r['metrics']}),
+                         'inference_tasks':sorted({r['dataset_id'] for r in records if r['model_id'] == k and r['inference_available']})} for k,v in MODEL_LABELS.items()],
                 hardware={'status':'PENDING', 'devices':[], 'broker':None, 'topics':[]},
-                python=platform.python_version(), source_count=2)
+                python=platform.python_version(), source_count=len({d['source'] for d in tasks}), warnings=warnings,
+                co2_summary=report('co2','co2/experiment_summary.json'))
 
 
 def select_frame(task, query):
@@ -159,6 +203,8 @@ def explore(task, query):
 
 
 def measurement_unit(task, column):
+    if task.startswith('co2'):
+        return {'CO2':'ppm','Temperature':'°C','Humidity':'%','Noise':'dB','Pressure':'hPa'}.get(column,'source units')
     if task in ('so2','o3'):
         if column in ('PM2.5','PM10','SO2','NO2','CO','O3'): return 'µg/m³'
         return {'TEMP':'°C','DEWP':'°C','PRES':'hPa','RAIN':'mm','WSPM':'m/s','wd':'direction'}.get(column,'source units')
@@ -194,31 +240,80 @@ def run_detail(run_id, query):
     return result
 
 
-@lru_cache(maxsize=4)
+def compare_runs(query):
+    task = get_dataset_config(query.get('dataset',['co'])[0]).dataset_id
+    partition = query.get('partition',['test'])[0]
+    if partition not in ('train','validation','test'): raise ValueError('Invalid evaluation split.')
+    ids = query.get('runs',[''])[0].split(',')
+    if not 1 <= len(ids) <= 4 or len(ids) != len(set(ids)): raise ValueError('Choose one to four distinct saved runs.')
+    all_runs = {r['run_id']:r for r in runs()}
+    selected = [all_runs.get(identifier) for identifier in ids]
+    if any(r is None or r['smoke'] or r['status'] != 'COMPLETED' or r['dataset_id'] != task or not r['metrics'].get(partition) for r in selected):
+        raise ValueError('Every comparison run must have a real evaluation for the chosen pollutant and split.')
+    groups = [r['comparison_groups'].get(partition) for r in selected]
+    if not groups[0] or len(set(groups)) != 1:
+        raise ValueError('These runs lack matching sample/target hashes and benchmark configurations; comparison is unavailable.')
+    if len({r['model_id'] for r in selected}) != len(selected): raise ValueError('Choose at most one run per model family.')
+    merged = None
+    identity = None
+    summaries = []
+    for record in selected:
+        run = find_run(record['run_id'])
+        f = read_predictions(run)
+        f = f[f.partition == partition]
+        keys = ['sample_id','timestamp','station','actual']
+        check = f[keys].reset_index(drop=True)
+        if identity is not None and not check.equals(identity):
+            raise ValueError('Saved prediction rows do not agree on exact sample IDs, order, times, stations and actual targets.')
+        identity = check
+        values = f[['timestamp','station','actual','predicted']].copy().rename(columns={'predicted':record['model_id']})
+        if merged is None: merged = values
+        else: merged[record['model_id']] = values[record['model_id']].to_numpy()
+        summaries.append({'run_id':record['run_id'],'model_id':record['model_id'],'metrics':record['metrics'][partition]})
+    station = query.get('station',[''])[0]
+    if merged.station.notna().any():
+        station = station or str(merged.station.dropna().iloc[0])
+        merged = merged[merged.station == station]
+    for key,op in [('start',lambda x,t:x>=t),('end',lambda x,t:x<=t)]:
+        value = query.get(key,[''])[0]
+        if value: merged = merged[op(merged.timestamp,pd.Timestamp(value))]
+    return {'dataset_id':task,'partition':partition,'station':station or None,'runs':summaries,
+            'samples':len(merged),'series':series_records(merged,['actual',*[r['model_id'] for r in selected]])}
+
+
+def model_information(model_id):
+    if model_id not in MODEL_LABELS: raise ValueError('Unknown model family.')
+    info = implementation_info(model_id)
+    folder = DEFAULT_RESULTS_ROOT / {'linear':'LINEAR-REGRESSION'}.get(model_id,model_id.upper())
+    readme = next((p for p in (folder/'README.MD',folder/'README.md') if p.is_file()),None)
+    return {**info, 'model_id':model_id, 'label':MODEL_LABELS[model_id],
+            'readme':readme.read_text(encoding='utf-8') if readme else None,
+            'required_local_results':f'{folder.relative_to(PROJECT_ROOT).as_posix()}/results/<dataset>/<run_id>/',
+            'required_artifacts':['manifest.json','registered metrics/predictions for evaluation',
+                                  'registered model checkpoint and all four fitted preparation artifacts for inference'],
+            'provisioning':'Obtain the original results folders from the model author and preserve their manifest-relative paths. Refresh the application after provisioning. No training or fitting is triggered.'}
+
+
+@lru_cache(maxsize=8)
 def predictor(run_id):
-    model_dir = DEFAULT_RESULTS_ROOT / 'LSTM'
-    if str(model_dir) not in sys.path: sys.path.insert(0, str(model_dir))
-    spec = importlib.util.spec_from_file_location('smartsoft_lstm_inference', model_dir/'inference.py')
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.LSTMPredictor(find_run(run_id).directory, device='cpu')
+    return create_predictor(find_run(run_id))
 
 
 def infer(payload):
     run_id = payload.get('run_id')
     run_info = next((r for r in runs() if r['run_id'] == run_id), None)
-    if not run_info or not run_info['inference_available']: raise ValueError('Select a completed full LSTM experiment with a checkpoint.')
+    if not run_info or not run_info['inference_available']: raise ValueError('Select a completed real model experiment with its trusted checkpoint and fitted preparation artifacts.')
     task = run_info['dataset_id']
     c = get_dataset_config(task)
     f, station = select_frame(task, {'station':[str(payload.get('station') or '')], 'end':[str(payload.get('timestamp') or '')]})
     if not payload.get('timestamp'): raise ValueError('An explicit historical endpoint is required.')
     endpoint = pd.Timestamp(payload['timestamp'])
     if f.empty or f.timestamp.iloc[-1] != endpoint: raise ValueError('No observation at the requested endpoint.')
-    history = f.tail(int(run_info['window_size'])+3).copy()
+    history = f.tail(int(run_info['window_size'])+inference_context_rows(run_info)).copy()
     # Existing inference verifies raw order, continuity, saved feature schema and health.
     started = time.perf_counter()
     with INFERENCE_LOCK:
-        result = predictor(run_id).predict_history(history)
+        result = replay_history(predictor(run_id),run_info['model_id'],history,task)
     result.update(execution_ms=(time.perf_counter()-started)*1000, actual=f.iloc[-1][c.target_column],
                   run_id=run_id, window_size=run_info['window_size'], horizon=run_info['prediction_horizon'],
                   input_source='historical raw dataset; saved training-fitted pipeline')
@@ -229,7 +324,7 @@ class Handler(BaseHTTPRequestHandler):
     server_version = 'SmartSoftLocal/1.0'
 
     def respond(self, value, status=200, content_type='application/json; charset=utf-8', filename=None):
-        data = json.dumps(json_safe(value), ensure_ascii=False, allow_nan=False).encode() if content_type.startswith('application/json') else value
+        data = value if isinstance(value,bytes) else json.dumps(json_safe(value), ensure_ascii=False, allow_nan=False).encode() if content_type.startswith('application/json') else value
         self.send_response(status)
         self.send_header('Content-Type', content_type)
         self.send_header('Content-Length', str(len(data)))
@@ -246,6 +341,8 @@ class Handler(BaseHTTPRequestHandler):
             q = parse_qs(parsed.query)
             if path == '/api/health': return self.respond({'status':'ok','mode':'historical','version':'1.0.0'})
             if path == '/api/catalog': return self.respond(catalog())
+            if path == '/api/model-info': return self.respond(model_information(q.get('model',['lstm'])[0]))
+            if path == '/api/comparison': return self.respond(compare_runs(q))
             if path == '/api/explore': return self.respond(explore(q.get('dataset',['co'])[0],q))
             if path == '/api/quality':
                 task = get_dataset_config(q.get('dataset',['co'])[0]).dataset_id
@@ -255,7 +352,7 @@ class Handler(BaseHTTPRequestHandler):
                 review = report(task,'data_quality_review/{task}_review.json')
                 name = q.get('name',[''])[0]
                 if not review or name not in review.get('figures',[]): raise ValueError('Unknown registered diagnostic figure.')
-                base = (REPORTS/'data_quality_review').resolve()
+                base = (REPORTS/('co2' if task.startswith('co2') else 'data_quality_review')).resolve()
                 figure = (base/name).resolve()
                 if not figure.is_relative_to(base) or figure.suffix.lower() != '.png': raise ValueError('Invalid diagnostic figure.')
                 return self.respond(figure.read_bytes(),content_type='image/png')
@@ -277,6 +374,10 @@ class Handler(BaseHTTPRequestHandler):
             if not target.is_file(): target = FRONTEND/'index.html'
             if not target.is_file(): return self.respond({'error':'Build the frontend first, or use Vite on port 5173.'},404)
             return self.respond(target.read_bytes(),content_type=mimetypes.guess_type(target.name)[0] or 'application/octet-stream')
+        except ConnectionError:
+            # Navigation can cancel a cold historical-data request. The client
+            # has gone away; do not attempt a second response or log a 500.
+            return
         except (ValueError,KeyError,TypeError) as exc: self.respond({'error':str(exc)},400)
         except FileNotFoundError: self.respond({'error':'Required local source or artifact is unavailable.'},404)
         except Exception as exc:
@@ -285,7 +386,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         origin = self.headers.get('Origin')
-        if origin and origin not in ('http://127.0.0.1:8765','http://localhost:8765','http://127.0.0.1:5173','http://localhost:5173'):
+        allowed_origins={f'http://{host}:{port}' for host in ('127.0.0.1','localhost') for port in (self.server.server_port,5173)}
+        if origin and origin not in allowed_origins:
             return self.respond({'error':'This local service accepts same-origin research clients only.'},403)
         if self.path != '/api/inference': return self.respond({'error':'Unknown endpoint.'},404)
         try:

@@ -1,0 +1,393 @@
+{
+  "dataset_id": "co2",
+  "target_column": "CO2",
+  "target_unit": "ppm",
+  "source_kind": "bolzano_hourly_derived",
+  "preprocessing_configuration": {
+    "forward_fill_limit": 0,
+    "median_fallback": false,
+    "outlier_method": "rolling_hampel",
+    "threshold": 3.0,
+    "window_hours": 24,
+    "min_history": 6,
+    "outlier_policy": "flag_only"
+  },
+  "feature_names": [
+    "Temperature",
+    "Humidity",
+    "Noise",
+    "Pressure",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "month_sin",
+    "month_cos",
+    "Temperature_lag_1",
+    "Temperature_lag_3",
+    "Temperature_lag_6",
+    "Humidity_lag_1",
+    "Humidity_lag_3",
+    "Humidity_lag_6",
+    "Noise_lag_1",
+    "Noise_lag_3",
+    "Noise_lag_6",
+    "Pressure_lag_1",
+    "Pressure_lag_3",
+    "Pressure_lag_6",
+    "Temperature_rolling_mean_3",
+    "Temperature_rolling_std_3",
+    "Temperature_rolling_mean_6",
+    "Temperature_rolling_std_6",
+    "Humidity_rolling_mean_3",
+    "Humidity_rolling_std_3",
+    "Humidity_rolling_mean_6",
+    "Humidity_rolling_std_6",
+    "Noise_rolling_mean_3",
+    "Noise_rolling_std_3",
+    "Noise_rolling_mean_6",
+    "Noise_rolling_std_6",
+    "Pressure_rolling_mean_3",
+    "Pressure_rolling_std_3",
+    "Pressure_rolling_mean_6",
+    "Pressure_rolling_std_6",
+    "Temperature_delta_1",
+    "Humidity_delta_1",
+    "Noise_delta_1",
+    "Pressure_delta_1"
+  ],
+  "feature_count": 42,
+  "time_series_configuration": {
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "validation_start": null,
+    "test_start": null,
+    "sampling_frequency": "1h",
+    "window_size": 24,
+    "stride": 1,
+    "prediction_horizon": 0,
+    "feature_scaling_method": "standard",
+    "scale_target": true,
+    "forward_fill_limit": 0,
+    "training_median_fallback": false,
+    "missing_input_policy": "reject_sequences",
+    "historical_context_policy": "reset",
+    "cross_partition_context": false,
+    "random_seed": 42
+  },
+  "feature_configuration": {
+    "hour": true,
+    "day_of_week": true,
+    "month": true,
+    "wind_direction": false,
+    "lag_features": true,
+    "rolling_statistics": true,
+    "rate_of_change": true,
+    "missing_indicators": false,
+    "station_encoding": false,
+    "lags": [
+      1,
+      3,
+      6
+    ],
+    "lag_columns": null,
+    "rolling_windows": [
+      3,
+      6
+    ],
+    "rolling_stats": [
+      "mean",
+      "std"
+    ],
+    "rolling_columns": null,
+    "rolling_min_periods": 3,
+    "rolling_std_ddof": 1,
+    "difference_columns": null,
+    "unknown_wind": "raise",
+    "unknown_station": "raise"
+  },
+  "cleaning": {
+    "dataset_id": "co2",
+    "original_rows": 8784,
+    "exact_duplicates_removed": 0,
+    "conflicting_timestamps": 0,
+    "conflicting_observations": 0,
+    "conflict_examples": [],
+    "duplicate_policy": "raise",
+    "original_missing_counts": {
+      "Temperature": 122,
+      "Humidity": 122,
+      "Noise": 122,
+      "Pressure": 122,
+      "CO2": 122
+    },
+    "invalid_marker_counts": {
+      "Temperature": 0,
+      "Humidity": 0,
+      "Noise": 0,
+      "Pressure": 0,
+      "CO2": 0
+    },
+    "infinite_value_counts": {
+      "Temperature": 0,
+      "Humidity": 0,
+      "Noise": 0,
+      "Pressure": 0,
+      "CO2": 0
+    },
+    "malformed_observations": 0,
+    "cleaned_rows": 8784,
+    "conflict_rows_removed": 0,
+    "missing_feature_counts": {
+      "Temperature": 122,
+      "Humidity": 122,
+      "Noise": 122,
+      "Pressure": 122
+    },
+    "missing_target_count": 122,
+    "number_of_stations": null,
+    "temporal_gaps": {
+      "count": 0,
+      "irregular_intervals": 0,
+      "intervals": []
+    },
+    "decisions": [
+      "Only configured missing markers and numerical infinities are replaced with NaN; valid negative temperatures are retained.",
+      "Exact raw duplicates are removed. Conflicting temporal identifiers use the explicit duplicate policy; no averaging.",
+      "Missing targets and temporal metadata are retained. No imputation, outlier correction, or scaling in stateless cleaning.",
+      "Malformed numeric types, missing station IDs, and malformed timestamps cause explicit errors."
+    ]
+  },
+  "split": {
+    "dataset_id": "co2",
+    "configured_ratios": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "method": "unique_timestamp_cumulative_floor",
+    "validation_start": "2024-09-13T05:00:00",
+    "test_start": "2024-11-07T03:00:00",
+    "global_start": "2024-01-01T01:00:00",
+    "global_end_exclusive": "2025-01-01T01:00:00",
+    "partitions": {
+      "train": {
+        "interval_start_inclusive": "2024-01-01T01:00:00",
+        "interval_end_exclusive": "2024-09-13T05:00:00",
+        "observed_start": "2024-01-01T01:00:00",
+        "observed_end": "2024-09-13T04:00:00",
+        "observations": 6148,
+        "available_targets": 6076,
+        "missing_targets": 72,
+        "stations": null,
+        "per_station": {
+          "single_series": {
+            "observations": 6148,
+            "available_targets": 6076,
+            "missing_targets": 72
+          }
+        },
+        "actual_row_ratio": 0.6999089253187614,
+        "unique_timestamps": 6148,
+        "actual_timestamp_ratio": 0.6999089253187614
+      },
+      "validation": {
+        "interval_start_inclusive": "2024-09-13T05:00:00",
+        "interval_end_exclusive": "2024-11-07T03:00:00",
+        "observed_start": "2024-09-13T05:00:00",
+        "observed_end": "2024-11-07T02:00:00",
+        "observations": 1318,
+        "available_targets": 1275,
+        "missing_targets": 43,
+        "stations": null,
+        "per_station": {
+          "single_series": {
+            "observations": 1318,
+            "available_targets": 1275,
+            "missing_targets": 43
+          }
+        },
+        "actual_row_ratio": 0.15004553734061932,
+        "unique_timestamps": 1318,
+        "actual_timestamp_ratio": 0.15004553734061932
+      },
+      "test": {
+        "interval_start_inclusive": "2024-11-07T03:00:00",
+        "interval_end_exclusive": "2025-01-01T01:00:00",
+        "observed_start": "2024-11-07T03:00:00",
+        "observed_end": "2025-01-01T00:00:00",
+        "observations": 1318,
+        "available_targets": 1311,
+        "missing_targets": 7,
+        "stations": null,
+        "per_station": {
+          "single_series": {
+            "observations": 1318,
+            "available_targets": 1311,
+            "missing_targets": 7
+          }
+        },
+        "actual_row_ratio": 0.15004553734061932,
+        "unique_timestamps": 1318,
+        "actual_timestamp_ratio": 0.15004553734061932
+      }
+    },
+    "policy": "Shared half-open global timestamp intervals across all stations; no shuffling or target filtering before splitting."
+  },
+  "feature_scaler_fit_rows": 5864,
+  "target_scaler_fit_rows": 6076,
+  "scaler_fit_scope": "Complete-input training observations, including useful context rows with missing labels; independent target fit uses finite training labels only.",
+  "preprocessing_fit_scope": "Training partition only; anomalies remain flag-only and training median fallback is disabled by default.",
+  "partition_context_policy": "Reset preprocessing, feature and sequence context at each partition boundary. No cross-partition observations used.",
+  "sequence_configuration": "Start candidates 0,stride,2*stride per station, fixed-length windows. Accepted sequences sorted by input endpoint time then station.",
+  "rejection_priority": [
+    "incomplete_window",
+    "target_outside_partition",
+    "temporal_gap",
+    "nonfinite_input_history",
+    "missing_or_nonfinite_target"
+  ],
+  "rejection_semantics": "Exclusive reasons sum to rejected candidates. Overlapping diagnostics can exceed that total; missing/gap checks are defined only where the needed indices exist.",
+  "partitions": {
+    "train": {
+      "observations": 6148,
+      "sequences": 4859,
+      "candidates": 6148,
+      "exclusive_rejections": {
+        "incomplete_window": 23,
+        "target_outside_partition": 0,
+        "temporal_gap": 0,
+        "nonfinite_input_history": 1266,
+        "missing_or_nonfinite_target": 0
+      },
+      "overlapping_diagnostics": {
+        "incomplete_window": 23,
+        "target_outside_partition": 0,
+        "temporal_gap": 0,
+        "nonfinite_input_history": 1266,
+        "missing_or_nonfinite_target": 72
+      },
+      "per_station": {
+        "single_series": {
+          "observations": 6148,
+          "candidate_sequences": 6148,
+          "valid_sequences": 4859,
+          "rejected_sequences": 1289,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 1266,
+            "missing_or_nonfinite_target": 0
+          },
+          "available_targets": 6076
+        }
+      },
+      "shape": [
+        4859,
+        24,
+        42
+      ],
+      "memory": {
+        "resident_array_bytes": 1321624,
+        "materialized_input_bytes": 19591488,
+        "materialized_payload_estimate_bytes": 20524416,
+        "batch_gather_index_bytes": 932928
+      }
+    },
+    "validation": {
+      "observations": 1318,
+      "sequences": 1007,
+      "candidates": 1318,
+      "exclusive_rejections": {
+        "incomplete_window": 23,
+        "target_outside_partition": 0,
+        "temporal_gap": 0,
+        "nonfinite_input_history": 288,
+        "missing_or_nonfinite_target": 0
+      },
+      "overlapping_diagnostics": {
+        "incomplete_window": 23,
+        "target_outside_partition": 0,
+        "temporal_gap": 0,
+        "nonfinite_input_history": 288,
+        "missing_or_nonfinite_target": 43
+      },
+      "per_station": {
+        "single_series": {
+          "observations": 1318,
+          "candidate_sequences": 1318,
+          "valid_sequences": 1007,
+          "rejected_sequences": 311,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 288,
+            "missing_or_nonfinite_target": 0
+          },
+          "available_targets": 1275
+        }
+      },
+      "shape": [
+        1007,
+        24,
+        42
+      ],
+      "memory": {
+        "resident_array_bytes": 282496,
+        "materialized_input_bytes": 4060224,
+        "materialized_payload_estimate_bytes": 4253568,
+        "batch_gather_index_bytes": 193344
+      }
+    },
+    "test": {
+      "observations": 1318,
+      "sequences": 1104,
+      "candidates": 1318,
+      "exclusive_rejections": {
+        "incomplete_window": 23,
+        "target_outside_partition": 0,
+        "temporal_gap": 0,
+        "nonfinite_input_history": 191,
+        "missing_or_nonfinite_target": 0
+      },
+      "overlapping_diagnostics": {
+        "incomplete_window": 23,
+        "target_outside_partition": 0,
+        "temporal_gap": 0,
+        "nonfinite_input_history": 191,
+        "missing_or_nonfinite_target": 6
+      },
+      "per_station": {
+        "single_series": {
+          "observations": 1318,
+          "candidate_sequences": 1318,
+          "valid_sequences": 1104,
+          "rejected_sequences": 214,
+          "exclusive_rejections": {
+            "incomplete_window": 23,
+            "target_outside_partition": 0,
+            "temporal_gap": 0,
+            "nonfinite_input_history": 191,
+            "missing_or_nonfinite_target": 0
+          },
+          "available_targets": 1311
+        }
+      },
+      "shape": [
+        1104,
+        24,
+        42
+      ],
+      "memory": {
+        "resident_array_bytes": 284824,
+        "materialized_input_bytes": 4451328,
+        "materialized_payload_estimate_bytes": 4663296,
+        "batch_gather_index_bytes": 211968
+      }
+    }
+  },
+  "randomness": "Seed recorded for future model work; no randomized splitting, filtering, or sampling occurs here."
+}

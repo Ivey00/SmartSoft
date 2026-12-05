@@ -10,7 +10,7 @@ import pandas as pd
 import torch
 
 from model import GasMLP
-from utils.config import PROJECT_ROOT, TimeSeriesConfig, get_dataset_config, get_feature_config
+from utils.config import PROJECT_ROOT, TimeSeriesConfig, get_dataset_config, get_feature_config, get_benchmark_config
 from utils.data_pipeline import load_preparation_artifacts
 from utils.persistence import ExperimentRun
 from utils.result_schema import validate_inference_compatibility
@@ -53,7 +53,8 @@ class MLPInference:
         self.config = fitted["config"]
         self.window_size = self.config.window_size
         benchmark = json.loads((PROJECT_ROOT / "configs" / "shared_benchmark.json").read_text(encoding="utf-8"))
-        if self.config != TimeSeriesConfig(**benchmark["time_series"]) or self.feature_engineer.config != get_feature_config(self.dataset.dataset_id):
+        expected_config = get_benchmark_config(self.dataset.dataset_id) if self.dataset.dataset_id in {'co2','co2_esp32'} else TimeSeriesConfig(**benchmark['time_series'])
+        if self.config != expected_config or self.feature_engineer.config != get_feature_config(self.dataset.dataset_id):
             raise ValueError("Checkpoint does not use the common hourly benchmark and features.")
         checkpoint = self.run.load_torch_checkpoint()
         architecture = checkpoint["architecture_configuration"]
@@ -68,12 +69,14 @@ class MLPInference:
             input_shape=(1, self.model.input_dim),
         )
         self._windows: dict[str, tuple[pd.Timestamp, list[_Hour]]] = {}
+        self._feature_histories: dict[str, pd.DataFrame] = {}
 
     def reset(self) -> None:
         """Clear stream history while retaining the loaded weights and fitted transforms."""
         self.preprocessor.reset_history()
         self.supervisor.reset()
         self._windows.clear()
+        self._feature_histories.clear()
 
     def update_many(self, packets) -> list[dict]:
         """Replay ordered packets; each successful packet advances its station's state."""
@@ -116,7 +119,8 @@ class MLPInference:
         # Only commit the preprocessing state after the packet has passed all transforms.
         processor = copy(self.preprocessor)
         processed = processor.transform(pd.DataFrame([row]), carry_history=True)
-        features = self.feature_engineer.transform(processed).features
+        context = self._feature_histories.get(station) if previous is not None and moment-previous==pd.Timedelta(hours=1) else None
+        features = self.feature_engineer.transform(processed,history=context).features
         scaled = self.scaler.transform_features(features).to_numpy(dtype=np.float32)[0]
         missing = tuple(processed.missing_mask.columns[processed.missing_mask.iloc[0]])
         anomalous = tuple(processed.anomaly_mask.columns[processed.anomaly_mask.iloc[0]])
@@ -132,6 +136,8 @@ class MLPInference:
             # The shared adapter flattens supervised windows in chronological C order.
             # Online windows have no label, so apply the same layout directly.
             value = self.model(torch.from_numpy(inputs.reshape(1, -1))).item()
+            if self.config.scale_target:
+                value = float(self.scaler.inverse_transform_target([value])[0])
             if np.isfinite(value):
                 estimate = float(value)
         physical = processed.data[self.dataset.target_column].iloc[0]
@@ -144,6 +150,12 @@ class MLPInference:
         )
         self.preprocessor = processor
         self._windows[station] = (moment, window)
+        feature_config=self.feature_engineer.config
+        context_rows=1
+        if feature_config.lag_features: context_rows=max(context_rows,*feature_config.lags)
+        if feature_config.rolling_statistics: context_rows=max(context_rows,*feature_config.rolling_windows)
+        combined=processed.data.copy() if context is None else pd.concat([context,processed.data],ignore_index=True)
+        self._feature_histories[station]=combined.tail(context_rows).reset_index(drop=True)
         return {**status, "model_id": "mlp", "dataset_id": self.dataset.dataset_id, "target_unit": self.target_unit,
                 "prediction_available": estimate is not None,
                 "window_observations": len(window), "required_window_observations": self.window_size,

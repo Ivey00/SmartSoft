@@ -1,0 +1,66 @@
+{
+  "verified_at": "2026-12-03T20:14:38.593291+00:00",
+  "artifact_hashes_verified": 16,
+  "feature_names": [
+    "PT08.S1(CO)",
+    "PT08.S2(NMHC)",
+    "PT08.S3(NOx)",
+    "PT08.S4(NO2)",
+    "PT08.S5(O3)",
+    "T",
+    "RH",
+    "AH",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "month_sin",
+    "month_cos"
+  ],
+  "window_size": 24,
+  "partitions": {
+    "validation": {
+      "samples": 993,
+      "metrics_recalculated": true,
+      "sample_order_verified": true,
+      "physical_targets_verified": true
+    },
+    "test": {
+      "samples": 1257,
+      "metrics_recalculated": true,
+      "sample_order_verified": true,
+      "physical_targets_verified": true
+    }
+  },
+  "historical_inference": {
+    "timestamp": "2004-12-10T21:00:00",
+    "station": null,
+    "estimate": 1.0101237962223633,
+    "saved_prediction": 1.0101237962223624,
+    "target_unit": "mg/m³",
+    "same_pipeline_verified": true
+  },
+  "test_metrics": {
+    "mae": 0.5389051823942872,
+    "mse": 0.4230486994437892,
+    "rmse": 0.6504219395467754,
+    "nrmse": 0.08789485669551018,
+    "r2": 0.7332768102080098,
+    "pearson_r": 0.9312667721046329,
+    "mean_bias_error": 0.46037279693422056,
+    "median_absolute_error": 0.48684992345008093,
+    "maximum_absolute_error": 2.151823272231571
+  },
+  "model_id": "linear",
+  "dataset_id": "co",
+  "run_id": "20261203T201428-66e1405dd2b4",
+  "artifact_path": "smart-soft-saas-backend\\smart-sensors-models\\LINEAR-REGRESSION\\results\\co\\20261203T201428-66e1405dd2b4",
+  "reused": false,
+  "execution_wall_seconds": 15.035698400010006,
+  "status": "VERIFIED",
+  "configuration_source": {
+    "path": "smart-soft-saas-backend\\smart-sensors-models\\LINEAR-REGRESSION\\train.py",
+    "sha256": "9c65a0971542d60f97e6247e18b0bacf377087304f33eaf3a0588a32e49b2e95",
+    "policy": "Use the original trainer defaults and shared benchmark."
+  }
+}

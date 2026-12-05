@@ -1,0 +1,70 @@
+{
+  "verified_at": "2026-12-03T20:16:32.486038+00:00",
+  "artifact_hashes_verified": 18,
+  "feature_names": [
+    "PM2.5",
+    "PM10",
+    "NO2",
+    "CO",
+    "O3",
+    "TEMP",
+    "PRES",
+    "DEWP",
+    "RAIN",
+    "WSPM",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "month_sin",
+    "month_cos",
+    "wind_dir_sin",
+    "wind_dir_cos"
+  ],
+  "window_size": 24,
+  "partitions": {
+    "validation": {
+      "samples": 59087,
+      "metrics_recalculated": true,
+      "sample_order_verified": true,
+      "physical_targets_verified": true
+    },
+    "test": {
+      "samples": 57601,
+      "metrics_recalculated": true,
+      "sample_order_verified": true,
+      "physical_targets_verified": true
+    }
+  },
+  "historical_inference": {
+    "timestamp": "2015-12-19T18:00:00",
+    "station": "Dongsi",
+    "estimate": 37.7814355850876,
+    "saved_prediction": 37.7814355850876,
+    "target_unit": "µg/m³",
+    "same_pipeline_verified": true
+  },
+  "test_metrics": {
+    "mae": 13.095463989777214,
+    "mse": 420.4535056206668,
+    "rmse": 20.504962950970352,
+    "nrmse": 0.0685784714079276,
+    "r2": -1.156840438901571,
+    "pearson_r": 0.5753366839417206,
+    "mean_bias_error": -9.097645286651368,
+    "median_absolute_error": 8.821005308005173,
+    "maximum_absolute_error": 247.8374127385415
+  },
+  "model_id": "linear",
+  "dataset_id": "so2",
+  "run_id": "20261203T201524-f395013db422",
+  "artifact_path": "smart-soft-saas-backend\\smart-sensors-models\\LINEAR-REGRESSION\\results\\so2\\20261203T201524-f395013db422",
+  "reused": false,
+  "execution_wall_seconds": 95.10524679999799,
+  "status": "VERIFIED",
+  "configuration_source": {
+    "path": "smart-soft-saas-backend\\smart-sensors-models\\LINEAR-REGRESSION\\train.py",
+    "sha256": "9c65a0971542d60f97e6247e18b0bacf377087304f33eaf3a0588a32e49b2e95",
+    "policy": "Use the original trainer defaults and shared benchmark."
+  }
+}

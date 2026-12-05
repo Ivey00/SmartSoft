@@ -51,7 +51,9 @@ def validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
         raise ValueError('Manifest synthetic flag and random seed have invalid types.')
     for name in ("run_id", "model_id", "dataset_id"):
         safe_component(manifest[name])
-    if not manifest["synthetic_demo"] and (manifest["model_id"] not in MODEL_DIRECTORIES or manifest["dataset_id"] not in {"co","nox","so2","o3"}):
+    from .config import get_dataset_config
+    if not manifest['synthetic_demo']: get_dataset_config(manifest['dataset_id'])
+    if not manifest["synthetic_demo"] and manifest["model_id"] not in MODEL_DIRECTORIES:
         raise ValueError("Unknown real model/dataset identity.")
     created = pd.Timestamp(manifest["created_at"])
     if pd.isna(created) or created.tzinfo is None:

@@ -1,0 +1,66 @@
+{
+  "verified_at": "2026-12-03T20:21:41.396755+00:00",
+  "artifact_hashes_verified": 19,
+  "feature_names": [
+    "PT08.S1(CO)",
+    "PT08.S2(NMHC)",
+    "PT08.S3(NOx)",
+    "PT08.S4(NO2)",
+    "PT08.S5(O3)",
+    "T",
+    "RH",
+    "AH",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "month_sin",
+    "month_cos"
+  ],
+  "window_size": 24,
+  "partitions": {
+    "validation": {
+      "samples": 1018,
+      "metrics_recalculated": true,
+      "sample_order_verified": true,
+      "physical_targets_verified": true
+    },
+    "test": {
+      "samples": 1253,
+      "metrics_recalculated": true,
+      "sample_order_verified": true,
+      "physical_targets_verified": true
+    }
+  },
+  "historical_inference": {
+    "timestamp": "2004-12-10T21:00:00",
+    "station": null,
+    "estimate": 235.35629272460938,
+    "saved_prediction": 235.35630798339844,
+    "target_unit": "ppb",
+    "same_pipeline_verified": true
+  },
+  "test_metrics": {
+    "mae": 111.84592928471606,
+    "mse": 19993.207384506353,
+    "rmse": 141.39733867547278,
+    "nrmse": 0.15138901357117,
+    "r2": 0.36036274195208484,
+    "pearson_r": 0.8180409614614744,
+    "mean_bias_error": 97.60971986286562,
+    "median_absolute_error": 92.12518310546875,
+    "maximum_absolute_error": 508.18727111816406
+  },
+  "model_id": "cnn",
+  "dataset_id": "nox",
+  "run_id": "20261203T202116-81bdc3c682e4",
+  "artifact_path": "smart-soft-saas-backend\\smart-sensors-models\\CNN\\results\\nox\\20261203T202116-81bdc3c682e4",
+  "reused": false,
+  "execution_wall_seconds": 31.148565399998915,
+  "status": "VERIFIED",
+  "configuration_source": {
+    "path": "smart-soft-saas-backend\\smart-sensors-models\\CNN\\optimization_results\\nox\\20261201T180211-d182893d8d21\\optimization_summary.json",
+    "sha256": "6b3cdffeb16c6748a2ea1cc53095015b9f15af201af02d1c10626934bf1a0177",
+    "policy": "Replay original recorded validation-selected hyperparameters; no new search or test-based tuning."
+  }
+}

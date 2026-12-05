@@ -1,0 +1,553 @@
+{
+  "status": "SUITABLE_WITH_DOCUMENTED_LIMITATIONS",
+  "audit_completed_before_training": true,
+  "sources": {
+    "dataset": "https://zenodo.org/records/20098783",
+    "measurement": "https://helpcenter.netatmo.com/hc/en-us/articles/360025147571-How-does-the-air-quality-measurement-work",
+    "calibration": "https://helpcenter.netatmo.com/hc/en-us/articles/360025217051-How-do-I-calibrate-my-Smart-Indoor-Air-Quality-Monitor"
+  },
+  "citation": "Pozza, C. (2026). Indoor Environmental Quality – Residential Apartment, Bolzano, Italy (2023–2026). Zenodo. DOI 10.5281/zenodo.20098783. MODERATE GA 101069834.",
+  "license": "CC BY 4.0; attribute the creator and identify aggregation/modifications.",
+  "measurement_evidence": "Publisher identifies Netatmo HomeCoach; manufacturer explicitly describes a measured CO2 concentration channel and CO2 calibration. It is not described as VOC-derived eCO2. Exact optical design and traceable field calibration of this particular unit are not independently documented.",
+  "manufacturer_accuracy_note": "Monitor support specifies +/-100 ppm; this is not an uncertainty interval for a trained estimator.",
+  "location": "One south-facing residential living room, 25 m², Bolzano. No multi-room identifier is present.",
+  "inventory": [
+    {
+      "year": 2023,
+      "path": "datasets/bolzano/raw/HomeCoach_5min_2023.csv",
+      "bytes": 3319009,
+      "rows": 77045,
+      "md5_verified": true,
+      "sha256": "cae6d1374643e37e58fc9c42743d217c622c6beecb01f67204d284999b20a718",
+      "start": "2023-03-04 09:12:50",
+      "end": "2023-12-31 23:59:31",
+      "columns": [
+        "timestamp",
+        "Temperature",
+        "Humidity",
+        "CO2",
+        "Noise",
+        "Pressure"
+      ],
+      "missing": {
+        "timestamp": 0,
+        "Temperature": 0,
+        "Humidity": 0,
+        "CO2": 0,
+        "Noise": 0,
+        "Pressure": 0
+      },
+      "exact_duplicates": 0,
+      "duplicate_timestamps": 12,
+      "backward_intervals": 0,
+      "interval_seconds_counts": {
+        "300.0": 74234,
+        "600.0": 2505,
+        "900.0": 163,
+        "301.0": 76,
+        "1200.0": 24,
+        "601.0": 14,
+        "0.0": 12,
+        "1500.0": 3,
+        "901.0": 2,
+        "335102.0": 1,
+        "9900.0": 1,
+        "3900.0": 1,
+        "997804.0": 1,
+        "69900.0": 1,
+        "633002.0": 1
+      },
+      "gaps_over_15_minutes": 40,
+      "longest_interval_hours": 277.16777777777776,
+      "statistics": {
+        "Temperature": {
+          "count": 77045.0,
+          "mean": 23.139997404114478,
+          "std": 3.212124359384955,
+          "min": 15.7,
+          "1%": 18.1,
+          "5%": 18.9,
+          "50%": 22.8,
+          "95%": 28.2,
+          "99%": 29.3,
+          "max": 31.5
+        },
+        "Humidity": {
+          "count": 77045.0,
+          "mean": 50.88309429554157,
+          "std": 5.765028543130482,
+          "min": 29.0,
+          "1%": 36.0,
+          "5%": 41.0,
+          "50%": 51.0,
+          "95%": 59.0,
+          "99%": 62.0,
+          "max": 69.0
+        },
+        "CO2": {
+          "count": 77045.0,
+          "mean": 905.6324355895905,
+          "std": 466.2354517503104,
+          "min": 338.0,
+          "1%": 391.0,
+          "5%": 431.0,
+          "50%": 730.0,
+          "95%": 1795.0,
+          "99%": 2209.5599999999977,
+          "max": 5000.0
+        },
+        "Noise": {
+          "count": 77045.0,
+          "mean": 40.11865792718541,
+          "std": 10.671247146859335,
+          "min": 31.0,
+          "1%": 31.0,
+          "5%": 31.0,
+          "50%": 35.0,
+          "95%": 62.0,
+          "99%": 74.0,
+          "max": 83.0
+        },
+        "Pressure": {
+          "count": 77045.0,
+          "mean": 1002.9498539814394,
+          "std": 7.20569226899499,
+          "min": 972.4,
+          "1%": 981.3,
+          "5%": 990.6,
+          "50%": 1003.8,
+          "95%": 1012.6,
+          "99%": 1022.4,
+          "max": 1030.4
+        }
+      }
+    },
+    {
+      "year": 2024,
+      "path": "datasets/HomeCoach_5min_2024.csv",
+      "bytes": 4314063,
+      "rows": 100325,
+      "md5_verified": true,
+      "sha256": "ce2ce1825bdc7b6860b3abe82602f2c60c61f7348eb44449561aa9b05156244b",
+      "start": "2024-01-01 00:02:30",
+      "end": "2024-12-31 23:54:31",
+      "columns": [
+        "timestamp",
+        "Temperature",
+        "Humidity",
+        "CO2",
+        "Noise",
+        "Pressure"
+      ],
+      "missing": {
+        "timestamp": 0,
+        "Temperature": 0,
+        "Humidity": 0,
+        "CO2": 0,
+        "Noise": 0,
+        "Pressure": 0
+      },
+      "exact_duplicates": 0,
+      "duplicate_timestamps": 10,
+      "backward_intervals": 0,
+      "interval_seconds_counts": {
+        "300.0": 96137,
+        "600.0": 3745,
+        "900.0": 260,
+        "301.0": 102,
+        "1200.0": 37,
+        "601.0": 15,
+        "0.0": 10,
+        "1500.0": 5,
+        "901.0": 3,
+        "1800.0": 2,
+        "50100.0": 1,
+        "3900.0": 1,
+        "5400.0": 1,
+        "13800.0": 1,
+        "4800.0": 1
+      },
+      "gaps_over_15_minutes": 55,
+      "longest_interval_hours": 24.583333333333332,
+      "statistics": {
+        "Temperature": {
+          "count": 100325.0,
+          "mean": 22.03280438574632,
+          "std": 3.5455496452104502,
+          "min": 15.6,
+          "1%": 17.2,
+          "5%": 17.8,
+          "50%": 21.0,
+          "95%": 28.8,
+          "99%": 29.8,
+          "max": 31.6
+        },
+        "Humidity": {
+          "count": 100325.0,
+          "mean": 50.89756292050835,
+          "std": 6.733730823069523,
+          "min": 27.0,
+          "1%": 34.0,
+          "5%": 40.0,
+          "50%": 51.0,
+          "95%": 62.0,
+          "99%": 68.0,
+          "max": 72.0
+        },
+        "CO2": {
+          "count": 100325.0,
+          "mean": 841.4793720408671,
+          "std": 401.68741699889557,
+          "min": 333.0,
+          "1%": 396.24,
+          "5%": 434.0,
+          "50%": 708.0,
+          "95%": 1650.0,
+          "99%": 2067.7599999999948,
+          "max": 4270.0
+        },
+        "Noise": {
+          "count": 100325.0,
+          "mean": 40.495130824819334,
+          "std": 9.15014639957668,
+          "min": 31.0,
+          "1%": 31.0,
+          "5%": 32.0,
+          "50%": 38.0,
+          "95%": 59.0,
+          "99%": 65.0,
+          "max": 80.0
+        },
+        "Pressure": {
+          "count": 100325.0,
+          "mean": 1004.3065686518814,
+          "std": 8.076195066361038,
+          "min": 978.0,
+          "1%": 985.3,
+          "5%": 991.8,
+          "50%": 1003.8,
+          "95%": 1018.2,
+          "99%": 1023.2,
+          "max": 1026.6
+        }
+      }
+    },
+    {
+      "year": 2025,
+      "path": "datasets/bolzano/raw/HomeCoach_5min_2025.csv",
+      "bytes": 4323033,
+      "rows": 100190,
+      "md5_verified": true,
+      "sha256": "a1e16a8c7179cc30a306d53b3683b29dc7f2417579b4c99688770a9de70aa4b6",
+      "start": "2025-01-01 00:02:30",
+      "end": "2025-12-31 23:59:31",
+      "columns": [
+        "timestamp",
+        "Temperature",
+        "Humidity",
+        "CO2",
+        "Noise",
+        "Pressure"
+      ],
+      "missing": {
+        "timestamp": 0,
+        "Temperature": 0,
+        "Humidity": 0,
+        "CO2": 0,
+        "Noise": 0,
+        "Pressure": 0
+      },
+      "exact_duplicates": 0,
+      "duplicate_timestamps": 9,
+      "backward_intervals": 0,
+      "interval_seconds_counts": {
+        "300.0": 95578,
+        "600.0": 4139,
+        "900.0": 284,
+        "301.0": 105,
+        "1200.0": 48,
+        "601.0": 10,
+        "0.0": 9,
+        "1500.0": 7,
+        "901.0": 5,
+        "1201.0": 1,
+        "3900.0": 1,
+        "2700.0": 1,
+        "5400.0": 1
+      },
+      "gaps_over_15_minutes": 64,
+      "longest_interval_hours": 1.5,
+      "statistics": {
+        "Temperature": {
+          "count": 100190.0,
+          "mean": 22.084841800578904,
+          "std": 3.5789543228267897,
+          "min": 16.0,
+          "1%": 16.9,
+          "5%": 17.6,
+          "50%": 21.0,
+          "95%": 28.9,
+          "99%": 29.8,
+          "max": 31.0
+        },
+        "Humidity": {
+          "count": 100190.0,
+          "mean": 52.28621618924044,
+          "std": 6.577148725113157,
+          "min": 31.0,
+          "1%": 36.0,
+          "5%": 41.0,
+          "50%": 53.0,
+          "95%": 63.0,
+          "99%": 67.0,
+          "max": 72.0
+        },
+        "CO2": {
+          "count": 100190.0,
+          "mean": 925.639564826829,
+          "std": 452.12610622429605,
+          "min": 330.0,
+          "1%": 402.0,
+          "5%": 442.0,
+          "50%": 770.0,
+          "95%": 1820.0,
+          "99%": 2215.1100000000006,
+          "max": 2757.0
+        },
+        "Noise": {
+          "count": 100190.0,
+          "mean": 41.18435971653858,
+          "std": 9.155841811462533,
+          "min": 31.0,
+          "1%": 32.0,
+          "5%": 32.0,
+          "50%": 40.0,
+          "95%": 59.0,
+          "99%": 65.0,
+          "max": 81.0
+        },
+        "Pressure": {
+          "count": 100190.0,
+          "mean": 1005.0362780716637,
+          "std": 6.612797058008868,
+          "min": 979.1,
+          "1%": 987.9,
+          "5%": 994.4,
+          "50%": 1004.8,
+          "95%": 1016.3,
+          "99%": 1020.4,
+          "max": 1025.3
+        }
+      }
+    },
+    {
+      "year": 2026,
+      "path": "datasets/bolzano/raw/HomeCoach_5min_2026.csv",
+      "bytes": 1475699,
+      "rows": 34132,
+      "md5_verified": true,
+      "sha256": "278a8ed64a36c1ae99f11e43e2228bb40e3271e32b296618aa6779c986f3d859",
+      "start": "2026-01-01 00:02:30",
+      "end": "2026-05-06 15:47:49",
+      "columns": [
+        "timestamp",
+        "Temperature",
+        "Humidity",
+        "CO2",
+        "Noise",
+        "Pressure"
+      ],
+      "missing": {
+        "timestamp": 0,
+        "Temperature": 0,
+        "Humidity": 0,
+        "CO2": 0,
+        "Noise": 0,
+        "Pressure": 0
+      },
+      "exact_duplicates": 0,
+      "duplicate_timestamps": 0,
+      "backward_intervals": 0,
+      "interval_seconds_counts": {
+        "300.0": 32364,
+        "600.0": 1601,
+        "900.0": 97,
+        "301.0": 32,
+        "1200.0": 12,
+        "601.0": 8,
+        "278.0": 4,
+        "22.0": 3,
+        "23100.0": 1,
+        "1800.0": 1,
+        "901.0": 1,
+        "11400.0": 1,
+        "3600.0": 1,
+        "9600.0": 1,
+        "2100.0": 1
+      },
+      "gaps_over_15_minutes": 22,
+      "longest_interval_hours": 6.416666666666667,
+      "statistics": {
+        "Temperature": {
+          "count": 34132.0,
+          "mean": 20.09736317824915,
+          "std": 1.90736082961005,
+          "min": 15.8,
+          "1%": 16.6,
+          "5%": 17.2,
+          "50%": 19.9,
+          "95%": 23.4,
+          "99%": 24.1,
+          "max": 25.2
+        },
+        "Humidity": {
+          "count": 34132.0,
+          "mean": 51.84319699988281,
+          "std": 6.284012757418239,
+          "min": 24.0,
+          "1%": 35.0,
+          "5%": 41.0,
+          "50%": 52.0,
+          "95%": 61.0,
+          "99%": 63.0,
+          "max": 68.0
+        },
+        "CO2": {
+          "count": 34132.0,
+          "mean": 1230.777745224423,
+          "std": 530.8606465410465,
+          "min": 329.0,
+          "1%": 420.0,
+          "5%": 482.0,
+          "50%": 1212.0,
+          "95%": 2132.0,
+          "99%": 2541.6900000000023,
+          "max": 3329.0
+        },
+        "Noise": {
+          "count": 34132.0,
+          "mean": 39.86587366694012,
+          "std": 9.032335029152243,
+          "min": 31.0,
+          "1%": 32.0,
+          "5%": 32.0,
+          "50%": 36.0,
+          "95%": 58.0,
+          "99%": 63.0,
+          "max": 81.0
+        },
+        "Pressure": {
+          "count": 34132.0,
+          "mean": 1001.4858080393766,
+          "std": 9.026684250002589,
+          "min": 973.9,
+          "1%": 979.4,
+          "5%": 983.9,
+          "50%": 1003.0,
+          "95%": 1013.9,
+          "99%": 1015.3,
+          "max": 1016.7
+        }
+      }
+    }
+  ],
+  "original_total_rows": 311692,
+  "selected_year": 2024,
+  "selected_raw_rows": 100325,
+  "processed_rows": 8784,
+  "processed_path": "datasets/processed/bolzano_2024_hourly.csv",
+  "reduction_justification": "One complete calendar year at hourly resolution preserves seasonal chronology, matches the existing hourly utilities, and stays far below 50000 observations. Other years are audited, not merged into this initial benchmark.",
+  "merge_assessment": "All four files have the same schema, one reported room and separate calendar-year ranges. Timestamp jitter, gaps and ambiguous civil-clock observations must be handled before any merge; no naive concatenation is used for modelling.",
+  "policy": {
+    "clock_transition_rows_excluded": 22,
+    "exact_duplicate_rows_removed": 0,
+    "nonphysical_rows_masked": 0,
+    "minimum_readings_per_feature_per_hour": 9,
+    "hourly_coverage_counts": {
+      "0": 51,
+      "1": 1,
+      "2": 1,
+      "3": 2,
+      "4": 1,
+      "5": 1,
+      "6": 4,
+      "7": 16,
+      "8": 45,
+      "9": 188,
+      "10": 649,
+      "11": 2293,
+      "12": 5532
+    },
+    "timestamp_semantics": "Source-local naive clock; [hour-1,hour) observations labeled at hour. No DST fold or timezone is fabricated.",
+    "timezone_limitation": "Europe/Rome is used only to identify potentially ambiguous/nonexistent civil hours, not to assert a verified acquisition timezone.",
+    "missing_policy": "No interpolation, target filling or forward filling; insufficiently covered hourly cells remain NaN.",
+    "peak_policy": "Hourly means reduce short-term peaks; raw values and hourly maxima remain available in the audit."
+  },
+  "raw_co2_below_400_ppm": 1154,
+  "raw_co2_above_5000_ppm": 0,
+  "raw_three_sigma_co2_candidates": 1116,
+  "target_min_max_ppm": [
+    333,
+    4270
+  ],
+  "raw_correlations": {
+    "Temperature": {
+      "Temperature": 1.0,
+      "Humidity": 0.1386363609106999,
+      "CO2": -0.39743495329077116,
+      "Noise": 0.11768096412376433,
+      "Pressure": -0.1596046949076059
+    },
+    "Humidity": {
+      "Temperature": 0.1386363609106999,
+      "Humidity": 1.0,
+      "CO2": 0.1555486589036881,
+      "Noise": -0.03509442008724383,
+      "Pressure": -0.10775451425359872
+    },
+    "CO2": {
+      "Temperature": -0.39743495329077116,
+      "Humidity": 0.1555486589036881,
+      "CO2": 1.0,
+      "Noise": 0.023665166311800694,
+      "Pressure": 0.138808906651545
+    },
+    "Noise": {
+      "Temperature": 0.11768096412376433,
+      "Humidity": -0.03509442008724383,
+      "CO2": 0.023665166311800694,
+      "Noise": 1.0,
+      "Pressure": -0.047423123033666074
+    },
+    "Pressure": {
+      "Temperature": -0.1596046949076059,
+      "Humidity": -0.10775451425359872,
+      "CO2": 0.138808906651545,
+      "Noise": -0.047423123033666074,
+      "Pressure": 1.0
+    }
+  },
+  "constant_features": [],
+  "processed_missing": {
+    "Temperature": 122,
+    "Humidity": 122,
+    "CO2": 122,
+    "Noise": 122,
+    "Pressure": 122
+  },
+  "limitations": [
+    "No independent reference analyzer, occupancy, ventilation/window truth or maintenance record.",
+    "Below-400 ppm values are retained as calibration candidates, not automatically rejected sensor faults.",
+    "Hourly averaging smooths short spikes; estimators target hourly concentration, not instantaneous 5-minute peaks.",
+    "One room/year cannot establish transfer to other rooms, sensor brands or DHT11 precision.",
+    "Timezone is unspecified; ambiguous clock-change rows are excluded and resulting gaps are not filled."
+  ],
+  "leakage_policy": "CO2 and all CO2-derived predictors excluded. All lags/rolls use physical input channels only. Global audit statistics never fit scalers, impute values or select hyperparameters.",
+  "raw_hashes": {
+    "datasets/bolzano/raw/HomeCoach_5min_2023.csv": "cae6d1374643e37e58fc9c42743d217c622c6beecb01f67204d284999b20a718",
+    "datasets/HomeCoach_5min_2024.csv": "ce2ce1825bdc7b6860b3abe82602f2c60c61f7348eb44449561aa9b05156244b",
+    "datasets/bolzano/raw/HomeCoach_5min_2025.csv": "a1e16a8c7179cc30a306d53b3683b29dc7f2417579b4c99688770a9de70aa4b6",
+    "datasets/bolzano/raw/HomeCoach_5min_2026.csv": "278a8ed64a36c1ae99f11e43e2228bb40e3271e32b296618aa6779c986f3d859",
+    "datasets/processed/bolzano_2024_hourly.csv": "e2916614b24eca52208a1752df7e995a05106599081ee8cacc1d57b0a5485178"
+  }
+}

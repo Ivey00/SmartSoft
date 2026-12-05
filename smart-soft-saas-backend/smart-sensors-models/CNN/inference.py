@@ -11,7 +11,7 @@ import pandas as pd
 import torch
 
 from model import GasCNN
-from utils.config import PROJECT_ROOT, TimeSeriesConfig, get_dataset_config, get_feature_config
+from utils.config import PROJECT_ROOT, TimeSeriesConfig, get_dataset_config, get_feature_config, get_benchmark_config
 from utils.data_pipeline import load_preparation_artifacts
 from utils.persistence import ExperimentRun
 from utils.result_schema import validate_inference_compatibility
@@ -66,7 +66,8 @@ class CNNInference:
         benchmark = json.loads(
             (PROJECT_ROOT / "configs" / "shared_benchmark.json").read_text(encoding="utf-8")
         )
-        if (self.config != TimeSeriesConfig(**benchmark["time_series"])
+        expected_config = get_benchmark_config(self.dataset_id) if self.dataset_id in {'co2','co2_esp32'} else TimeSeriesConfig(**benchmark['time_series'])
+        if (self.config != expected_config
                 or self.feature_engineer.config != get_feature_config(self.dataset_id)):
             raise ValueError("CNN run does not use the shared benchmark time-series/features configuration.")
 

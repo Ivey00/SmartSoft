@@ -1,0 +1,2 @@
+model,pollutant,status,reused,rmse,r2,execution_seconds,artifact_path,error
+mlp,co,VERIFIED,False,0.48475389939138386,0.8518461183350949,42.97669609999866,smart-soft-saas-backend\smart-sensors-models\MLP\results\co\20261203T200803-6c52184583b6,

@@ -2,6 +2,7 @@
   "schema_version": "1.0",
   "datasets": ["co", "nox", "so2", "o3"],
   "models": ["linear", "mlp", "lstm", "cnn"],
+  "additional_task_groups": {"co2": {"configuration": "configs/co2_benchmark.json", "profiles": ["co2", "co2_esp32"]}},
   "time_series": {
     "train_ratio": 0.7,
     "val_ratio": 0.15,

@@ -1,8 +1,10 @@
 # Smart Sensors control room
 
-React + TypeScript + Vite frontend, Apache ECharts scientific charts and a small local Python transport over the existing shared backend. This application uses real historical CSV data and local saved LSTM runs. ESP32/MQTT are explicitly pending. Smoke experiments never enter benchmarks. No models are trained by this interface.
+React + TypeScript + Vite frontend, Apache ECharts scientific charts and a small local Python transport over the existing shared backend. All four team interfaces are integrated: CNN, Linear Regression, LSTM and MLP. This application uses real historical CSV data and discovered local experiment artifacts. ESP32/MQTT are explicitly pending. Smoke experiments never enter benchmarks. No models are trained by this interface.
 
 ## Run the application (PowerShell)
+
+From the SmartSoft root, use `.Start-SmartSoft.ps1 -Build` after frontend changes, or `.Start-SmartSoft.ps1` for normal startup. Open `http://127.0.0.1:8765` and keep that PowerShell window open. Press **Ctrl+C** in it to stop. Alternatively, run `.Stop-SmartSoft.ps1` from another PowerShell window; it stops only a verified SmartSoft backend in this project. Restart after Python code changes and use **Ctrl+F5** in the browser. An already-running Python process retains its old task registry, so Refresh alone cannot install the CO₂ update.
 
 From the **SmartSoft project root**:
 
@@ -17,6 +19,24 @@ cd ..
 Open **http://127.0.0.1:8765**. Keep PowerShell running. Stop with `Ctrl+C`. After the first successful install/build, only the last Python command is needed. Dependencies already installed in this checkout can use `npm.cmd run build` directly.
 
 The first source load and first model restoration can take several seconds. Do not refresh during initial inference. The API needs the existing project `.venv`, raw CSVs and local saved experiment folders. Missing artifacts show unavailable states; models and outputs are never fabricated. Other team members must obtain the ignored experiment artifacts separately to view those results.
+
+## Bring the team's results into the interface
+
+To generate the missing results locally with the team's original implementations, use the controlled sequential campaign in [docs/local_training.md](../docs/local_training.md). It preserves existing valid checkpoints and records real training/evaluation/reload reports; it does not replace the models with fixtures.
+
+Model implementations are tracked in Git; generated runs and weights are ignored. Merging a model branch supplies its code, not its local training outputs. Obtain each author's original `results` folder and copy it into its matching directory:
+
+```text
+smart-soft-saas-backend/smart-sensors-models/
+  CNN/results/<dataset>/<run_id>/
+  LINEAR-REGRESSION/results/<dataset>/<run_id>/
+  LSTM/results/<dataset>/<run_id>/
+  MLP/results/<dataset>/<run_id>/
+```
+
+Each run needs `manifest.json` and its registered artifacts at their original relative paths. Evaluation needs the original metrics and prediction exports. Inference additionally needs the checkpoint and four fitted preparation artifacts. Do not rename files, edit hashes, substitute another scaler, or manually type README scores into benchmark records. Restart the API after updating code; use **Refresh** after copying artifacts. The global **Model family** selector switches all model-specific views.
+
+The System Information screen shows the actual inference class, ordered tensor layout, team README and provisioning contract. Comparison checks sample/target hashes, benchmark configuration and exact prediction rows. MLP fallback remains disabled, including diagnostic-only SO₂. Negative estimates remain visible with a warning. Linear Regression has no artificial epoch curve. The adapter isolates the families' short Python module imports and resets streaming inference between independent historical requests.
 
 ## Development
 
