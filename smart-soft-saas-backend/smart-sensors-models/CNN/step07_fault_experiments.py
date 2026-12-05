@@ -1,7 +1,8 @@
 """CNN integration for shared synthetic sensor-fault supervision experiments.
 
-This module never trains a model. Validation calibrates and test evaluates,
-and write artifacts only when ``run_experiment`` is explicitly asked to do so.
+This module never trains a model. It calibrates and evaluates disjoint time
+segments of validation; the final test partition is never fault-injected.
+Artifacts are written only when ``run_experiment`` is explicitly asked to do so.
 All fault labels are synthetic and are not evidence of real sensor failures.
 """
 
@@ -43,6 +44,8 @@ FAULT_TYPES = ("spike", "offset", "drift", "frozen", "missing", "disconnection")
 DATASET_IDS = ("co", "nox", "so2", "o3")
 RESIDUAL_THRESHOLD_QUANTILE = 0.99
 RESIDUAL_CALIBRATION_METHOD = "validation_abs_centered_residual_quantile"
+SPIKE_THRESHOLD_QUANTILE = 0.99
+SPIKE_CALIBRATION_METHOD = "validation_hourly_abs_measurement_difference_quantile"
 DEFAULT_RUN_IDS = {
     "co": "20261201T175923-ad8334b212cf",
     "nox": "20261201T202157-0a91e017ad0a",
@@ -52,12 +55,12 @@ DEFAULT_RUN_IDS = {
 DEFAULT_CALIBRATION_END = {
     "co": "2005-01-06 21:00:00",
     "nox": "2005-01-06 21:00:00",
-    "so2": "2016-04-06 06:00:00",
-    "o3": "2016-04-06 06:00:00",
+    "so2": "2016-02-01 00:00:00",
+    "o3": "2016-02-01 00:00:00",
 }
 DEFAULT_EVALUATION_START = {
-    "co": "2005-02-05 03:00:00", "nox": "2005-02-05 03:00:00",
-    "so2": "2016-07-24 20:00:00", "o3": "2016-07-24 20:00:00",
+    "co": "2005-01-20 00:00:00", "nox": "2005-01-20 00:00:00",
+    "so2": "2016-03-01 00:00:00", "o3": "2016-03-01 00:00:00",
 }
 
 
@@ -87,8 +90,8 @@ class FaultExperimentConfig:
     stations: tuple[str, ...] | None = None  # None means all PRSA stations, each isolated.
     random_seeds: tuple[int, ...] = (42,)
     event_start: dict[str, str] = field(default_factory=lambda: {
-        "co": "2005-02-10 00:00:00", "nox": "2005-02-10 00:00:00",
-        "so2": "2016-08-01 00:00:00", "o3": "2016-08-01 00:00:00",
+        "co": "2005-01-25 00:00:00", "nox": "2005-01-25 00:00:00",
+        "so2": "2016-03-15 00:00:00", "o3": "2016-03-15 00:00:00",
     })
     supervisor: dict[str, Any] = field(default_factory=lambda: {
         "residual_threshold": None, "cusum_k": None, "cusum_h": None,
@@ -137,20 +140,42 @@ class _ResidualReferenceConfig:
 def _build_supervision_config(
     parameters: dict[str, Any], reference: dict[str, Any],
 ) -> SupervisionConfig | _ResidualReferenceConfig:
-    """Build the shared supervisor config while preserving detector semantics."""
+    """Build the supervisor config with validation-calibrated thresholds."""
     configured_k, configured_h = parameters.get("cusum_k"), parameters.get("cusum_h")
     if (configured_k is None) != (configured_h is None):
         raise ValueError("Configure both CUSUM k and h, or leave both disabled.")
+
     config_values = dict(parameters)
-    # Calibration references are not user-settable and must not accidentally
-    # turn on CUSUM via SupervisionConfig's coupled-reference validation.
     config_values.pop("reference_mean", None)
     config_values.pop("reference_std", None)
     config_values.pop("reference_scope", None)
-    threshold = reference.get("residual_threshold")
-    if threshold is None or not np.isfinite(threshold) or threshold <= 0:
-        raise ValueError("A finite, positive validation-calibrated residual threshold is required.")
-    config_values["residual_threshold"] = float(threshold)
+
+    residual_threshold = reference.get("residual_threshold")
+    if (
+        residual_threshold is None
+        or not np.isfinite(residual_threshold)
+        or residual_threshold <= 0
+    ):
+        raise ValueError(
+            "A finite, positive validation-calibrated residual threshold is required."
+        )
+    config_values["residual_threshold"] = float(residual_threshold)
+
+    if "spike_threshold" not in reference:
+        raise ValueError(
+            "A validation-calibrated spike threshold is required in the station reference."
+        )
+    spike_threshold = reference["spike_threshold"]
+    if (
+        spike_threshold is None
+        or not np.isfinite(spike_threshold)
+        or spike_threshold <= 0
+    ):
+        raise ValueError(
+            "A finite, positive validation-calibrated spike threshold is required."
+        )
+    config_values["spike_threshold"] = float(spike_threshold)
+
     if configured_k is not None:
         config_values.update({
             "reference_mean": reference["reference_mean"],
@@ -161,11 +186,8 @@ def _build_supervision_config(
 
     base = SupervisionConfig(**config_values)
     if base.residual_threshold is not None:
-        # The supervisor's residual detector compares abs(residual-reference_mean)
-        # to residual_threshold. Supply the center without activating CUSUM.
         return _ResidualReferenceConfig(base, reference["reference_mean"])
     return base
-
 
 def _configured_threshold_detectors(parameters: dict[str, Any]) -> list[str]:
     """List explicitly enabled statistical detector thresholds."""
@@ -397,24 +419,43 @@ def train_iqr(prepared: Any, station: str | None = None) -> float:
 def calibrate_by_station(
     predictions: pd.DataFrame, *, calibration_end: str, evaluation_start: str,
 ) -> dict[str, dict[str, Any]]:
-    """Calibrate on clean validation samples strictly before evaluation begins."""
-    if "partition" not in predictions or predictions.empty or not predictions.partition.eq("validation").all():
+    """Calibrate residual and hourly spike thresholds on validation only."""
+    if (
+        "partition" not in predictions
+        or predictions.empty
+        or not predictions.partition.eq("validation").all()
+    ):
         raise ValueError("Residual calibration accepts validation predictions only.")
+
     cutoff = pd.Timestamp(calibration_end)
     eval_start = pd.Timestamp(evaluation_start)
     if cutoff > eval_start:
         raise ValueError("Calibration must end no later than the evaluation start.")
-    calibration = predictions.loc[(predictions.timestamp < cutoff) & (predictions.timestamp < eval_start)]
+
+    calibration = predictions.loc[
+        (predictions.timestamp < cutoff)
+        & (predictions.timestamp < eval_start)
+    ].copy()
     if calibration.empty:
         raise ValueError("Calibration period contains no aligned validation predictions.")
+
     references = {}
     for station, group in calibration.groupby("station", dropna=False, sort=False):
         key = _station_key(station)
+
+        # Residual threshold: same validation-only calibration as before.
         residuals = group.residual.to_numpy(dtype=float)
-        reference = calibrate_residual_reference(residuals, partition="calibration")
-        centered_absolute_residuals = np.abs(residuals - reference["reference_mean"])
+        reference = calibrate_residual_reference(
+            residuals, partition="calibration",
+        )
+        centered_absolute_residuals = np.abs(
+            residuals - reference["reference_mean"]
+        )
         if not np.isfinite(centered_absolute_residuals).all():
-            raise ValueError(f"Station {key} has non-finite calibration residual deviations.")
+            raise ValueError(
+                f"Station {key} has non-finite calibration residual deviations."
+            )
+
         residual_threshold = float(np.quantile(
             centered_absolute_residuals, RESIDUAL_THRESHOLD_QUANTILE,
         ))
@@ -423,16 +464,64 @@ def calibrate_by_station(
                 f"Station {key} has an insufficient or zero residual threshold at "
                 f"quantile {RESIDUAL_THRESHOLD_QUANTILE}; no threshold was invented."
             )
+
+        # Spike threshold: differences between finite measurements exactly one hour apart.
+        if "actual" not in group.columns:
+            raise ValueError(
+                f"Station {key} has no actual measurements for spike calibration."
+            )
+
+        measurements = group[["timestamp", "actual"]].copy()
+        measurements["timestamp"] = pd.to_datetime(
+            measurements["timestamp"], errors="coerce",
+        )
+        measurements["actual"] = pd.to_numeric(
+            measurements["actual"], errors="coerce",
+        )
+        measurements = measurements.loc[
+            measurements["timestamp"].notna()
+            & np.isfinite(measurements["actual"].to_numpy(dtype=float))
+        ].sort_values("timestamp", kind="stable")
+
+        time_deltas = measurements["timestamp"].diff()
+        measurement_differences = measurements["actual"].diff().abs()
+        valid_hourly_pairs = (
+            time_deltas.eq(pd.Timedelta(hours=1))
+            & np.isfinite(measurement_differences.to_numpy(dtype=float))
+        )
+        hourly_differences = measurement_differences.loc[
+            valid_hourly_pairs
+        ].to_numpy(dtype=float)
+
+        if hourly_differences.size == 0:
+            raise ValueError(
+                f"Station {key} has no valid consecutive hourly measurement pairs "
+                "for spike calibration."
+            )
+
+        spike_threshold = float(np.quantile(
+            hourly_differences, SPIKE_THRESHOLD_QUANTILE,
+        ))
+        if not np.isfinite(spike_threshold) or spike_threshold <= 0:
+            raise ValueError(
+                f"Station {key} has an insufficient or zero spike threshold at "
+                f"quantile {SPIKE_THRESHOLD_QUANTILE}; no threshold was invented."
+            )
+
         references[key] = {
             **reference,
             "residual_threshold": residual_threshold,
             "residual_threshold_method": RESIDUAL_CALIBRATION_METHOD,
             "residual_threshold_quantile": RESIDUAL_THRESHOLD_QUANTILE,
+            "spike_threshold": spike_threshold,
+            "spike_threshold_method": SPIKE_CALIBRATION_METHOD,
+            "spike_threshold_quantile": SPIKE_THRESHOLD_QUANTILE,
+            "spike_calibration_pairs": int(hourly_differences.size),
             "calibration_partition": "validation",
             "calibration_sample_ids": group.sample_id.astype(str).tolist(),
         }
-    return references
 
+    return references
 
 def run_experiment(
     dataset_id: str,
@@ -448,7 +537,11 @@ def run_experiment(
     stations: tuple[str, ...] | None = None,
     supervision_parameters: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Calibrate on validation, evaluate one test fault scenario, and persist nothing."""
+    """Calibrate early validation data and evaluate a later validation scenario.
+
+    Synthetic fault injection is restricted to the validation partition. The
+    final test partition is neither predicted nor modified by this experiment.
+    """
     if dataset_id not in DATASET_IDS or fault_type not in FAULT_TYPES:
         raise ValueError("Unsupported dataset or fault type.")
     if duration_hours < 1 or (fault_type == "drift" and duration_hours < 2):
@@ -471,16 +564,17 @@ def run_experiment(
     references = calibrate_by_station(
         calibration_predictions, calibration_end=calibration_end, evaluation_start=evaluation_start,
     )
-    # Test predictions are generated only after the frozen validation references.
-    predictions = predict_test(prepared, model)
-    test_data = prepared.test.engineered.data.copy(deep=True)
-    if "partition" in test_data and not test_data["partition"].eq("test").all():
-        raise ValueError("Prepared test observations contain conflicting partition labels.")
-    test_data["partition"] = "test"
+    # The evaluation segment is later in validation and starts after calibration.
+    # Do not access the final test partition in STEP07.
+    predictions = calibration_predictions.copy(deep=True)
+    test_data = prepared.validation.engineered.data.copy(deep=True)
+    if "partition" in test_data and not test_data["partition"].eq("validation").all():
+        raise ValueError("Prepared validation observations contain conflicting partition labels.")
+    test_data["partition"] = "validation"
     if data_config.station_column:
         selected_stations = set(stations) if stations is not None else set(test_data.station.unique())
         if not selected_stations.issubset(set(test_data.station.unique())):
-            raise ValueError("Requested PRSA station is absent from test.")
+            raise ValueError("Requested PRSA station is absent from validation.")
         test_data = test_data.loc[test_data.station.isin(selected_stations)].copy(deep=True)
         pred = predictions.loc[predictions.station.isin(selected_stations)].copy()
     else:
@@ -493,7 +587,7 @@ def run_experiment(
         test_data, column=data_config.target_column, fault_type=fault_type,
         start=event_start, duration_hours=duration_hours, magnitude=amplitude,
         station=(stations[0] if stations and data_config.station_column and len(stations) == 1 else None),
-        random_seed=random_seed, partition="test", allow_test_partition=True,
+        random_seed=random_seed, partition="validation", allow_test_partition=False,
     )
     if not injection.original.index.equals(test_data.index):
         raise ValueError("Fault injector did not preserve test row identity.")
@@ -524,14 +618,19 @@ def run_experiment(
     params = dict(supervision_parameters or {})
     if params.get("residual_threshold") is not None:
         raise ValueError("residual_threshold is calibrated per station from validation; do not supply it manually.")
+    if params.get("spike_threshold") is not None:
+        raise ValueError(
+            "spike_threshold is calibrated per station from validation; "
+            "do not supply it manually."
+        )
     unsupported_detectors = [
-        key for key in ("cusum_k", "cusum_h", "spike_threshold",
+        key for key in ("cusum_k", "cusum_h",
                         "drift_threshold_per_hour", "frozen_observations")
         if params.get(key) is not None
     ]
     if unsupported_detectors:
         raise ValueError(
-            "STEP07 currently enables only the validation-calibrated residual detector; "
+            "STEP07 currently enables only validation-calibrated residual and spike-difference detectors; "
             f"disable uncalibrated detectors: {', '.join(unsupported_detectors)}."
         )
     results = []
@@ -630,6 +729,9 @@ def run_experiment(
     configured_detectors = _configured_threshold_detectors(params)
     if references and "residual" not in configured_detectors:
         configured_detectors = ["residual", *configured_detectors]
+    if references and "spike_difference" not in configured_detectors:
+        configured_detectors.append("spike_difference")
+
     residual_calibration = {
         "method": RESIDUAL_CALIBRATION_METHOD,
         "quantile": RESIDUAL_THRESHOLD_QUANTILE,
@@ -642,10 +744,23 @@ def run_experiment(
             for station, reference in references.items()
         },
     }
+    spike_calibration = {
+        "method": SPIKE_CALIBRATION_METHOD,
+        "quantile": SPIKE_THRESHOLD_QUANTILE,
+        "partition": "validation",
+        "pair_interval": "1h",
+        "by_station": {
+            station: {
+                "spike_threshold": reference["spike_threshold"],
+                "calibration_pairs": reference["spike_calibration_pairs"],
+            }
+            for station, reference in references.items()
+        },
+    }
     return {
         "dataset_id": dataset_id, "target": data_config.target_column,
         "target_unit": data_config.target_unit, "fault_type": fault_type,
-        "partition": "test", "evaluation_partition": "test",
+        "partition": "validation", "evaluation_partition": "validation",
         "calibration_partition": "validation", "run_id": run_id,
         "duration_hours": duration_hours, "magnitude_iqr_multiplier": magnitude_iqr_multiplier,
         "magnitude_absolute": amplitude, "train_target_iqr": iqr,
@@ -656,6 +771,7 @@ def run_experiment(
         "supervision_parameters_frozen": True,
         "calibration_reference_by_station": references,
         "residual_calibration": residual_calibration,
+        "spike_calibration": spike_calibration,
         "configured_threshold_detectors": configured_detectors,
         "thresholds_configured": bool(configured_detectors),
         "scenario_status": "executed", "synthetic_ground_truth": True,
@@ -665,7 +781,7 @@ def run_experiment(
         },
         "alignment": {
             "validation_calibration_prediction_rows": int(len(calibration_predictions)),
-            "test_prediction_rows": int(len(predictions)),
+            "evaluation_prediction_rows": int(len(predictions)),
             "evaluation_rows": int(len(joined)),
             "evaluation_rows_with_cnn_prediction": int(joined.predicted.notna().sum()),
             "sample_id_unique": bool(predictions.sample_id.is_unique),
@@ -675,7 +791,7 @@ def run_experiment(
             )) if data_config.station_column else bool(joined.timestamp.is_monotonic_increasing),
         },
         "injection_integrity": {
-            "source_test_unchanged": True,
+            "source_evaluation_unchanged": True,
             "timestamps_preserved": bool(np.array_equal(
                 pd.to_datetime(test_data.timestamp).to_numpy(), pd.to_datetime(injection.modified.timestamp).to_numpy()
             )),
