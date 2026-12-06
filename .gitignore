@@ -79,6 +79,7 @@ node_modules/
 test-results/
 test-results-production/
 test-results-recheck/
+test-results-low-memory/
 playwright-report/
 .yarn/cache/
 .pnp.*

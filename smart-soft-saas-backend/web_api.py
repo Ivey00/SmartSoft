@@ -23,10 +23,10 @@ import numpy as np
 import pandas as pd
 
 from utils.config import PROJECT_ROOT, ASSET_ROOT, get_dataset_config
-from utils.data_loader import load_dataset
+from utils.data_loader import load_dataset, PRSA_STATIONS
 from utils.persistence import DEFAULT_RESULTS_ROOT, MODEL_DIRECTORIES, ExperimentRun, read_predictions
 from model_bridge import create_predictor, implementation_info, inference_readiness, replay_history, inference_context_rows
-from app_environment import environment, is_production, capabilities
+from app_environment import environment, is_production, capabilities, low_memory, release_memory
 
 FRONTEND = Path(os.environ.get('SMARTSOFT_FRONTEND_DIR',str(PROJECT_ROOT/'smart-soft-saas-frontend/dist'))).resolve()
 REPORTS = ASSET_ROOT / 'datasets' / 'reports'
@@ -53,9 +53,9 @@ def report(task, suffix):
     return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None
 
 
-def observations(task):
+def observations(task, station=None):
     config = get_dataset_config(task)
-    frame = load_dataset(task)
+    frame = load_dataset(task,station=station) if station is not None else load_dataset(task)
     # A display copy only. Use the task's explicit missing marker policy.
     for name in (*config.feature_columns, config.target_column):
         frame[name] = frame[name].replace(list(config.missing_value_markers), np.nan)
@@ -120,12 +120,42 @@ def find_run(run_id):
     raise ValueError('Unknown saved experiment.')
 
 
+@lru_cache(maxsize=2)
+def _station_catalog(task):
+    """Exact full-archive metadata, reduced one station at a time (no sampling)."""
+    c=get_dataset_config(task)
+    stations=sorted(PRSA_STATIONS)
+    result=None;rows=missing=0;start=end=None
+    for station in stations:
+        f=observations(task,station)
+        rows+=len(f);missing+=int(f[c.target_column].isna().sum())
+        lo,hi=f.timestamp.min(),f.timestamp.max()
+        start=lo if start is None else min(start,lo)
+        end=hi if end is None else max(end,hi)
+        if result is None:
+            valid=f.loc[f[c.target_column].notna(),'timestamp']
+            result=dict(id=task,label=LABELS[task],source=c.source_name,target=c.target_column,
+                pollutant_id=task,profile=None,profile_label=None,unit=c.target_unit,
+                features=list(c.feature_columns),stations=stations,station=station,
+                latest=f[c.target_column].iloc[-1],latest_timestamp=f.timestamp.iloc[-1],
+                last_valid_timestamp=valid.iloc[-1] if len(valid) else None,
+                trend=f.tail(72)[['timestamp',c.target_column]].rename(columns={c.target_column:'value'}).to_dict('records'))
+            del valid
+        del f
+        release_memory()
+    result.update(rows=rows,start=start,end=end,missing_target_pct=missing/rows*100)
+    return result
+
+
 def catalog():
     records, warnings = inventory()
     tasks = []
     for task, label in LABELS.items():
         c = get_dataset_config(task)
         try:
+            if low_memory() and c.station_column:
+                tasks.append(_station_catalog(task))
+                continue
             f = observations(task)
         except (FileNotFoundError,ValueError,OSError) as exc:
             if not task.startswith('co2'): raise
@@ -159,8 +189,12 @@ def catalog():
 
 
 def select_frame(task, query):
-    f = observations(task)
     station = query.get('station', [''])[0]
+    config=get_dataset_config(task)
+    if low_memory() and config.station_column:
+        station=station or sorted(PRSA_STATIONS)[0]
+        f=observations(task,station)
+    else:f = observations(task)
     if 'station' in f:
         station = station or str(f.station.iloc[0])
         if station not in set(f.station): raise ValueError('Unknown station.')
@@ -307,8 +341,13 @@ def model_information(model_id):
 
 
 @lru_cache(maxsize=8)
-def predictor(run_id):
+def _cached_predictor(run_id):
     return create_predictor(find_run(run_id))
+
+
+def predictor(run_id):
+    # No resident model cache on a 512 MiB host: load only this request's model.
+    return create_predictor(find_run(run_id)) if low_memory() else _cached_predictor(run_id)
 
 
 def infer(payload):

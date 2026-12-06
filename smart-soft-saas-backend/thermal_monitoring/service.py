@@ -6,7 +6,7 @@ import time
 import pandas as pd
 from .pipeline import ARTIFACTS,load_data,FAULTS
 from .runtime import replay
-from app_environment import require_local_hardware
+from app_environment import require_local_hardware, low_memory
 from utils.fault_simulation import inject_fault
 
 _LOCK=Lock();_STOP=Event();_THREAD=None
@@ -57,7 +57,8 @@ def replay_payload(limit=600,fault=None,model=None):
     deployment=json.loads(path.read_text())
     model=model or deployment['recommended']
     if model not in deployment['runs']:raise ValueError('Unknown thermal model')
-    return _cached_replay(limit,fault,path.stat().st_mtime_ns,model)
+    replay_fn=_cached_replay.__wrapped__ if low_memory() else _cached_replay
+    return replay_fn(limit,fault,path.stat().st_mtime_ns,model)
 
 
 def live_status():

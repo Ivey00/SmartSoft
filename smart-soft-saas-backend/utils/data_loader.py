@@ -86,7 +86,7 @@ def load_air_quality(source_path: Path | str | None = None) -> pd.DataFrame:
 
 
 @lru_cache(maxsize=2)
-def _prsa_cached(signatures: tuple[FileSignature, ...]) -> pd.DataFrame:
+def _prsa_cached(signatures: tuple[FileSignature, ...], require_all: bool = True) -> pd.DataFrame:
     frames = []
     config = get_dataset_config("so2")
     measurements = tuple(dict.fromkeys((*config.feature_columns, "SO2")))
@@ -116,7 +116,7 @@ def _prsa_cached(signatures: tuple[FileSignature, ...]) -> pd.DataFrame:
         frames.append(frame.drop(columns=["No"], errors="ignore"))
     combined = pd.concat(frames, ignore_index=True)
     stations = set(combined["station"].unique())
-    if stations != PRSA_STATIONS:
+    if require_all and stations != PRSA_STATIONS:
         raise ValueError(f"Expected 12 PRSA stations; missing {sorted(PRSA_STATIONS - stations)}, unexpected {sorted(stations - PRSA_STATIONS)}.")
     return combined.sort_values(["station", "timestamp"], kind="stable").reset_index(drop=True)
 
@@ -134,7 +134,7 @@ def load_prsa(source_path: Path | str | None = None) -> pd.DataFrame:
     return _prsa_cached(tuple(_signature(path) for path in files)).copy(deep=True)
 
 
-def load_dataset(dataset_id: str) -> pd.DataFrame:
+def load_dataset(dataset_id: str, *, station: str | None = None) -> pd.DataFrame:
     """Return timestamp, optional station, configured predictors, and response."""
     config = get_dataset_config(dataset_id)
     if config.dataset_id == 'thermal':
@@ -151,6 +151,13 @@ def load_dataset(dataset_id: str) -> pd.DataFrame:
             raise ValueError('Processed Bolzano data must have valid, unique chronological hourly timestamps.')
         if not frame.timestamp.diff().iloc[1:].eq(pd.Timedelta(hours=1)).all():
             raise ValueError('Processed Bolzano grid must retain missing hourly slots explicitly.')
+    elif station is not None and config.station_column:
+        # A station is an independent source file. Parse it with the identical
+        # strict checks, without materializing/caching the twelve-station archive.
+        if station not in PRSA_STATIONS:raise ValueError('Unknown station.')
+        files=list(config.source_path.rglob(f'PRSA_Data_{station}_*.csv'))
+        if len(files)!=1:raise ValueError(f'Expected one source file for {station}; found {len(files)}.')
+        frame=_prsa_cached.__wrapped__((_signature(files[0]),),require_all=False)
     else:
         frame = load_air_quality(config.source_path) if config.source_name == "AirQualityUCI" else load_prsa(config.source_path)
     columns = [config.timestamp_column]

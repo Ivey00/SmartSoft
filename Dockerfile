@@ -8,8 +8,8 @@ ENV VITE_SMARTSOFT_MODE=production
 RUN npm run build -- --configLoader runner
 
 FROM python:3.13-slim-bookworm AS runtime
-ENV SMARTSOFT_ENV=production PORT=10000 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
-    OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2
+ENV SMARTSOFT_ENV=production SMARTSOFT_LOW_MEMORY=1 PORT=10000 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=2
 WORKDIR /app
 COPY requirements-production.txt requirements-production-lock.txt ./
 RUN pip install --no-cache-dir -r requirements-production.txt -c requirements-production-lock.txt \
@@ -29,5 +29,6 @@ RUN useradd --uid 10001 --create-home appuser \
     && python -c "import importlib.util; assert importlib.util.find_spec('paho') is None; assert importlib.util.find_spec('psutil') is None"
 USER appuser
 EXPOSE 10000
-HEALTHCHECK --interval=30s --timeout=5s --start-period=60s CMD python -c "import os,urllib.request; urllib.request.urlopen('http://127.0.0.1:'+os.environ['PORT']+'/api/health',timeout=4)"
+# Exec form prevents orphaned probe children; allow interpreter startup at 0.1 CPU.
+HEALTHCHECK --interval=60s --timeout=20s --start-period=90s CMD ["python", "-c", "import os,urllib.request; urllib.request.urlopen('http://127.0.0.1:'+os.environ['PORT']+'/api/health',timeout=4)"]
 CMD ["python","smart-soft-saas-backend/production_server.py"]

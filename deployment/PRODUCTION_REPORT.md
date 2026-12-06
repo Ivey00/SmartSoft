@@ -1,6 +1,61 @@
 # Production preparation and validation
 
-Reviewed on **6 December 2026**. Preparation and local validation are complete for a recorded-data cloud demonstration. **Render Free is insufficient.** No cloud service was created, no remote configuration was changed, and nothing was committed or pushed. The existing branch remains `master`.
+## Latest update: 512 MB production optimization
+
+Updated on **6 December 2026** to support the existing Render budget. The original failure below applies to the original implementation, not this optimized image. `render.yaml` now selects `plan: free`; the paid 2 GB recommendation in the historical sections below is superseded. The optimized image has been tested locally and has not been pushed or redeployed automatically.
+
+All 28 trained model/task pairs, interactive predictions, all source datasets, scientific metrics/comparisons, recorded thermal experiments, replay and fault simulation remain available. No feature was replaced with precomputed predictions. No weights, scalers, scientific thresholds, raw data or original experimental reports were changed; no retraining occurred. Live hardware remains local-only.
+
+### Changes
+
+- `app_environment.py`: production-only `SMARTSOFT_LOW_MEMORY=1` default, garbage collection and optional Linux allocator trimming after requests. Development behavior remains unchanged.
+- `utils/data_loader.py`: optional station-specific PRSA reads reuse the original strict parser and validation, without loading or retaining the twelve-station archive. Full-dataset loading remains the default for the shared research utilities.
+- `web_api.py`: station-specific explore/export/inference; exact archive catalog summaries calculated one station at a time and cached as small metadata; no resident model cache in low-memory mode. All 12 stations still contribute to catalog counts/ranges/missing rates; no rows are sampled away or converted to lower precision.
+- `production_server.py`: serialize heavy API requests to bound overlapping model/data allocations; static requests and health probes bypass this application lock. Low-memory mode uses eight lightweight HTTP threads so queued data requests do not immediately occupy every thread available for health probes. Development/other transport modes retain two. This is intended for a small demonstration workload.
+- `thermal_monitoring/service.py`: do not retain replay result caches in low-memory production. Local replay caching and acquisition remain unchanged.
+- `Dockerfile`, production example and `render.yaml`: explicit low-memory mode, numeric worker environment limits of one, `MALLOC_ARENA_MAX=2`, Free plan, automatic deployment still off.
+- `deployment/benchmark_container.py`: configurable CPU quota, no-swap memory limit, comparison/evaluation coverage for every gas/CO2 task and maximum 1,200-row thermal replays.
+- `deployment/check_free_health.py`: cold catalog/inference, four queued heavy requests and external health probes with a five-second deadline at Free CPU/RAM quotas.
+- `tests/test_low_memory.py`: exact station-read equivalence, complete catalog statistics, model lifecycle, local-mode preservation and serialized request/independent health behavior. README/deployment instructions now explain the existing Free-service update.
+- The final Docker health check uses exec form (no orphaned shell children), a 20-second process timeout and 60-second interval. External Render health checks still use the existing `/api/health` route.
+
+### Results
+
+| Validation | Actual result |
+| --- | --- |
+| Shared backend, acquisition, pipeline and production tests | **326 passed**, 172.58 seconds; zero failures/errors; `reports/low-memory-development-tests.xml` |
+| Network-isolated standalone model parity at 512 MiB/no swap | **28/28 passed**, 47.444 seconds, exit 0, no OOM; `reports/low-memory-parity.json` |
+| Initial HTTP workload, 512 MiB/no swap, 1 CPU | **45 requests passed**; all 28 numerical outputs match references; peak **343,719,936 bytes (327.80 MiB)** |
+| Expanded HTTP workload, 512 MiB/no swap, 1 CPU | **79 requests passed**; all 24 evaluation views, all six task comparisons, four maximum-length thermal replays, six faults, concurrent PRSA requests and excluded route checks; `reports/low-memory-extended.json` |
+| Expanded workload startup / elapsed | **1.774 seconds / 50.820 seconds** |
+| Expanded workload idle / loaded Docker working set | **60.46 MiB / 249.1 MiB** |
+| Expanded workload cgroup peak | **332,640,256 bytes (317.23 MiB)** |
+| Expanded workload final cgroup current memory | **265,117,696 bytes (252.84 MiB)** |
+| Production browser, final image | **1 passed**, 22.4 seconds; historical inference, model selection, plots and replay work; live pages/controls/requests absent |
+| Production dependencies | `pip check`: **No broken requirements found** |
+| Physical transport isolation at 512 MiB/no swap | Passed with networking disabled and socket calls trapped: zero outgoing attempts; no hardware transport modules, live worker or extra Python threads |
+| Original artifact/dataset preservation | All **1,059** exported source hashes still match; bundle unchanged: `b99d85c422630d5bd3730910f37134659b846a1c4510d236ccca938516e619a8` |
+| Complete application workload at Free CPU quota | **79 requests passed**, 512 MiB/no swap/**0.1 CPU**; startup **21.418 seconds**, elapsed **620.446 seconds**; `reports/low-memory-free-cpu.json` |
+| Free CPU quota cgroup peak / loaded working set | **352,632,832 bytes (336.30 MiB) / 252.8 MiB** |
+| Final-image functional rerun after probe/thread correction | **79 passed**, 512 MiB/no swap/1 CPU; startup **2.428 seconds**, elapsed **93.107 seconds**, peak **343,556,096 bytes (327.64 MiB)**, loaded working set **254.7 MiB**, Docker healthy; `reports/low-memory-final.json` |
+| Final-image health/concurrency validation at Free CPU quota | **Passed**, 512 MiB/no swap/0.1 CPU; cold catalog and CNN inference, two queued SO2 comparisons, a 1,200-row CNN thermal replay and station exploration; **178 successful external health probes**, worst response **1.928 seconds**, Docker healthy with **zero failing probes**; `reports/low-memory-health.json` |
+| Final health/concurrency test memory / elapsed | Peak **324,349,952 bytes (309.32 MiB)**; **242.856 seconds** total; no OOM |
+| Focused policy/API tests after final transport change | **14 passed**, 18.80 seconds |
+| Final image | `sha256:eb0a50a2c7fec167d038525c10b0f618bc08a9ab4829396bd4859cc5345bd93d`; **2,626,526,205 bytes** reported by Docker |
+
+The full Free-CPU workload exposed repeated timeouts in the original shell-form Docker health probe, despite passing all 79 application checks. The final correction uses an exec-form probe with more startup allowance and spare HTTP threads for health traffic. All 79 functional checks and the targeted 0.1-CPU external health test passed on that final image; the earlier Free-CPU workload remains available with its original health-failure evidence rather than being overwritten. The model/data operations are unchanged between these two image revisions.
+
+The original concurrent-workload peak was 676.42 MiB; the optimized expanded workload peaked at 317.23 MiB. Startup and memory measurements depend on allocator state and workload; the larger initial optimized peak of 327.80 MiB is also retained above rather than reporting only the lowest run.
+
+Models are restored on demand, so repeated predictions and model switching can cost more CPU. Heavy requests queue rather than allocating several datasets/models together. At 0.1 CPU, the initial catalog took 28.9 seconds and the slowest standalone request took 39.9 seconds in the full workload. In the final four-request queued test, individual requests waited up to 78.8 seconds while health remained responsive. These measurements support a small research demonstration; they are not a guarantee of unlimited concurrency. Actual Render runtime monitoring is still required after the approved release. Free also has shared usage limits and an idle sleep/wake-up delay.
+
+### Update the existing Render service
+
+Keep `smartsoft-uv8u` on its existing Free instance. After reviewing and publishing these source changes, set `SMARTSOFT_ENV=production`, `SMARTSOFT_LOW_MEMORY=1`, `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, `MALLOC_ARENA_MAX=2`, and keep `PORT=10000`. Use **Manual Deploy → Deploy latest commit** and check the memory graphs and all model families. The already tracked model/data bundle needs no regeneration or retraining. `render.yaml` alone does not change manually configured dashboard settings. Nothing has been committed, pushed or redeployed by this optimization.
+
+## Original preparation (historical baseline)
+
+The remainder records the earlier **6 December 2026** preparation and its original 512 MiB failure. Its 2 GB recommendation is retained as evidence of that version and is superseded by the low-memory results above. The existing Git branch was preserved as `master`.
 
 ## Architecture and scope
 

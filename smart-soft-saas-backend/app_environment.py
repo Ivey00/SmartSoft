@@ -14,6 +14,23 @@ def is_production():
     return environment()=='production'
 
 
+def low_memory():
+    """Conservative production default; never alter the local research workflow."""
+    return is_production() and os.environ.get('SMARTSOFT_LOW_MEMORY','1')=='1'
+
+
+def release_memory():
+    """Return freed request buffers to Linux when its allocator supports trimming."""
+    if not low_memory():return
+    import gc
+    gc.collect()
+    if os.name=='posix':
+        import ctypes
+        allocator=ctypes.CDLL(None)
+        trim=getattr(allocator,'malloc_trim',None)
+        if trim is not None:trim(0)
+
+
 def require_local_hardware():
     if is_production():
         raise PermissionError('Local hardware capabilities are not available')
