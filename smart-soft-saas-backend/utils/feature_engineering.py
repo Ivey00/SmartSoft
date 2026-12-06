@@ -264,7 +264,9 @@ class FeatureEngineer:
         expected = pd.Timedelta(self.dataset.sampling_frequency)
         for _, group in station_frames(combined, self.dataset):
             group = group.sort_values(self.dataset.timestamp_column, kind="stable")
-            segments = group[self.dataset.timestamp_column].diff().ne(expected).cumsum()
+            differences = group[self.dataset.timestamp_column].diff()
+            breaks = ((differences-expected).abs() > pd.Timedelta(seconds=1)) | differences.isna() if self.dataset.dataset_id == 'thermal' else differences.ne(expected)
+            segments = breaks.cumsum()
             for _, segment in group.groupby(segments, sort=False):
                 for col in self._selected(self.config.lag_columns) if self.config.lag_features else []:
                     for lag in self.config.lags:

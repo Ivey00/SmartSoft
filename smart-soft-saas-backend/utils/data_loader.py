@@ -137,6 +137,14 @@ def load_prsa(source_path: Path | str | None = None) -> pd.DataFrame:
 def load_dataset(dataset_id: str) -> pd.DataFrame:
     """Return timestamp, optional station, configured predictors, and response."""
     config = get_dataset_config(dataset_id)
+    if config.dataset_id == 'thermal':
+        # Preserve acquisition flags/timing for thermal supervision and audit.
+        frame=_read_csv(config.source_path,parse_dates=['timestamp','mqtt_received_at','hardware_started_at','hardware_sampled_at'])
+        _require_columns(frame,('timestamp',*config.feature_columns,config.target_column,'sensor_status'),config.source_path)
+        _numeric(frame,[*config.feature_columns,config.target_column],config.source_path)
+        if frame.timestamp.isna().any() or frame.timestamp.duplicated().any() or not frame.timestamp.is_monotonic_increasing:
+            raise ValueError('Thermal acquisition timestamps must be valid, unique and chronological.')
+        return frame.copy()
     if config.source_name == 'Bolzano HomeCoach':
         frame = _read_csv(config.source_path,parse_dates=['timestamp'])
         if frame.timestamp.isna().any() or frame.timestamp.duplicated().any() or not frame.timestamp.is_monotonic_increasing:

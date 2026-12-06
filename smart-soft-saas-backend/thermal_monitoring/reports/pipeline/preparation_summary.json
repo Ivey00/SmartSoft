@@ -1,0 +1,223 @@
+{
+  "history": 60,
+  "feature_names": [
+    "cpu_usage_pct",
+    "cpu_temperature_c",
+    "cpu_package_power_w",
+    "cpu_cores_power_w",
+    "cpu_platform_power_w",
+    "cpu_frequency_mhz",
+    "cpu_voltage_v",
+    "gpu_usage_pct",
+    "ram_usage_pct",
+    "storage_temperature_c",
+    "cpu_usage_pct_lag_1",
+    "cpu_usage_pct_lag_60",
+    "cpu_temperature_c_lag_1",
+    "cpu_temperature_c_lag_60",
+    "cpu_package_power_w_lag_1",
+    "cpu_package_power_w_lag_60",
+    "cpu_cores_power_w_lag_1",
+    "cpu_cores_power_w_lag_60",
+    "cpu_platform_power_w_lag_1",
+    "cpu_platform_power_w_lag_60",
+    "cpu_frequency_mhz_lag_1",
+    "cpu_frequency_mhz_lag_60",
+    "cpu_voltage_v_lag_1",
+    "cpu_voltage_v_lag_60",
+    "gpu_usage_pct_lag_1",
+    "gpu_usage_pct_lag_60",
+    "ram_usage_pct_lag_1",
+    "ram_usage_pct_lag_60",
+    "storage_temperature_c_lag_1",
+    "storage_temperature_c_lag_60",
+    "cpu_usage_pct_rolling_mean_60",
+    "cpu_usage_pct_rolling_std_60",
+    "cpu_temperature_c_rolling_mean_60",
+    "cpu_temperature_c_rolling_std_60",
+    "cpu_package_power_w_rolling_mean_60",
+    "cpu_package_power_w_rolling_std_60",
+    "cpu_cores_power_w_rolling_mean_60",
+    "cpu_cores_power_w_rolling_std_60",
+    "cpu_platform_power_w_rolling_mean_60",
+    "cpu_platform_power_w_rolling_std_60",
+    "cpu_frequency_mhz_rolling_mean_60",
+    "cpu_frequency_mhz_rolling_std_60",
+    "cpu_voltage_v_rolling_mean_60",
+    "cpu_voltage_v_rolling_std_60",
+    "gpu_usage_pct_rolling_mean_60",
+    "gpu_usage_pct_rolling_std_60",
+    "ram_usage_pct_rolling_mean_60",
+    "ram_usage_pct_rolling_std_60",
+    "storage_temperature_c_rolling_mean_60",
+    "storage_temperature_c_rolling_std_60",
+    "cpu_usage_pct_delta_1",
+    "cpu_temperature_c_delta_1",
+    "cpu_package_power_w_delta_1",
+    "cpu_cores_power_w_delta_1",
+    "cpu_platform_power_w_delta_1",
+    "cpu_frequency_mhz_delta_1",
+    "cpu_voltage_v_delta_1",
+    "gpu_usage_pct_delta_1",
+    "ram_usage_pct_delta_1",
+    "storage_temperature_c_delta_1",
+    "cpu_usage_pct_trend_causal_per_second",
+    "cpu_temperature_c_trend_causal_per_second",
+    "cpu_package_power_w_trend_causal_per_second",
+    "cpu_cores_power_w_trend_causal_per_second",
+    "cpu_platform_power_w_trend_causal_per_second",
+    "cpu_frequency_mhz_trend_causal_per_second",
+    "cpu_voltage_v_trend_causal_per_second",
+    "gpu_usage_pct_trend_causal_per_second",
+    "ram_usage_pct_trend_causal_per_second",
+    "storage_temperature_c_trend_causal_per_second"
+  ],
+  "selection": [
+    {
+      "history_observations": 15,
+      "history_seconds": 30,
+      "validation_rmse": 1.349195951784945,
+      "train_rows": 7447,
+      "validation_rows": 1469
+    },
+    {
+      "history_observations": 30,
+      "history_seconds": 60,
+      "validation_rmse": 1.1237944581098414,
+      "train_rows": 7403,
+      "validation_rows": 1469
+    },
+    {
+      "history_observations": 60,
+      "history_seconds": 120,
+      "validation_rmse": 1.019104201420364,
+      "train_rows": 7313,
+      "validation_rows": 1469
+    },
+    {
+      "history_observations": 150,
+      "history_seconds": 300,
+      "validation_rmse": 1.4294765187148746,
+      "train_rows": 7043,
+      "validation_rows": 1469
+    }
+  ],
+  "split": {
+    "dataset_id": "thermal",
+    "configured_ratios": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "method": "unique_timestamp_cumulative_floor",
+    "validation_start": "2026-12-05T19:31:41.961000+00:00",
+    "test_start": "2026-12-05T20:25:39.954000+00:00",
+    "global_start": "2026-12-05T15:19:37.338000+00:00",
+    "global_end_exclusive": "2026-12-05T21:19:39.240000+00:00",
+    "partitions": {
+      "train": {
+        "interval_start_inclusive": "2026-12-05T15:19:37.338000+00:00",
+        "interval_end_exclusive": "2026-12-05T19:31:41.961000+00:00",
+        "observed_start": "2026-12-05T15:19:37.338000+00:00",
+        "observed_end": "2026-12-05T19:31:39.964000+00:00",
+        "observations": 7557,
+        "available_targets": 7497,
+        "missing_targets": 60,
+        "stations": null,
+        "per_station": {
+          "single_series": {
+            "observations": 7557,
+            "available_targets": 7497,
+            "missing_targets": 60
+          }
+        },
+        "actual_row_ratio": 0.6999814746202297,
+        "unique_timestamps": 7557,
+        "actual_timestamp_ratio": 0.6999814746202297
+      },
+      "validation": {
+        "interval_start_inclusive": "2026-12-05T19:31:41.961000+00:00",
+        "interval_end_exclusive": "2026-12-05T20:25:39.954000+00:00",
+        "observed_start": "2026-12-05T19:31:41.961000+00:00",
+        "observed_end": "2026-12-05T20:25:37.955000+00:00",
+        "observations": 1619,
+        "available_targets": 1619,
+        "missing_targets": 0,
+        "stations": null,
+        "per_station": {
+          "single_series": {
+            "observations": 1619,
+            "available_targets": 1619,
+            "missing_targets": 0
+          }
+        },
+        "actual_row_ratio": 0.14996294924045944,
+        "unique_timestamps": 1619,
+        "actual_timestamp_ratio": 0.14996294924045944
+      },
+      "test": {
+        "interval_start_inclusive": "2026-12-05T20:25:39.954000+00:00",
+        "interval_end_exclusive": "2026-12-05T21:19:39.240000+00:00",
+        "observed_start": "2026-12-05T20:25:39.954000+00:00",
+        "observed_end": "2026-12-05T21:19:37.240000+00:00",
+        "observations": 1620,
+        "available_targets": 1615,
+        "missing_targets": 5,
+        "stations": null,
+        "per_station": {
+          "single_series": {
+            "observations": 1620,
+            "available_targets": 1615,
+            "missing_targets": 5
+          }
+        },
+        "actual_row_ratio": 0.15005557613931086,
+        "unique_timestamps": 1620,
+        "actual_timestamp_ratio": 0.15005557613931086
+      }
+    },
+    "policy": "Shared half-open global timestamp intervals across all stations; no shuffling or target filtering before splitting."
+  },
+  "counts": {
+    "train": {
+      "raw_rows": 7557,
+      "windows": 7271,
+      "rejections": {
+        "incomplete_window": 14,
+        "target_outside_partition": 0,
+        "temporal_gap": 15,
+        "nonfinite_input_history": 198,
+        "missing_or_nonfinite_target": 59
+      },
+      "observed_start": "2026-12-05T15:19:37.338000+00:00",
+      "observed_end": "2026-12-05T19:31:39.964000+00:00"
+    },
+    "validation": {
+      "raw_rows": 1619,
+      "windows": 1545,
+      "rejections": {
+        "incomplete_window": 14,
+        "target_outside_partition": 0,
+        "temporal_gap": 0,
+        "nonfinite_input_history": 60,
+        "missing_or_nonfinite_target": 0
+      },
+      "observed_start": "2026-12-05T19:31:41.961000+00:00",
+      "observed_end": "2026-12-05T20:25:37.955000+00:00"
+    },
+    "test": {
+      "raw_rows": 1620,
+      "windows": 1541,
+      "rejections": {
+        "incomplete_window": 14,
+        "target_outside_partition": 0,
+        "temporal_gap": 0,
+        "nonfinite_input_history": 60,
+        "missing_or_nonfinite_target": 5
+      },
+      "observed_start": "2026-12-05T20:25:39.954000+00:00",
+      "observed_end": "2026-12-05T21:19:37.240000+00:00"
+    }
+  },
+  "policy": "Train-only scaling; no target fill; no clipping/deleting peaks; no hardware imputation; reject nonfinite input windows; reset feature/sequence history at partition boundaries and gaps outside 1-3s."
+}

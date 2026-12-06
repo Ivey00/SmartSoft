@@ -339,6 +339,12 @@ class Handler(BaseHTTPRequestHandler):
             parsed = urlparse(self.path)
             path = unquote(parsed.path)
             q = parse_qs(parsed.query)
+            if path.startswith('/api/thermal/'):
+                from thermal_monitoring import service as thermal
+                if path == '/api/thermal/summary': return self.respond(thermal.summary())
+                if path == '/api/thermal/replay': return self.respond(thermal.replay_payload(q.get('limit',[600])[0],q.get('fault',[None])[0],q.get('model',[None])[0]))
+                if path == '/api/thermal/live': return self.respond(thermal.live_status())
+                return self.respond({'error':'Unknown thermal endpoint.'},404)
             if path == '/api/health': return self.respond({'status':'ok','mode':'historical','version':'1.0.0'})
             if path == '/api/catalog': return self.respond(catalog())
             if path == '/api/model-info': return self.respond(model_information(q.get('model',['lstm'])[0]))
@@ -389,12 +395,15 @@ class Handler(BaseHTTPRequestHandler):
         allowed_origins={f'http://{host}:{port}' for host in ('127.0.0.1','localhost') for port in (self.server.server_port,5173)}
         if origin and origin not in allowed_origins:
             return self.respond({'error':'This local service accepts same-origin research clients only.'},403)
-        if self.path != '/api/inference': return self.respond({'error':'Unknown endpoint.'},404)
+        if self.path not in {'/api/inference','/api/thermal/control'}: return self.respond({'error':'Unknown endpoint.'},404)
         try:
             size = int(self.headers.get('Content-Length','0'))
             if not 0 < size <= 8192: raise ValueError('Invalid request size.')
             payload = json.loads(self.rfile.read(size))
             if not isinstance(payload,dict): raise ValueError('Expected a JSON object.')
+            if self.path == '/api/thermal/control':
+                from thermal_monitoring.service import control
+                return self.respond(control(payload.get('action'),payload.get('model')))
             self.respond(infer(payload))
         except (ValueError,TypeError,KeyError) as exc: self.respond({'error':str(exc)},400)
         except Exception as exc:

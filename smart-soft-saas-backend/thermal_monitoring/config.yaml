@@ -1,0 +1,21 @@
+mqtt_host: localhost
+mqtt_port: 1883
+mqtt_topic: smartsoft/sensors/dht11
+hardware_url: http://localhost:8085/data.json
+http_timeout_seconds: 1.0
+duration_seconds: 21600
+interval_seconds: 2.0
+freshness_seconds: 5.0
+reconnect_min_seconds: 1
+reconnect_max_seconds: 30
+mqtt_phase_alignment: true
+startup_wait_seconds: 3.0
+alignment_wait_seconds: 0.25
+# Record actual placement before a controlled experiment; never infer it from readings.
+sensor_placement: "Not recorded: document DHT11 position, exhaust distance/orientation and ambient conditions before the six-hour experiment."
+output_directory: datasets/thermal_monitoring/raw
+# DHT11 rated measurement ranges; observations outside these ranges are retained raw.
+temperature_min: 0.0
+temperature_max: 50.0
+humidity_min: 20.0
+humidity_max: 90.0

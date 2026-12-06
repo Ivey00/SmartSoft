@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
 
+// Keep local scientific UI regressions independent of optional internet fonts.
+test.beforeEach(async({page})=>{
+  await page.route('https://fonts.googleapis.com/**', route=>route.fulfill({contentType:'text/css',body:''}));
+});
+
 test('real-data command center, navigation and responsive layout', async ({page}) => {
   const errors:string[]=[]; page.on('pageerror',e=>errors.push(e.message));
   page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});

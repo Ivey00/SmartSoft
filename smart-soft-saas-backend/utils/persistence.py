@@ -10,6 +10,7 @@ import platform
 import subprocess
 from typing import Any
 import uuid
+import time
 
 import joblib
 import pandas as pd
@@ -24,6 +25,9 @@ DEFAULT_RESULTS_ROOT = PROJECT_ROOT / "smart-soft-saas-backend" / "smart-sensors
 
 
 def _task_source_hashes(dataset_id):
+    if dataset_id == 'thermal':
+        source=get_dataset_config(dataset_id).source_path
+        return {str(source.relative_to(PROJECT_ROOT)):_hash(source)}
     if dataset_id in {'co2','co2_esp32'}:
         from .bolzano import source_hashes
         return source_hashes()
@@ -51,7 +55,15 @@ class ExperimentRun:
         validate_manifest(self.manifest)
         temporary=self.directory/f'.manifest-{uuid.uuid4().hex}.tmp'
         temporary.write_text(json.dumps(self.manifest,indent=2,ensure_ascii=False,allow_nan=False)+'\n',encoding='utf-8')
-        os.replace(temporary,self.directory/'manifest.json')
+        # Windows scanners can briefly hold a newly written manifest. Keep the
+        # atomic replacement contract and retry only transient access failures.
+        for attempt in range(7):
+            try:
+                os.replace(temporary,self.directory/'manifest.json')
+                break
+            except PermissionError:
+                if attempt == 6: raise
+                time.sleep(min(.01*2**attempt,.2))
 
     def register_artifact(self, key: str, relative: str) -> Path:
         path=safe_artifact_path(self.directory,relative)

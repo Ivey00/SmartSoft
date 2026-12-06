@@ -1,0 +1,554 @@
+{
+  "spike": {
+    "events": {
+      "ground_truth_required": true,
+      "true_positive_events": 0,
+      "false_positive_alarm_events": 6,
+      "false_negative_events": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_alarm_observation_rate": 0.21688311688311687,
+      "detection_delays_hours": [],
+      "mean_detection_delay_hours": null,
+      "recovery_delays_hours": [
+        null
+      ],
+      "fault_observation_coverage": 0.0,
+      "soft_sensor_availability": 1.0,
+      "output_availability": 1.0,
+      "matches": [],
+      "matching_policy": "One-to-one chronological interval overlap; unpaired alarm episodes are false positives. All supplied observations used; no real-data fault metrics without annotations."
+    },
+    "reconstruction": {
+      "dataset_id": "thermal",
+      "target_unit": "C",
+      "status": "COMPLETE",
+      "total_samples": 1,
+      "valid_pairs": 1,
+      "excluded_samples": 0,
+      "prediction_coverage": 1.0,
+      "valid_pair_coverage": 1.0,
+      "invalid_prediction_indices": [],
+      "invalid_actual_indices": [],
+      "metrics": {
+        "mae": 8.0,
+        "mse": 64.0,
+        "rmse": 8.0,
+        "nrmse": null,
+        "r2": null,
+        "pearson_r": null,
+        "mean_bias_error": -8.0,
+        "median_absolute_error": 8.0,
+        "maximum_absolute_error": 8.0
+      },
+      "undefined": {
+        "nrmse": "Reference target range is zero or unavailable.",
+        "r2": "At least two observations and nonconstant actual targets are required.",
+        "pearson_r": "At least two samples and nonconstant actual and prediction vectors are required."
+      },
+      "residual_definition": "actual - predicted; positive mean bias means underprediction",
+      "normalization": {
+        "method": "all_finite_actual_target_range",
+        "denominator": 0.0,
+        "unit": "C",
+        "nrmse_is_percentage": false
+      },
+      "sample_alignment_sha256": null,
+      "actual_values_sha256": "8359764fd3e9e61a0476ea06e56565833eb90627165431e0571d329e4dcdbabf"
+    },
+    "synthetic_injection": true,
+    "not_confirmed_real_sensor_failure": true,
+    "fault_type": "spike",
+    "injection": {
+      "synthetic_injection": true,
+      "not_environmental_ground_truth": true,
+      "fault_type": "spike",
+      "column": "temperature_c",
+      "station": null,
+      "start": "2026-12-05T20:34:01.233000+00:00",
+      "end_exclusive": "2026-12-05T20:43:09.350000+00:00",
+      "affected_observations": 1,
+      "magnitude": 8,
+      "random_seed": 42,
+      "partition": "test",
+      "duration_seconds": 600.0
+    },
+    "detection_delay_seconds": null,
+    "identification": "Availability faults distinguished; statistical evidence is candidate-only, no six-class identification claim.",
+    "physical_mode_recovery_seconds": 6.036
+  },
+  "offset": {
+    "events": {
+      "ground_truth_required": true,
+      "true_positive_events": 3,
+      "false_positive_alarm_events": 5,
+      "false_negative_events": 0,
+      "precision": 0.375,
+      "recall": 1.0,
+      "f1": 0.5454545454545454,
+      "false_alarm_observation_rate": 0.2689210950080515,
+      "detection_delays_hours": [
+        0.0005311111111111111,
+        0.0005555555555555556,
+        0.0005580555555555556
+      ],
+      "mean_detection_delay_hours": 0.0005482407407407407,
+      "recovery_delays_hours": [
+        0.0005541666666666667,
+        0.0005575,
+        0.0005547222222222222
+      ],
+      "fault_observation_coverage": 0.9899665551839465,
+      "soft_sensor_availability": 1.0,
+      "output_availability": 1.0,
+      "matches": [
+        {
+          "fault_start": "2026-12-05T20:33:09.350000+00:00",
+          "alarm_start": "2026-12-05T20:33:11.262000+00:00",
+          "delay_hours": 0.0005311111111111111
+        },
+        {
+          "fault_start": "2026-12-05T20:34:23.204000+00:00",
+          "alarm_start": "2026-12-05T20:34:25.204000+00:00",
+          "delay_hours": 0.0005555555555555556
+        },
+        {
+          "fault_start": "2026-12-05T20:42:21.197000+00:00",
+          "alarm_start": "2026-12-05T20:42:23.206000+00:00",
+          "delay_hours": 0.0005580555555555556
+        }
+      ],
+      "matching_policy": "One-to-one chronological interval overlap; unpaired alarm episodes are false positives. All supplied observations used; no real-data fault metrics without annotations."
+    },
+    "reconstruction": {
+      "dataset_id": "thermal",
+      "target_unit": "C",
+      "status": "COMPLETE",
+      "total_samples": 299,
+      "valid_pairs": 299,
+      "excluded_samples": 0,
+      "prediction_coverage": 1.0,
+      "valid_pair_coverage": 1.0,
+      "invalid_prediction_indices": [],
+      "invalid_actual_indices": [],
+      "metrics": {
+        "mae": 0.3294446862262227,
+        "mse": 0.35474924742833264,
+        "rmse": 0.5956083003353233,
+        "nrmse": 0.11029783339543027,
+        "r2": 0.8620751579481076,
+        "pearson_r": 0.9299358020900654,
+        "mean_bias_error": 0.01701446839399578,
+        "median_absolute_error": 0.2766372680664091,
+        "maximum_absolute_error": 8.0
+      },
+      "undefined": {},
+      "residual_definition": "actual - predicted; positive mean bias means underprediction",
+      "normalization": {
+        "method": "all_finite_actual_target_range",
+        "denominator": 5.399999999999999,
+        "unit": "C",
+        "nrmse_is_percentage": false
+      },
+      "sample_alignment_sha256": null,
+      "actual_values_sha256": "f0df979e038a144ec829caaa46c7c9deb5b41cf26ef2c08b30ca22047ba70214"
+    },
+    "synthetic_injection": true,
+    "not_confirmed_real_sensor_failure": true,
+    "fault_type": "offset",
+    "injection": {
+      "synthetic_injection": true,
+      "not_environmental_ground_truth": true,
+      "fault_type": "offset",
+      "column": "temperature_c",
+      "station": null,
+      "start": "2026-12-05T20:33:09.350000+00:00",
+      "end_exclusive": "2026-12-05T20:43:09.350000+00:00",
+      "affected_observations": 299,
+      "magnitude": 8,
+      "random_seed": 42,
+      "partition": "test",
+      "duration_seconds": 600.0
+    },
+    "detection_delay_seconds": 1.9736666666666667,
+    "identification": "Availability faults distinguished; statistical evidence is candidate-only, no six-class identification claim.",
+    "physical_mode_recovery_seconds": 5.996
+  },
+  "drift": {
+    "events": {
+      "ground_truth_required": true,
+      "true_positive_events": 2,
+      "false_positive_alarm_events": 6,
+      "false_negative_events": 1,
+      "precision": 0.25,
+      "recall": 0.6666666666666666,
+      "f1": 0.36363636363636365,
+      "false_alarm_observation_rate": 0.2689210950080515,
+      "detection_delays_hours": [
+        0.03055527777777778,
+        0.0005580555555555556
+      ],
+      "mean_detection_delay_hours": 0.015556666666666667,
+      "recovery_delays_hours": [
+        null,
+        0.0005575,
+        0.0005547222222222222
+      ],
+      "fault_observation_coverage": 0.68561872909699,
+      "soft_sensor_availability": 1.0,
+      "output_availability": 1.0,
+      "matches": [
+        {
+          "fault_start": "2026-12-05T20:34:23.204000+00:00",
+          "alarm_start": "2026-12-05T20:36:13.203000+00:00",
+          "delay_hours": 0.03055527777777778
+        },
+        {
+          "fault_start": "2026-12-05T20:42:21.197000+00:00",
+          "alarm_start": "2026-12-05T20:42:23.206000+00:00",
+          "delay_hours": 0.0005580555555555556
+        }
+      ],
+      "matching_policy": "One-to-one chronological interval overlap; unpaired alarm episodes are false positives. All supplied observations used; no real-data fault metrics without annotations."
+    },
+    "reconstruction": {
+      "dataset_id": "thermal",
+      "target_unit": "C",
+      "status": "COMPLETE",
+      "total_samples": 299,
+      "valid_pairs": 299,
+      "excluded_samples": 0,
+      "prediction_coverage": 1.0,
+      "valid_pair_coverage": 1.0,
+      "invalid_prediction_indices": [],
+      "invalid_actual_indices": [],
+      "metrics": {
+        "mae": 0.5903225961538461,
+        "mse": 0.7054202678871352,
+        "rmse": 0.8398930097858508,
+        "nrmse": 0.15553574255293537,
+        "r2": 0.7257359113969859,
+        "pearson_r": 0.9252456639890758,
+        "mean_bias_error": -0.3402971971594767,
+        "median_absolute_error": 0.42020416259765625,
+        "maximum_absolute_error": 2.4246533333333318
+      },
+      "undefined": {},
+      "residual_definition": "actual - predicted; positive mean bias means underprediction",
+      "normalization": {
+        "method": "all_finite_actual_target_range",
+        "denominator": 5.399999999999999,
+        "unit": "C",
+        "nrmse_is_percentage": false
+      },
+      "sample_alignment_sha256": null,
+      "actual_values_sha256": "f0df979e038a144ec829caaa46c7c9deb5b41cf26ef2c08b30ca22047ba70214"
+    },
+    "synthetic_injection": true,
+    "not_confirmed_real_sensor_failure": true,
+    "fault_type": "drift",
+    "injection": {
+      "synthetic_injection": true,
+      "not_environmental_ground_truth": true,
+      "fault_type": "drift",
+      "column": "temperature_c",
+      "station": null,
+      "start": "2026-12-05T20:33:09.350000+00:00",
+      "end_exclusive": "2026-12-05T20:43:09.350000+00:00",
+      "affected_observations": 299,
+      "magnitude": 8,
+      "random_seed": 42,
+      "partition": "test",
+      "duration_seconds": 600.0
+    },
+    "detection_delay_seconds": 56.004,
+    "identification": "Availability faults distinguished; statistical evidence is candidate-only, no six-class identification claim.",
+    "physical_mode_recovery_seconds": 5.996
+  },
+  "frozen": {
+    "events": {
+      "ground_truth_required": true,
+      "true_positive_events": 2,
+      "false_positive_alarm_events": 5,
+      "false_negative_events": 1,
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "f1": 0.4,
+      "false_alarm_observation_rate": 0.2689210950080515,
+      "detection_delays_hours": [
+        0.03779,
+        0.0005580555555555556
+      ],
+      "mean_detection_delay_hours": 0.019174027777777776,
+      "recovery_delays_hours": [
+        null,
+        0.0005575,
+        0.0005547222222222222
+      ],
+      "fault_observation_coverage": 0.6488294314381271,
+      "soft_sensor_availability": 1.0,
+      "output_availability": 1.0,
+      "matches": [
+        {
+          "fault_start": "2026-12-05T20:34:23.204000+00:00",
+          "alarm_start": "2026-12-05T20:36:39.248000+00:00",
+          "delay_hours": 0.03779
+        },
+        {
+          "fault_start": "2026-12-05T20:42:21.197000+00:00",
+          "alarm_start": "2026-12-05T20:42:23.206000+00:00",
+          "delay_hours": 0.0005580555555555556
+        }
+      ],
+      "matching_policy": "One-to-one chronological interval overlap; unpaired alarm episodes are false positives. All supplied observations used; no real-data fault metrics without annotations."
+    },
+    "reconstruction": {
+      "dataset_id": "thermal",
+      "target_unit": "C",
+      "status": "COMPLETE",
+      "total_samples": 299,
+      "valid_pairs": 299,
+      "excluded_samples": 0,
+      "prediction_coverage": 1.0,
+      "valid_pair_coverage": 1.0,
+      "invalid_prediction_indices": [],
+      "invalid_actual_indices": [],
+      "metrics": {
+        "mae": 0.6532820404971322,
+        "mse": 0.8635168163057311,
+        "rmse": 0.9292560552967793,
+        "nrmse": 0.1720844546845888,
+        "r2": 0.6642687155462339,
+        "pearson_r": 0.9193576384394967,
+        "mean_bias_error": -0.4309578197058226,
+        "median_absolute_error": 0.4271179199218764,
+        "maximum_absolute_error": 2.299999999999997
+      },
+      "undefined": {},
+      "residual_definition": "actual - predicted; positive mean bias means underprediction",
+      "normalization": {
+        "method": "all_finite_actual_target_range",
+        "denominator": 5.399999999999999,
+        "unit": "C",
+        "nrmse_is_percentage": false
+      },
+      "sample_alignment_sha256": null,
+      "actual_values_sha256": "f0df979e038a144ec829caaa46c7c9deb5b41cf26ef2c08b30ca22047ba70214"
+    },
+    "synthetic_injection": true,
+    "not_confirmed_real_sensor_failure": true,
+    "fault_type": "frozen",
+    "injection": {
+      "synthetic_injection": true,
+      "not_environmental_ground_truth": true,
+      "fault_type": "frozen",
+      "column": "temperature_c",
+      "station": null,
+      "start": "2026-12-05T20:33:09.350000+00:00",
+      "end_exclusive": "2026-12-05T20:43:09.350000+00:00",
+      "affected_observations": 299,
+      "magnitude": 8,
+      "random_seed": 42,
+      "partition": "test",
+      "duration_seconds": 600.0
+    },
+    "detection_delay_seconds": 69.0265,
+    "identification": "Availability faults distinguished; statistical evidence is candidate-only, no six-class identification claim.",
+    "physical_mode_recovery_seconds": 5.996
+  },
+  "missing": {
+    "events": {
+      "ground_truth_required": true,
+      "true_positive_events": 3,
+      "false_positive_alarm_events": 5,
+      "false_negative_events": 0,
+      "precision": 0.375,
+      "recall": 1.0,
+      "f1": 0.5454545454545454,
+      "false_alarm_observation_rate": 0.26811594202898553,
+      "detection_delays_hours": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_detection_delay_hours": 0.0,
+      "recovery_delays_hours": [
+        0.14721916666666668,
+        0.014446666666666667,
+        2.7777777777777776e-07
+      ],
+      "fault_observation_coverage": 1.0,
+      "soft_sensor_availability": 1.0,
+      "output_availability": 1.0,
+      "matches": [
+        {
+          "fault_start": "2026-12-05T20:33:09.350000+00:00",
+          "alarm_start": "2026-12-05T20:33:09.350000+00:00",
+          "delay_hours": 0.0
+        },
+        {
+          "fault_start": "2026-12-05T20:34:23.204000+00:00",
+          "alarm_start": "2026-12-05T20:34:23.204000+00:00",
+          "delay_hours": 0.0
+        },
+        {
+          "fault_start": "2026-12-05T20:42:21.197000+00:00",
+          "alarm_start": "2026-12-05T20:42:21.197000+00:00",
+          "delay_hours": 0.0
+        }
+      ],
+      "matching_policy": "One-to-one chronological interval overlap; unpaired alarm episodes are false positives. All supplied observations used; no real-data fault metrics without annotations."
+    },
+    "reconstruction": {
+      "dataset_id": "thermal",
+      "target_unit": "C",
+      "status": "COMPLETE",
+      "total_samples": 299,
+      "valid_pairs": 299,
+      "excluded_samples": 0,
+      "prediction_coverage": 1.0,
+      "valid_pair_coverage": 1.0,
+      "invalid_prediction_indices": [],
+      "invalid_actual_indices": [],
+      "metrics": {
+        "mae": 0.3057347351890741,
+        "mse": 0.1434764025109663,
+        "rmse": 0.3787827906742416,
+        "nrmse": 0.07014496123597068,
+        "r2": 0.9442170482447702,
+        "pearson_r": 0.9751259710009824,
+        "mean_bias_error": 0.04681622304246594,
+        "median_absolute_error": 0.2766372680664091,
+        "maximum_absolute_error": 1.0922393798828125
+      },
+      "undefined": {},
+      "residual_definition": "actual - predicted; positive mean bias means underprediction",
+      "normalization": {
+        "method": "all_finite_actual_target_range",
+        "denominator": 5.399999999999999,
+        "unit": "C",
+        "nrmse_is_percentage": false
+      },
+      "sample_alignment_sha256": null,
+      "actual_values_sha256": "f0df979e038a144ec829caaa46c7c9deb5b41cf26ef2c08b30ca22047ba70214"
+    },
+    "synthetic_injection": true,
+    "not_confirmed_real_sensor_failure": true,
+    "fault_type": "missing",
+    "injection": {
+      "synthetic_injection": true,
+      "not_environmental_ground_truth": true,
+      "fault_type": "missing",
+      "column": "temperature_c",
+      "station": null,
+      "start": "2026-12-05T20:33:09.350000+00:00",
+      "end_exclusive": "2026-12-05T20:43:09.350000+00:00",
+      "affected_observations": 299,
+      "magnitude": 8,
+      "random_seed": 42,
+      "partition": "test",
+      "duration_seconds": 600.0
+    },
+    "detection_delay_seconds": 0.0,
+    "identification": "Availability faults distinguished; statistical evidence is candidate-only, no six-class identification claim.",
+    "physical_mode_recovery_seconds": 4.001
+  },
+  "disconnection": {
+    "events": {
+      "ground_truth_required": true,
+      "true_positive_events": 3,
+      "false_positive_alarm_events": 5,
+      "false_negative_events": 0,
+      "precision": 0.375,
+      "recall": 1.0,
+      "f1": 0.5454545454545454,
+      "false_alarm_observation_rate": 0.26811594202898553,
+      "detection_delays_hours": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_detection_delay_hours": 0.0,
+      "recovery_delays_hours": [
+        0.14721916666666668,
+        0.014446666666666667,
+        2.7777777777777776e-07
+      ],
+      "fault_observation_coverage": 1.0,
+      "soft_sensor_availability": 1.0,
+      "output_availability": 1.0,
+      "matches": [
+        {
+          "fault_start": "2026-12-05T20:33:09.350000+00:00",
+          "alarm_start": "2026-12-05T20:33:09.350000+00:00",
+          "delay_hours": 0.0
+        },
+        {
+          "fault_start": "2026-12-05T20:34:23.204000+00:00",
+          "alarm_start": "2026-12-05T20:34:23.204000+00:00",
+          "delay_hours": 0.0
+        },
+        {
+          "fault_start": "2026-12-05T20:42:21.197000+00:00",
+          "alarm_start": "2026-12-05T20:42:21.197000+00:00",
+          "delay_hours": 0.0
+        }
+      ],
+      "matching_policy": "One-to-one chronological interval overlap; unpaired alarm episodes are false positives. All supplied observations used; no real-data fault metrics without annotations."
+    },
+    "reconstruction": {
+      "dataset_id": "thermal",
+      "target_unit": "C",
+      "status": "COMPLETE",
+      "total_samples": 299,
+      "valid_pairs": 299,
+      "excluded_samples": 0,
+      "prediction_coverage": 1.0,
+      "valid_pair_coverage": 1.0,
+      "invalid_prediction_indices": [],
+      "invalid_actual_indices": [],
+      "metrics": {
+        "mae": 0.3057347351890741,
+        "mse": 0.1434764025109663,
+        "rmse": 0.3787827906742416,
+        "nrmse": 0.07014496123597068,
+        "r2": 0.9442170482447702,
+        "pearson_r": 0.9751259710009824,
+        "mean_bias_error": 0.04681622304246594,
+        "median_absolute_error": 0.2766372680664091,
+        "maximum_absolute_error": 1.0922393798828125
+      },
+      "undefined": {},
+      "residual_definition": "actual - predicted; positive mean bias means underprediction",
+      "normalization": {
+        "method": "all_finite_actual_target_range",
+        "denominator": 5.399999999999999,
+        "unit": "C",
+        "nrmse_is_percentage": false
+      },
+      "sample_alignment_sha256": null,
+      "actual_values_sha256": "f0df979e038a144ec829caaa46c7c9deb5b41cf26ef2c08b30ca22047ba70214"
+    },
+    "synthetic_injection": true,
+    "not_confirmed_real_sensor_failure": true,
+    "fault_type": "disconnection",
+    "injection": {
+      "synthetic_injection": true,
+      "not_environmental_ground_truth": true,
+      "fault_type": "disconnection",
+      "column": "temperature_c",
+      "station": null,
+      "start": "2026-12-05T20:33:09.350000+00:00",
+      "end_exclusive": "2026-12-05T20:43:09.350000+00:00",
+      "affected_observations": 299,
+      "magnitude": 8,
+      "random_seed": 42,
+      "partition": "test",
+      "duration_seconds": 600.0
+    },
+    "detection_delay_seconds": 0.0,
+    "identification": "Availability faults distinguished; statistical evidence is candidate-only, no six-class identification claim.",
+    "physical_mode_recovery_seconds": 4.001
+  }
+}

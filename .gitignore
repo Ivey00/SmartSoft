@@ -30,6 +30,7 @@ datasets/generated/
 datasets/interim/
 datasets/processed/
 datasets/bolzano/raw/
+datasets/thermal_monitoring/raw/
 data/generated/
 data/interim/
 data/processed/
@@ -91,3 +92,5 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+demo-app.mp4

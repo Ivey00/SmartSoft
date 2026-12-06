@@ -65,6 +65,12 @@ _CONFIGS['co2_esp32'] = DatasetConfig('co2_esp32','D5 - CO2 / ESP32-compatible',
 
 CO2_TASKS = frozenset({'co2','co2_esp32'})
 
+_CONFIGS['thermal'] = DatasetConfig('thermal','Thermal Monitoring','ESP32 DHT11 and PC telemetry',
+    DATASETS_DIR/'thermal_monitoring/raw/thermal_20261205T161934_f945ae5f2553.csv',
+    ('cpu_usage_pct','cpu_temperature_c','cpu_package_power_w','cpu_cores_power_w',
+     'cpu_platform_power_w','cpu_frequency_mhz','cpu_voltage_v','gpu_usage_pct',
+     'ram_usage_pct','storage_temperature_c'),'temperature_c','C',sampling_frequency='2s')
+
 
 def get_dataset_config(dataset_id: str) -> DatasetConfig:
     """Return a task definition; accept a case-insensitive task identifier."""
@@ -136,6 +142,10 @@ class FeatureEngineeringConfig:
 def get_feature_config(dataset_id: str) -> FeatureEngineeringConfig:
     """Return the shared default, with wind encoding resolved for the source."""
     dataset = get_dataset_config(dataset_id)
+    if dataset_id == 'thermal':
+        return FeatureEngineeringConfig(hour=False,day_of_week=False,month=False,wind_direction=False,
+            lag_features=True,lags=(1,60),rolling_statistics=True,rolling_windows=(60,),
+            rolling_min_periods=60,rolling_stats=('mean','std'),rate_of_change=True)
     if dataset_id in CO2_TASKS:
         return FeatureEngineeringConfig(wind_direction=False,lag_features=True,lags=(1,3,6),
             rolling_statistics=True,rolling_windows=(3,6),rolling_min_periods=3,
@@ -146,6 +156,8 @@ def get_feature_config(dataset_id: str) -> FeatureEngineeringConfig:
 def get_benchmark_config(dataset_id: str) -> 'TimeSeriesConfig':
     """Task-specific benchmark; legacy defaults remain bit-for-bit unchanged."""
     get_dataset_config(dataset_id)
+    if dataset_id == 'thermal':
+        return TimeSeriesConfig(sampling_frequency='2s',window_size=15,scale_target=True,forward_fill_limit=0)
     return TimeSeriesConfig(scale_target=True,forward_fill_limit=0) if dataset_id in CO2_TASKS else TimeSeriesConfig()
 
 
@@ -192,5 +204,5 @@ class TimeSeriesConfig:
             raise ValueError("This benchmark supports reset history only; cross-partition context is forbidden.")
         if self.missing_input_policy != "reject_sequences":
             raise ValueError("Unresolved inputs must be retained and rejected at sequence construction.")
-        if self.sampling_frequency not in {"1h", "60min"}:
+        if self.sampling_frequency not in {"1h", "60min", "2s"}:
             raise ValueError("Only hourly sampling is supported by these shared utilities.")

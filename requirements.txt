@@ -31,3 +31,9 @@ ipykernel
 # Testing
 pytest
 pytest-cov
+
+# Thermal experiment: MQTT, hardware HTTP telemetry and configuration
+paho-mqtt>=2.0,<3
+requests
+psutil
+PyYAML

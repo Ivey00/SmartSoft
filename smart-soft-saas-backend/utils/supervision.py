@@ -28,8 +28,12 @@ class SupervisionConfig:
     drift_window: int = 6
     timeout_hours: float = 2.0
     reference_scope: str = "NOT_CONFIGURED"
+    sampling_seconds: float = 3600.0
+    sampling_tolerance_seconds: float = 0.0
 
     def __post_init__(self):
+        if not np.isfinite(self.sampling_seconds) or self.sampling_seconds <= 0 or not np.isfinite(self.sampling_tolerance_seconds) or not 0 <= self.sampling_tolerance_seconds < self.sampling_seconds:
+            raise ValueError('Invalid supervision sampling interval/tolerance.')
         for name in ("residual_threshold", "spike_threshold", "drift_threshold_per_hour", "cusum_h", "reference_std", "timeout_hours"):
             value = getattr(self, name)
             if value is not None and (not np.isfinite(value) or value <= 0):
@@ -150,7 +154,7 @@ class SensorSupervisor:
             original_mask=np.asarray(input_missing_mask)
             if not np.isin(original_mask,[0,1,False,True]).all(): raise ValueError('Original input-health masks must be binary without missing entries.')
             inputs_available = inputs_available and not original_mask.astype(bool).any()
-        gap = state.last_timestamp is not None and moment - state.last_timestamp != pd.Timedelta(hours=1)
+        gap = state.last_timestamp is not None and abs((moment-state.last_timestamp).total_seconds()-config.sampling_seconds) > config.sampling_tolerance_seconds
         if gap:
             state.measurements.clear(); state.residuals.clear()
             state.positive = state.negative = 0.0
@@ -266,7 +270,7 @@ class SensorSupervisor:
                            inputs_available=inputs_available, station=station, measurement_received=False)
 
 
-def evaluate_fault_events(timestamps: Any, fault_mask: Any, alarm_mask: Any, *, output_available: Any = None, soft_sensor_available: Any = None) -> dict[str, Any]:
+def evaluate_fault_events(timestamps: Any, fault_mask: Any, alarm_mask: Any, *, output_available: Any = None, soft_sensor_available: Any = None, sampling_seconds: float = 3600, sampling_tolerance_seconds: float = 0) -> dict[str, Any]:
     """Match contiguous alarm episodes to fault intervals by any temporal overlap.
 
     One-to-one greedy chronological matching. Alarm episodes without overlap are
@@ -281,7 +285,7 @@ def evaluate_fault_events(timestamps: Any, fault_mask: Any, alarm_mask: Any, *, 
     truth, alarms = raw_truth.astype(bool), raw_alarms.astype(bool)
     if len(time) != len(truth) or truth.shape != alarms.shape or truth.ndim != 1 or time.hasnans or not time.is_monotonic_increasing or time.has_duplicates:
         raise ValueError("Event evaluation requires aligned masks and unique chronological timestamps.")
-    continuity = np.r_[False, np.diff(time.as_unit('ns').asi8) == pd.Timedelta(hours=1).value] if len(time) else np.array([],dtype=bool)
+    continuity = np.r_[False, np.abs(np.diff(time.as_unit('ns').asi8)/1e9-sampling_seconds) <= sampling_tolerance_seconds] if len(time) else np.array([],dtype=bool)
     def intervals(mask):
         if not len(mask): return []
         starts=np.flatnonzero(mask & ~(np.r_[False,mask[:-1]] & continuity))
@@ -296,7 +300,7 @@ def evaluate_fault_events(timestamps: Any, fault_mask: Any, alarm_mask: Any, *, 
             delay=float((time[max(first,a)]-time[first])/pd.Timedelta(hours=1)); delays.append(delay)
             matches.append({'fault_start':time[first].isoformat(),'alarm_start':time[max(first,a)].isoformat(),'delay_hours':delay})
         later=np.flatnonzero((np.arange(len(time))>last)&~alarms)
-        recovery.append(float(max((time[later[0]]-(time[last]+pd.Timedelta(hours=1)))/pd.Timedelta(hours=1),0)) if matching is not None and len(later) else None)
+        recovery.append(float(max((time[later[0]]-(time[last]+pd.Timedelta(seconds=sampling_seconds)))/pd.Timedelta(hours=1),0)) if matching is not None and len(later) else None)
     tp,fp,fn=len(used),len(episodes)-len(used),len(faults)-len(used)
     precision=tp/(tp+fp) if tp+fp else None
     recall=tp/(tp+fn) if tp+fn else None

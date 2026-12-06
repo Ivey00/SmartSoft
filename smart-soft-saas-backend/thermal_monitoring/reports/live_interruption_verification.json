@@ -1,0 +1,213 @@
+{
+  "session_id": "thermal_20261205T160056_ccca3bfe0b89",
+  "started_at": "2026-12-05T15:00:59.309Z",
+  "planned_duration_seconds": 10,
+  "interval_seconds": 2.0,
+  "theoretical_rows": 5,
+  "completion_status": "INTERRUPTED",
+  "csv_path": "C:\\Users\\pc dell\\Documents\\MTI\\Smart Sensors\\Project-smart-sensors\\SmartSoft\\datasets\\thermal_monitoring\\raw\\thermal_20261205T160056_ccca3bfe0b89.csv",
+  "configuration": {
+    "mqtt_host": "localhost",
+    "mqtt_port": 1883,
+    "mqtt_topic": "smartsoft/sensors/dht11",
+    "hardware_url": "http://localhost:8085/data.json",
+    "http_timeout_seconds": 1.0,
+    "duration_seconds": 10,
+    "interval_seconds": 2.0,
+    "freshness_seconds": 5.0,
+    "reconnect_min_seconds": 1,
+    "reconnect_max_seconds": 30,
+    "mqtt_phase_alignment": true,
+    "startup_wait_seconds": 3.0,
+    "alignment_wait_seconds": 0.25,
+    "sensor_placement": "Not recorded: document DHT11 position, exhaust distance/orientation and ambient conditions before the six-hour experiment.",
+    "output_directory": "C:\\Users\\pc dell\\Documents\\MTI\\Smart Sensors\\Project-smart-sensors\\SmartSoft\\datasets\\thermal_monitoring\\raw",
+    "temperature_min": 0.0,
+    "temperature_max": 50.0,
+    "humidity_min": 20.0,
+    "humidity_max": 90.0
+  },
+  "dataset_schema_version": 2,
+  "roles": {
+    "candidate_inputs": [
+      "cpu_usage_pct",
+      "cpu_temperature_c",
+      "cpu_package_power_w",
+      "cpu_cores_power_w",
+      "cpu_platform_power_w",
+      "cpu_frequency_mhz",
+      "cpu_voltage_v",
+      "gpu_usage_pct",
+      "ram_usage_pct",
+      "storage_temperature_c"
+    ],
+    "target": [
+      "temperature_c"
+    ],
+    "auxiliary_only": [
+      "humidity_pct",
+      "raw_humidity"
+    ],
+    "never_automatically_predictors": [
+      "timestamp",
+      "elapsed_seconds",
+      "session_id",
+      "temperature_c",
+      "humidity_pct",
+      "raw_humidity",
+      "sensor_status",
+      "validation_errors",
+      "sensor_age_ms",
+      "hardware_status",
+      "mqtt_received_at",
+      "hardware_started_at",
+      "hardware_sampled_at",
+      "synchronization_delta_ms",
+      "http_duration_ms",
+      "mqtt_wait_ms",
+      "sampling_trigger",
+      "schedule_lag_ms",
+      "clock_adjustment_ms",
+      "timestamp_consistent",
+      "uptime_ms",
+      "mqtt_sequence",
+      "hardware_audit_id",
+      "provenance_id",
+      "esp32_restart",
+      "mqtt_retained",
+      "mqtt_connected",
+      "mqtt_subscribed"
+    ]
+  },
+  "audit_manifest": "thermal_20261205T160056_ccca3bfe0b89.audit_manifest.json",
+  "sensor_placement": "Not recorded: document DHT11 position, exhaust distance/orientation and ambient conditions before the six-hour experiment.",
+  "synchronization_definition": "Causal MQTT phase tracking with bounded wait, independent monotonic watchdog on dropout. Actual row cutoff follows hardware completion; select latest reception <= cutoff. UTC delta is HTTP completion minus reception; unknown physical sampling time is not inferred.",
+  "limits": "No device UTC; HTTP cache age unknown. DHT11 cannot establish true exhaust-air temperature without placement/calibration validation.",
+  "startup_wait_seconds_actual": 2.9880023000005167,
+  "ended_at": "2026-12-05T15:01:01.317Z",
+  "actual_duration_seconds": 2.007401699986076,
+  "error": null,
+  "sensor_mapping_reference": "thermal_20261205T160056_ccca3bfe0b89.audit_manifest.json",
+  "feature_availability": {
+    "cpu_usage_pct": 1,
+    "cpu_temperature_c": 1,
+    "cpu_package_power_w": 1,
+    "cpu_cores_power_w": 1,
+    "cpu_platform_power_w": 1,
+    "cpu_frequency_mhz": 1,
+    "cpu_voltage_v": 1,
+    "gpu_usage_pct": 1,
+    "gpu_temperature_c": 0,
+    "ram_usage_pct": 1,
+    "fan_speed_rpm": 0,
+    "storage_temperature_c": 1
+  },
+  "mqtt": {
+    "received": 2,
+    "invalid": 2,
+    "duplicates": 0,
+    "restarts": 0,
+    "interruptions": 0
+  },
+  "mqtt_interruptions": 0,
+  "http_interruptions": 0,
+  "http_failed_requests": 0,
+  "total_rows": 1,
+  "valid_target_measurements": 1,
+  "missing_target_rows": 0,
+  "missing_humidity_rows": 1,
+  "status_counts": {
+    "VALID": 1,
+    "MISSING": 0,
+    "STALE": 0,
+    "DUPLICATE": 0,
+    "INVALID": 0,
+    "DISCONNECTED": 0
+  },
+  "feature_available_rows": {
+    "cpu_usage_pct": 1,
+    "cpu_temperature_c": 1,
+    "cpu_package_power_w": 1,
+    "cpu_cores_power_w": 1,
+    "cpu_platform_power_w": 1,
+    "cpu_frequency_mhz": 1,
+    "cpu_voltage_v": 1,
+    "gpu_usage_pct": 1,
+    "gpu_temperature_c": 0,
+    "ram_usage_pct": 1,
+    "fan_speed_rpm": 0,
+    "storage_temperature_c": 1
+  },
+  "feature_missing_rows": {
+    "cpu_usage_pct": 0,
+    "cpu_temperature_c": 0,
+    "cpu_package_power_w": 0,
+    "cpu_cores_power_w": 0,
+    "cpu_platform_power_w": 0,
+    "cpu_frequency_mhz": 0,
+    "cpu_voltage_v": 0,
+    "gpu_usage_pct": 0,
+    "gpu_temperature_c": 1,
+    "ram_usage_pct": 0,
+    "fan_speed_rpm": 1,
+    "storage_temperature_c": 0
+  },
+  "feature_sources": {
+    "cpu_usage_pct:LibreHardwareMonitor": 1,
+    "cpu_temperature_c:LibreHardwareMonitor": 1,
+    "cpu_package_power_w:LibreHardwareMonitor": 1,
+    "cpu_cores_power_w:LibreHardwareMonitor": 1,
+    "cpu_platform_power_w:LibreHardwareMonitor": 1,
+    "cpu_frequency_mhz:LibreHardwareMonitor": 1,
+    "cpu_voltage_v:LibreHardwareMonitor": 1,
+    "gpu_usage_pct:LibreHardwareMonitor": 1,
+    "ram_usage_pct:LibreHardwareMonitor": 1,
+    "storage_temperature_c:LibreHardwareMonitor": 1
+  },
+  "synchronization_delta_ms": {
+    "count": 1,
+    "min": 59.0,
+    "mean": 59.0,
+    "max": 59.0
+  },
+  "sensor_age_ms": {
+    "count": 1,
+    "min": 81.94409997668117,
+    "mean": 81.94409997668117,
+    "max": 81.94409997668117
+  },
+  "clock_adjustment_ms": {
+    "count": 1,
+    "min": 0.3677477070596069,
+    "mean": 0.3677477070596069,
+    "max": 0.3677477070596069
+  },
+  "http_duration_ms": {
+    "count": 1,
+    "min": 45.00859999097884,
+    "mean": 45.00859999097884,
+    "max": 45.00859999097884
+  },
+  "mqtt_wait_ms": {
+    "count": 1,
+    "min": 0.03960001049563289,
+    "mean": 0.03960001049563289,
+    "max": 0.03960001049563289
+  },
+  "validation_counts": {
+    "HUMIDITY_INVALID": 1
+  },
+  "timestamp_inconsistencies": 0,
+  "skipped_ticks": 0,
+  "deadline_overruns": 0,
+  "audit_records": {
+    "hardware": 1,
+    "mqtt": 2
+  },
+  "storage_bytes": {
+    "thermal_20261205T160056_ccca3bfe0b89.csv": 1074,
+    "thermal_20261205T160056_ccca3bfe0b89.hardware.jsonl.gz": 760,
+    "thermal_20261205T160056_ccca3bfe0b89.mqtt.jsonl.gz": 444,
+    "thermal_20261205T160056_ccca3bfe0b89.audit_manifest.json": 66667
+  }
+}

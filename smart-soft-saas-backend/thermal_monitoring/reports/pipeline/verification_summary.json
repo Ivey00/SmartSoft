@@ -1,0 +1,56 @@
+{
+  "shared_tests": {
+    "passed": 240,
+    "failed": 0,
+    "seconds": 406.58,
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest tests -q --basetemp=.cache/pytest"
+  },
+  "thermal_tests": {
+    "passed": 70,
+    "failed": 0,
+    "skipped": 0,
+    "junit": "thermal_tests.xml"
+  },
+  "legacy_loader_recheck": {
+    "passed": 33,
+    "failed": 0,
+    "combined_command_passed": 103
+  },
+  "browser_tests": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "seconds_approximately": 342,
+    "models_opt_in": "linear,mlp,cnn,lstm",
+    "tasks_opt_in": "co,nox,so2,o3",
+    "optional_remote_fonts_stubbed": true
+  },
+  "frontend_build": "TypeScript and Vite passed with --configLoader runner",
+  "pip_check": "No broken requirements found.",
+  "compileall": "passed",
+  "git_diff_check": "passed",
+  "notebook": {
+    "code_cells": 14,
+    "executed": 14,
+    "errors": 0
+  },
+  "raw_sha256": "7b19fb584b02b86b542d7c4e467ff79a522d080ca0ec8cee46cbb83f330eb9d1",
+  "model_reload_parity": [
+    "linear",
+    "mlp",
+    "cnn",
+    "lstm"
+  ],
+  "selected_on_validation": "cnn",
+  "live_validation": "LIVE_HARDWARE_DROPOUT_VERIFIED",
+  "live_physical_handover": "PENDING: reconnect MQTT broker and ESP32",
+  "limitations": [
+    "one session only",
+    "unrecorded placement",
+    "target range censoring",
+    "isolated spike missed",
+    "high held-out false-alarm rate"
+  ],
+  "no_new_six_hour_acquisition": true,
+  "no_commit_or_push": true
+}

@@ -1,0 +1,5 @@
+timestamp,elapsed_seconds,cpu_usage_pct,cpu_temperature_c,cpu_package_power_w,ram_usage_pct,temperature_c,humidity_pct,raw_humidity,sensor_status,validation_errors,sensor_age_ms,hardware_status
+2026-12-05T14:37:36.979Z,0.048852,13.6,62.0,13.9,48.0,,,,DISCONNECTED,[],,VALID
+2026-12-05T14:37:40.942Z,4.012103,12.8,52.8,9.3,48.2,43.4,,14.0,VALID,"[""HUMIDITY_INVALID""]",1631.2003000057302,VALID
+2026-12-05T14:37:42.951Z,6.020902,7.8,54.6,8.6,47.8,43.4,,14.0,VALID,"[""HUMIDITY_INVALID""]",1639.1883000032976,VALID
+2026-12-05T14:39:34.949Z,118.019007,1.7,45.5,4.1,47.6,41.2,,15.0,VALID,"[""HUMIDITY_INVALID""]",1638.6389999825042,VALID

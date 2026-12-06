@@ -18,7 +18,7 @@ class FaultInjection:
 def inject_fault(data: pd.DataFrame, *, column: str, fault_type: str, start: Any,
                  duration_hours: int = 1, magnitude: float = 1, station: str | None = None,
                  random_seed: int = 42, partition: str = "validation",
-                 allow_test_partition: bool = False) -> FaultInjection:
+                 allow_test_partition: bool = False, duration_seconds: float | None = None) -> FaultInjection:
     if fault_type not in {"spike", "offset", "drift", "frozen", "missing", "disconnection"}:
         raise ValueError("Unknown fault type.")
     if not isinstance(allow_test_partition, bool):
@@ -31,13 +31,16 @@ def inject_fault(data: pd.DataFrame, *, column: str, fault_type: str, start: Any
         raise ValueError("Explicit test injection requires a partition column labeled test.")
     if duration_hours < 1 or not isinstance(duration_hours,int) or not np.isfinite(magnitude):
         raise ValueError("Fault duration must be positive integer hours and magnitude finite.")
-    if fault_type == "drift" and duration_hours < 2: raise ValueError("Gradual drift needs at least two hours.")
+    if duration_seconds is not None and (not np.isfinite(duration_seconds) or duration_seconds <= 0):
+        raise ValueError('duration_seconds must be positive and finite.')
+    if fault_type == "drift" and duration_hours < 2 and duration_seconds is None: raise ValueError("Gradual drift needs at least two hours.")
     if not data.index.is_unique or not data.columns.is_unique: raise ValueError("Fault injection requires unique indices and columns.")
     if column not in data or 'timestamp' not in data or not pd.api.types.is_numeric_dtype(data[column]):
         raise ValueError("A numeric signal and timestamp column are required.")
     original=data.copy(deep=True); result=original.copy(deep=True)
     timestamp=pd.to_datetime(data.timestamp,errors='raise'); first=pd.Timestamp(start)
-    selected=timestamp.ge(first)&timestamp.lt(first+pd.Timedelta(hours=duration_hours))
+    duration=pd.Timedelta(seconds=duration_seconds) if duration_seconds is not None else pd.Timedelta(hours=duration_hours)
+    selected=timestamp.ge(first)&timestamp.lt(first+duration)
     if station is not None:
         if 'station' not in data: raise ValueError('Station selection requires station metadata.')
         selected &= data.station.eq(station)
@@ -59,8 +62,8 @@ def inject_fault(data: pd.DataFrame, *, column: str, fault_type: str, start: Any
         result.loc[chosen,column]+=magnitude
     elif fault_type=='offset': result.loc[selected,column]+=magnitude
     elif fault_type=='drift':
-        elapsed=(timestamp.loc[selected]-first)/pd.Timedelta(hours=1)
-        result.loc[selected,column]+=magnitude*elapsed/max(duration_hours-1,1)
+        elapsed=(timestamp.loc[selected]-first)/(duration if duration_seconds is not None else pd.Timedelta(hours=1))
+        result.loc[selected,column]+=magnitude*elapsed/(1 if duration_seconds is not None else max(duration_hours-1,1))
     elif fault_type=='frozen':
         past=data.loc[(timestamp<timestamp.loc[positions[0]]) & (data.station.eq(station) if station is not None else True),column].dropna()
         past=past.loc[np.isfinite(past)]
@@ -72,5 +75,6 @@ def inject_fault(data: pd.DataFrame, *, column: str, fault_type: str, start: Any
     selected=selected.rename('synthetic_fault_mask')
     return FaultInjection(result,original,selected,received,{
         'synthetic_injection':True,'not_environmental_ground_truth':True,'fault_type':fault_type,'column':column,
-        'station':station,'start':timestamp.loc[selected].min().isoformat(),'end_exclusive':(timestamp.loc[selected].max()+pd.Timedelta(hours=1)).isoformat(),
-        'affected_observations':int(selected.sum()),'magnitude':magnitude,'random_seed':random_seed,'partition':partition})
+        'station':station,'start':timestamp.loc[selected].min().isoformat(),'end_exclusive':(first+duration if duration_seconds is not None else timestamp.loc[selected].max()+pd.Timedelta(hours=1)).isoformat(),
+        'affected_observations':int(selected.sum()),'magnitude':magnitude,'random_seed':random_seed,'partition':partition,
+        'duration_seconds':duration.total_seconds()})

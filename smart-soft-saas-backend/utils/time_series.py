@@ -60,6 +60,7 @@ class IndexedSequenceDataset:
         target_column: str, *, dataset_id: str, partition_name: str = "unspecified",
         window_size: int = 24, stride: int = 1, prediction_horizon: int = 0,
         sampling_frequency: str = "1h", original_targets: pd.Series | None = None,
+        require_target: bool = True,
     ) -> None:
         TimeSeriesConfig(window_size=window_size, stride=stride, prediction_horizon=prediction_horizon, sampling_frequency=sampling_frequency)
         config = get_dataset_config(dataset_id)
@@ -136,7 +137,9 @@ class IndexedSequenceDataset:
             bounded_ends = np.minimum(ends, n - 1)
             bounded_targets = np.minimum(targets, n - 1)
             local_time = self.timestamp_array[first:first + n]
-            bad_link = np.r_[False, np.diff(local_time) != np.timedelta64(1, "h")]
+            differences = np.diff(local_time)
+            expected = pd.Timedelta(sampling_frequency).to_timedelta64()
+            bad_link = np.r_[False, np.abs(differences-expected) > np.timedelta64(1,'s') if dataset_id == 'thermal' else differences != expected]
             bad_link_prefix = np.cumsum(bad_link)
             bad_input = ~np.isfinite(self.feature_array[first:first + n]).all(axis=1)
             bad_input_prefix = np.r_[0, np.cumsum(bad_input)]
@@ -145,7 +148,7 @@ class IndexedSequenceDataset:
                 "target_outside_partition": complete & ~target_inside,
                 "temporal_gap": complete & target_inside & (bad_link_prefix[bounded_targets] - bad_link_prefix[starts] > 0),
                 "nonfinite_input_history": complete & (bad_input_prefix[bounded_ends + 1] - bad_input_prefix[starts] > 0),
-                "missing_or_nonfinite_target": target_inside & ~np.isfinite(self.target_array[first + bounded_targets]),
+                "missing_or_nonfinite_target": target_inside & ~np.isfinite(self.target_array[first + bounded_targets]) if require_target else np.zeros(len(starts),dtype=bool),
             }
             accepted = np.ones(len(starts), dtype=bool)
             exclusive = {}

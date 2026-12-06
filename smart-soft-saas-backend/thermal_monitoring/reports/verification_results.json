@@ -1,0 +1,25 @@
+{
+  "acquisition": {
+    "passed": 51,
+    "failed": 0,
+    "seconds": 0.95,
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest smart-soft-saas-backend\\thermal_monitoring\\tests -q --basetemp=.cache/pytest-thermal-optimization"
+  },
+  "shared": {
+    "passed": 240,
+    "failed": 0,
+    "seconds": 123.82,
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest tests -q --basetemp=.cache/pytest",
+    "initial_rerun_issue": "239 passed, 1 failed when a long temporary directory pushed an existing persistence-test path past the Windows path limit; shortening --basetemp resolved it without editing shared code."
+  },
+  "pip_check": "No broken requirements found.",
+  "automatic_completion": "COMPLETE, 60 rows, 120-second recording after subscription warmup",
+  "live_keyboard_interrupt": {
+    "status": "INTERRUPTED",
+    "session_id": "thermal_20261205T160056_ccca3bfe0b89",
+    "rows": 1,
+    "finalized_gzip_streams_verified": true
+  },
+  "previous_files_sha256_verified_unchanged": 17,
+  "six_hour_experiment_started": false
+}

@@ -1,0 +1,393 @@
+{
+  "final_session": {
+    "session_id": "thermal_20261205T153736_ff91a9288302",
+    "started_at": "2026-12-05T14:37:36.930Z",
+    "planned_duration_seconds": 120.0,
+    "interval_seconds": 2.0,
+    "theoretical_rows": 60,
+    "completion_status": "COMPLETE",
+    "csv_path": "C:\\Users\\pc dell\\Documents\\MTI\\Smart Sensors\\Project-smart-sensors\\SmartSoft\\datasets\\thermal_monitoring\\raw\\thermal_20261205T153736_ff91a9288302.csv",
+    "configuration": {
+      "mqtt_host": "localhost",
+      "mqtt_port": 1883,
+      "mqtt_topic": "smartsoft/sensors/dht11",
+      "hardware_url": "http://localhost:8085/data.json",
+      "http_timeout_seconds": 1.0,
+      "duration_seconds": 120.0,
+      "interval_seconds": 2.0,
+      "freshness_seconds": 5.0,
+      "reconnect_min_seconds": 1,
+      "reconnect_max_seconds": 30,
+      "output_directory": "C:\\Users\\pc dell\\Documents\\MTI\\Smart Sensors\\Project-smart-sensors\\SmartSoft\\datasets\\thermal_monitoring\\raw",
+      "temperature_min": 0.0,
+      "temperature_max": 50.0,
+      "humidity_min": 20.0,
+      "humidity_max": 90.0
+    },
+    "roles": {
+      "independent_features": [
+        "cpu_usage_pct",
+        "cpu_temperature_c",
+        "cpu_package_power_w",
+        "cpu_cores_power_w",
+        "cpu_platform_power_w",
+        "cpu_frequency_mhz",
+        "cpu_voltage_v",
+        "gpu_usage_pct",
+        "gpu_temperature_c",
+        "ram_usage_pct",
+        "fan_speed_rpm",
+        "storage_temperature_c"
+      ],
+      "target": "temperature_c",
+      "auxiliary_only": [
+        "humidity_pct"
+      ],
+      "other_columns": "timing, provenance, raw values and quality flags"
+    },
+    "synchronization_definition": "Row cutoff is hardware request completion. Select latest MQTT reception <= cutoff; age is monotonic. Delta is HTTP completion UTC minus MQTT reception UTC, not physical measurement simultaneity.",
+    "limits": "No device UTC; HTTP cache age unknown. DHT11 cannot establish true exhaust-air temperature without placement/calibration validation.",
+    "ended_at": "2026-12-05T14:39:36.933Z",
+    "actual_duration_seconds": 120.00252770000952,
+    "error": null,
+    "sensor_mapping": {
+      "cpu_usage_pct": {
+        "sensor_ids": [
+          "/intelcpu/0/load/0"
+        ],
+        "candidates": [
+          "/intelcpu/0/load/0"
+        ],
+        "ambiguous": false,
+        "aggregation": "single",
+        "unit": "%",
+        "fallback": "psutil.cpu_percent",
+        "source": "LibreHardwareMonitor",
+        "available_at_discovery": true
+      },
+      "cpu_temperature_c": {
+        "sensor_ids": [
+          "/intelcpu/0/temperature/1"
+        ],
+        "candidates": [
+          "/intelcpu/0/temperature/1"
+        ],
+        "ambiguous": false,
+        "aggregation": "single",
+        "unit": "C",
+        "fallback": null,
+        "source": "LibreHardwareMonitor",
+        "available_at_discovery": true
+      },
+      "cpu_package_power_w": {
+        "sensor_ids": [
+          "/intelcpu/0/power/0"
+        ],
+        "candidates": [
+          "/intelcpu/0/power/0"
+        ],
+        "ambiguous": false,
+        "aggregation": "single",
+        "unit": "W",
+        "fallback": null,
+        "source": "LibreHardwareMonitor",
+        "available_at_discovery": true
+      },
+      "cpu_cores_power_w": {
+        "sensor_ids": [
+          "/intelcpu/0/power/1"
+        ],
+        "candidates": [
+          "/intelcpu/0/power/1"
+        ],
+        "ambiguous": false,
+        "aggregation": "single",
+        "unit": "W",
+        "fallback": null,
+        "source": "LibreHardwareMonitor",
+        "available_at_discovery": true
+      },
+      "cpu_platform_power_w": {
+        "sensor_ids": [
+          "/intelcpu/0/power/4"
+        ],
+        "candidates": [
+          "/intelcpu/0/power/4"
+        ],
+        "ambiguous": false,
+        "aggregation": "single",
+        "unit": "W",
+        "fallback": null,
+        "source": "LibreHardwareMonitor",
+        "available_at_discovery": true
+      },
+      "cpu_frequency_mhz": {
+        "sensor_ids": [
+          "/intelcpu/0/clock/1",
+          "/intelcpu/0/clock/2",
+          "/intelcpu/0/clock/3",
+          "/intelcpu/0/clock/4",
+          "/intelcpu/0/clock/5",
+          "/intelcpu/0/clock/6",
+          "/intelcpu/0/clock/7",
+          "/intelcpu/0/clock/8",
+          "/intelcpu/0/clock/9",
+          "/intelcpu/0/clock/10"
+        ],
+        "candidates": [
+          "/intelcpu/0/clock/1",
+          "/intelcpu/0/clock/2",
+          "/intelcpu/0/clock/3",
+          "/intelcpu/0/clock/4",
+          "/intelcpu/0/clock/5",
+          "/intelcpu/0/clock/6",
+          "/intelcpu/0/clock/7",
+          "/intelcpu/0/clock/8",
+          "/intelcpu/0/clock/9",
+          "/intelcpu/0/clock/10"
+        ],
+        "ambiguous": false,
+        "aggregation": "mean",
+        "unit": "MHz",
+        "fallback": "psutil.cpu_freq",
+        "source": "LibreHardwareMonitor",
+        "available_at_discovery": true
+      },
+      "cpu_voltage_v": {
+        "sensor_ids": [
+          "/intelcpu/0/voltage/0"
+        ],
+        "candidates": [
+          "/intelcpu/0/voltage/0"
+        ],
+        "ambiguous": false,
+        "aggregation": "single",
+        "unit": "V",
+        "fallback": null,
+        "source": "LibreHardwareMonitor",
+        "available_at_discovery": true
+      },
+      "gpu_usage_pct": {
+        "sensor_ids": [
+          "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_46A8%26SUBSYS_0B041028%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/7"
+        ],
+        "candidates": [
+          "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_46A8%26SUBSYS_0B041028%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/7"
+        ],
+        "ambiguous": false,
+        "aggregation": "single",
+        "unit": "%",
+        "fallback": null,
+        "source": "LibreHardwareMonitor",
+        "available_at_discovery": true
+      },
+      "gpu_temperature_c": {
+        "sensor_ids": [],
+        "candidates": [],
+        "ambiguous": false,
+        "aggregation": "single",
+        "unit": "C",
+        "fallback": null,
+        "source": null,
+        "available_at_discovery": false
+      },
+      "ram_usage_pct": {
+        "sensor_ids": [
+          "/ram/load/0"
+        ],
+        "candidates": [
+          "/ram/load/0"
+        ],
+        "ambiguous": false,
+        "aggregation": "single",
+        "unit": "%",
+        "fallback": "psutil.virtual_memory",
+        "source": "LibreHardwareMonitor",
+        "available_at_discovery": true
+      },
+      "fan_speed_rpm": {
+        "sensor_ids": [],
+        "candidates": [],
+        "ambiguous": false,
+        "aggregation": "single",
+        "unit": "RPM",
+        "fallback": null,
+        "source": null,
+        "available_at_discovery": false
+      },
+      "storage_temperature_c": {
+        "sensor_ids": [
+          "/nvme/0/temperature/0"
+        ],
+        "candidates": [
+          "/nvme/0/temperature/0"
+        ],
+        "ambiguous": false,
+        "aggregation": "single",
+        "unit": "C",
+        "fallback": null,
+        "source": "LibreHardwareMonitor",
+        "available_at_discovery": true
+      }
+    },
+    "feature_availability": {
+      "cpu_usage_pct": 60,
+      "cpu_temperature_c": 60,
+      "cpu_package_power_w": 60,
+      "cpu_cores_power_w": 60,
+      "cpu_platform_power_w": 60,
+      "cpu_frequency_mhz": 60,
+      "cpu_voltage_v": 60,
+      "gpu_usage_pct": 60,
+      "gpu_temperature_c": 0,
+      "ram_usage_pct": 60,
+      "fan_speed_rpm": 0,
+      "storage_temperature_c": 60
+    },
+    "mqtt": {
+      "received": 59,
+      "invalid": 59,
+      "duplicates": 0,
+      "restarts": 0,
+      "interruptions": 0
+    },
+    "mqtt_interruptions": 0,
+    "http_interruptions": 0,
+    "http_failed_requests": 0,
+    "total_rows": 60,
+    "valid_target_measurements": 58,
+    "missing_target_rows": 2,
+    "missing_humidity_rows": 60,
+    "status_counts": {
+      "VALID": 58,
+      "MISSING": 0,
+      "STALE": 0,
+      "DUPLICATE": 0,
+      "INVALID": 0,
+      "DISCONNECTED": 2
+    },
+    "feature_available_rows": {
+      "cpu_usage_pct": 60,
+      "cpu_temperature_c": 60,
+      "cpu_package_power_w": 60,
+      "cpu_cores_power_w": 60,
+      "cpu_platform_power_w": 60,
+      "cpu_frequency_mhz": 60,
+      "cpu_voltage_v": 60,
+      "gpu_usage_pct": 60,
+      "gpu_temperature_c": 0,
+      "ram_usage_pct": 60,
+      "fan_speed_rpm": 0,
+      "storage_temperature_c": 60
+    },
+    "feature_missing_rows": {
+      "cpu_usage_pct": 0,
+      "cpu_temperature_c": 0,
+      "cpu_package_power_w": 0,
+      "cpu_cores_power_w": 0,
+      "cpu_platform_power_w": 0,
+      "cpu_frequency_mhz": 0,
+      "cpu_voltage_v": 0,
+      "gpu_usage_pct": 0,
+      "gpu_temperature_c": 60,
+      "ram_usage_pct": 0,
+      "fan_speed_rpm": 60,
+      "storage_temperature_c": 0
+    },
+    "feature_sources": {
+      "cpu_usage_pct:LibreHardwareMonitor": 60,
+      "cpu_temperature_c:LibreHardwareMonitor": 60,
+      "cpu_package_power_w:LibreHardwareMonitor": 60,
+      "cpu_cores_power_w:LibreHardwareMonitor": 60,
+      "cpu_platform_power_w:LibreHardwareMonitor": 60,
+      "cpu_frequency_mhz:LibreHardwareMonitor": 60,
+      "cpu_voltage_v:LibreHardwareMonitor": 60,
+      "gpu_usage_pct:LibreHardwareMonitor": 60,
+      "ram_usage_pct:LibreHardwareMonitor": 60,
+      "storage_temperature_c:LibreHardwareMonitor": 60
+    },
+    "synchronization_delta_ms": {
+      "count": 58,
+      "min": 1589.0,
+      "mean": 1632.5172413793102,
+      "max": 1642.0
+    },
+    "sensor_age_ms": {
+      "count": 58,
+      "min": 1588.7972000055015,
+      "mean": 1632.5826224141376,
+      "max": 1641.6147999989334
+    },
+    "clock_adjustment_ms": {
+      "count": 60,
+      "min": -0.1863610523287207,
+      "mean": 0.3322562765485297,
+      "max": 0.7970809238031507
+    },
+    "timestamp_inconsistencies": 0,
+    "skipped_ticks": 0,
+    "deadline_overruns": 0
+  },
+  "software": {
+    "python": "3.13.18",
+    "paho-mqtt": "2.2.0",
+    "requests": "2.34.2",
+    "psutil": "7.2.2",
+    "PyYAML": "6.0.4"
+  },
+  "verification": {
+    "acquisition_tests_passed": 46,
+    "shared_tests_passed": 240,
+    "default_collection_test_count": 286,
+    "pip_check": "No broken requirements found.",
+    "raw_csv_rows": 60,
+    "journal_messages": 59,
+    "example_rows_exported": 4,
+    "optional_missing_fields_verified": true,
+    "humidity_does_not_block_target_verified": true
+  },
+  "sessions": [
+    {
+      "session_id": "thermal_20261205T153242_6692df871033",
+      "completion_status": "COMPLETE",
+      "total_rows": 60,
+      "valid_target_measurements": 58,
+      "status_counts": {
+        "VALID": 58,
+        "MISSING": 0,
+        "STALE": 0,
+        "DUPLICATE": 0,
+        "INVALID": 0,
+        "DISCONNECTED": 2
+      }
+    },
+    {
+      "session_id": "thermal_20261205T153544_9fad11844d83",
+      "completion_status": "COMPLETE",
+      "total_rows": 60,
+      "valid_target_measurements": 0,
+      "status_counts": {
+        "VALID": 0,
+        "MISSING": 0,
+        "STALE": 0,
+        "DUPLICATE": 0,
+        "INVALID": 58,
+        "DISCONNECTED": 2
+      }
+    },
+    {
+      "session_id": "thermal_20261205T153736_ff91a9288302",
+      "completion_status": "COMPLETE",
+      "total_rows": 60,
+      "valid_target_measurements": 58,
+      "status_counts": {
+        "VALID": 58,
+        "MISSING": 0,
+        "STALE": 0,
+        "DUPLICATE": 0,
+        "INVALID": 0,
+        "DISCONNECTED": 2
+      }
+    }
+  ]
+}

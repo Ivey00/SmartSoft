@@ -1,0 +1,24 @@
+{
+  "executed": true,
+  "raw_sha256_before": "7b19fb584b02b86b542d7c4e467ff79a522d080ca0ec8cee46cbb83f330eb9d1",
+  "raw_sha256_after": "7b19fb584b02b86b542d7c4e467ff79a522d080ca0ec8cee46cbb83f330eb9d1",
+  "models_trained": [
+    "linear",
+    "mlp",
+    "cnn",
+    "lstm"
+  ],
+  "selected_on_validation": "cnn",
+  "fault_types": [
+    "spike",
+    "offset",
+    "drift",
+    "frozen",
+    "missing",
+    "disconnection"
+  ],
+  "reload_parity_all_models": true,
+  "offline_dropout_verified": true,
+  "hardware_unavailability_verified": true,
+  "single_session_generalization_not_established": true
+}
