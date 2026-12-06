@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "archive_sha256": "b99d85c422630d5bd3730910f37134659b846a1c4510d236ccca938516e619a8",
+  "archive_bytes": 213614562,
+  "parts": [
+    {
+      "name": "assets-b99d85c42263.part001",
+      "bytes": 41943040,
+      "sha256": "021ad3795d543c3dfb5f41d8b7bab3619b593cd0a4270156917d435495c4569f"
+    },
+    {
+      "name": "assets-b99d85c42263.part002",
+      "bytes": 41943040,
+      "sha256": "45dce05a7d1aa5c4659bae4e2ab76c54b3f07a260d5874df1898328c06ee1ad5"
+    },
+    {
+      "name": "assets-b99d85c42263.part003",
+      "bytes": 41943040,
+      "sha256": "fd3757c527c7baab78eb28ed139bfd4b13021e83c326e2bdbf38f61532ed8422"
+    },
+    {
+      "name": "assets-b99d85c42263.part004",
+      "bytes": 41943040,
+      "sha256": "dd44f1bae964e0a74a72bbb9d4dbf04e5f0aecd55472e9b14e045c66305e4118"
+    },
+    {
+      "name": "assets-b99d85c42263.part005",
+      "bytes": 41943040,
+      "sha256": "3efbb71cf1e9331f8a2e0af773743e2a0126df101f29f8dea5858fc96f4154f0"
+    },
+    {
+      "name": "assets-b99d85c42263.part006",
+      "bytes": 3899362,
+      "sha256": "f8b69663b3627e3f7b95a12a4f95c91edccb39dfa5756d260abc04c5643a3086"
+    }
+  ],
+  "models": [
+    {
+      "dataset": "co",
+      "family": "cnn",
+      "run": "smart-soft-saas-backend/smart-sensors-models/CNN/results/co/20261203T202056-e2fb48020315"
+    },
+    {
+      "dataset": "co2",
+      "family": "cnn",
+      "run": "smart-soft-saas-backend/smart-sensors-models/CNN/results/co2/20261204T002804-ada8beebd4df"
+    },
+    {
+      "dataset": "co2_esp32",
+      "family": "cnn",
+      "run": "smart-soft-saas-backend/smart-sensors-models/CNN/results/co2_esp32/20261204T002938-77552622b050"
+    },
+    {
+      "dataset": "nox",
+      "family": "cnn",
+      "run": "smart-soft-saas-backend/smart-sensors-models/CNN/results/nox/20261203T202116-81bdc3c682e4"
+    },
+    {
+      "dataset": "o3",
+      "family": "cnn",
+      "run": "smart-soft-saas-backend/smart-sensors-models/CNN/results/o3/20261203T202804-47cdc69055c7"
+    },
+    {
+      "dataset": "so2",
+      "family": "cnn",
+      "run": "smart-soft-saas-backend/smart-sensors-models/CNN/results/so2/20261203T202223-e2c4ad51781f"
+    },
+    {
+      "dataset": "co",
+      "family": "linear",
+      "run": "smart-soft-saas-backend/smart-sensors-models/LINEAR-REGRESSION/results/co/20261203T201428-66e1405dd2b4"
+    },
+    {
+      "dataset": "co2",
+      "family": "linear",
+      "run": "smart-soft-saas-backend/smart-sensors-models/LINEAR-REGRESSION/results/co2/20261204T002745-29cfb2172799"
+    },
+    {
+      "dataset": "co2_esp32",
+      "family": "linear",
+      "run": "smart-soft-saas-backend/smart-sensors-models/LINEAR-REGRESSION/results/co2_esp32/20261204T002859-e685c8b72c43"
+    },
+    {
+      "dataset": "nox",
+      "family": "linear",
+      "run": "smart-soft-saas-backend/smart-sensors-models/LINEAR-REGRESSION/results/nox/20261203T201445-d08960bbe6af"
+    },
+    {
+      "dataset": "o3",
+      "family": "linear",
+      "run": "smart-soft-saas-backend/smart-sensors-models/LINEAR-REGRESSION/results/o3/20261203T201659-351e76535a8b"
+    },
+    {
+      "dataset": "so2",
+      "family": "linear",
+      "run": "smart-soft-saas-backend/smart-sensors-models/LINEAR-REGRESSION/results/so2/20261203T201524-f395013db422"
+    },
+    {
+      "dataset": "co",
+      "family": "lstm",
+      "run": "smart-soft-saas-backend/smart-sensors-models/LSTM/results/co/20261201T161106-b7153127f70e"
+    },
+    {
+      "dataset": "co2",
+      "family": "lstm",
+      "run": "smart-soft-saas-backend/smart-sensors-models/LSTM/results/co2/20261204T002828-8196cf8df6c6"
+    },
+    {
+      "dataset": "co2_esp32",
+      "family": "lstm",
+      "run": "smart-soft-saas-backend/smart-sensors-models/LSTM/results/co2_esp32/20261204T003003-1713ad4a4bfe"
+    },
+    {
+      "dataset": "nox",
+      "family": "lstm",
+      "run": "smart-soft-saas-backend/smart-sensors-models/LSTM/results/nox/20261201T161118-7e2d6810dd95"
+    },
+    {
+      "dataset": "o3",
+      "family": "lstm",
+      "run": "smart-soft-saas-backend/smart-sensors-models/LSTM/results/o3/20261201T165728-327dbd49029e"
+    },
+    {
+      "dataset": "so2",
+      "family": "lstm",
+      "run": "smart-soft-saas-backend/smart-sensors-models/LSTM/results/so2/20261201T161209-3fa401ac1817"
+    },
+    {
+      "dataset": "co",
+      "family": "mlp",
+      "run": "smart-soft-saas-backend/smart-sensors-models/MLP/results/co/20261203T200803-6c52184583b6"
+    },
+    {
+      "dataset": "co2",
+      "family": "mlp",
+      "run": "smart-soft-saas-backend/smart-sensors-models/MLP/results/co2/20261204T002434-ca6e55d7acf3"
+    },
+    {
+      "dataset": "co2_esp32",
+      "family": "mlp",
+      "run": "smart-soft-saas-backend/smart-sensors-models/MLP/results/co2_esp32/20261204T002917-f4f3be063ef2"
+    },
+    {
+      "dataset": "nox",
+      "family": "mlp",
+      "run": "smart-soft-saas-backend/smart-sensors-models/MLP/results/nox/20261203T201042-bf8950dd800b"
+    },
+    {
+      "dataset": "o3",
+      "family": "mlp",
+      "run": "smart-soft-saas-backend/smart-sensors-models/MLP/results/o3/20261203T201302-72906ca79fd1"
+    },
+    {
+      "dataset": "so2",
+      "family": "mlp",
+      "run": "smart-soft-saas-backend/smart-sensors-models/MLP/results/so2/20261203T201121-6b99fdcaf386"
+    },
+    {
+      "dataset": "thermal",
+      "family": "linear",
+      "run": "smart-soft-saas-backend/thermal_monitoring/artifacts/LINEAR-REGRESSION/results/thermal/20261205T222659-2b0f04122133"
+    },
+    {
+      "dataset": "thermal",
+      "family": "mlp",
+      "run": "smart-soft-saas-backend/thermal_monitoring/artifacts/MLP/results/thermal/20261205T222701-0806550b60ee"
+    },
+    {
+      "dataset": "thermal",
+      "family": "cnn",
+      "run": "smart-soft-saas-backend/thermal_monitoring/artifacts/CNN/results/thermal/20261205T222704-8c793ac49852"
+    },
+    {
+      "dataset": "thermal",
+      "family": "lstm",
+      "run": "smart-soft-saas-backend/thermal_monitoring/artifacts/LSTM/results/thermal/20261205T222707-923ea2a23d7c"
+    }
+  ],
+  "files": 1059,
+  "uncompressed_bytes": 534367522,
+  "stage": "deployment/staging/export-6e10454787"
+}
