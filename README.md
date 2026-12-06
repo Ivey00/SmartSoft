@@ -2,6 +2,13 @@
 
 SmartSoft provides a React dashboard and Python API for trained Linear Regression, MLP, LSTM and 1D CNN soft sensors, historical CO, NOx, SO2, O3 and CO2 datasets, scientific evaluation, replay and sensor fault simulation. The recorded thermal experiment has four additional fitted models. Local development also supports opt-in hardware telemetry and ESP32/DHT11 acquisition. The professor's `projet_soft_sensor` remains read-only.
 
+## Live application and demo video
+
+- **Live production app:** [Open SmartSoft](https://smartsoft-uv8u.onrender.com/)
+- **Demo video:** [Watch the walkthrough with spontaneous explanations](https://drive.google.com/file/d/1V4vIFwAb_NKe7fL91xU7fHspdPvNVbR3/view?usp=sharing)
+
+The deployed application demonstrates trained models, recorded datasets, performance comparisons, replay and fault simulations. Real-time PC monitoring and live ESP32/DHT11 acquisition are available in local development only.
+
 ## Windows environment
 
 The working `.venv` uses Python 3.13.18. All declared requirements have been installed and imported, including PyTorch. The verified installation is CPU-only; CUDA is unavailable. `requirements-lock.txt` records the resolved Windows environment. It is an environment snapshot, not a guarantee of identical wheels on another OS/Python version.
