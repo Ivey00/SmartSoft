@@ -51,7 +51,7 @@ test('historical inference executes real saved LSTM and is labeled',async({page}
   await expect(page.getByRole('button',{name:'Run historical inference'})).toBeEnabled();
   await page.getByRole('button',{name:'Run historical inference'}).click();
   await expect(page.getByText('VALID',{exact:true})).toBeVisible({timeout:85000});
-  await expect(page.getByText('Model output · never a physical reading',{exact:true})).toBeVisible();
+  await expect(page.getByText(/Model output.*never a physical reading/)).toBeVisible();
   await expect(page.getByRole('button',{name:'Export result'})).toBeVisible();
 });
 

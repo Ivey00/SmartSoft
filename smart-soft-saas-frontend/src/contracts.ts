@@ -32,6 +32,8 @@ export interface DeviceConnectivity {
 export interface EdgeDevice { id: string; name: string; state: 'CONNECTED' | 'DISCONNECTED'; last_message: string | null; topics: string[] }
 export interface Alert { id: string; level: 'info' | 'warning' | 'critical'; message: string; source: 'dataset' | 'model' | 'hardware'; timestamp: string | null }
 export interface Catalog {
+  environment?:'development'|'production';
+  capabilities?:{local_hardware:boolean;recorded_replay:boolean;model_inference:boolean};
   co2_summary?: { profiles: Record<string, { selected_by_validation: { model_id:string; validation:EvaluationMetrics;test:EvaluationMetrics }; baselines: { metrics:Record<string, Record<string, EvaluationMetrics>> } }> } | null;
   version: string; mode: string; python: string; source_count: number; datasets: Dataset[];
   runs: ModelRun[]; models: ModelInfo[];

@@ -1,4 +1,10 @@
 # Python bytecode, packaging, and local environments
+deployment/staging/
+deployment/bundle/
+deployment/reports/
+deployment/build-context/
+smart-soft-saas-frontend/dist-production/
+smart-soft-saas-frontend/dist-development/
 __pycache__/
 *.py[cod]
 *$py.class
@@ -71,6 +77,8 @@ node_modules/
 .npm/
 .npm-cache/
 test-results/
+test-results-production/
+test-results-recheck/
 playwright-report/
 .yarn/cache/
 .pnp.*
@@ -89,6 +97,7 @@ pnpm-debug.log*
 .env.*
 !.env.example
 !.env.sample
+!deployment/.env.production.example
 .DS_Store
 Thumbs.db
 Desktop.ini

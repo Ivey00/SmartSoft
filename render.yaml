@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: smartsoft
+    runtime: docker
+    # Paid plan: review the benchmark report and pricing before creating this service.
+    plan: 1c-2g
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: 'off'
+    healthCheckPath: /api/health
+    envVars:
+      - key: SMARTSOFT_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: OMP_NUM_THREADS
+        value: "2"
+      - key: OPENBLAS_NUM_THREADS
+        value: "2"
+      - key: MKL_NUM_THREADS
+        value: "2"

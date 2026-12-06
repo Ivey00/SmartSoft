@@ -10,11 +10,12 @@ import torch
 
 HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
-os.environ['MPLCONFIGDIR'] = str(HERE / '.cache' / 'matplotlib')
-# Initialize Matplotlib before the shared plotting helper supplies its default cache.
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
+if os.environ.get('SMARTSOFT_ENV','development') != 'production':
+    os.environ['MPLCONFIGDIR'] = str(HERE / '.cache' / 'matplotlib')
+    # Plotting belongs to local analysis/training, never production inference.
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
 ROOT = next(p for p in HERE.parents if (p / 'configs/shared_benchmark.json').is_file())
 sys.path.insert(0, str(ROOT / 'smart-soft-saas-backend'))
 from utils.config import TimeSeriesConfig

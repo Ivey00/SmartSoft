@@ -1,0 +1,250 @@
+{
+  "results": [
+    {
+      "dataset": "co",
+      "family": "cnn",
+      "payload": {
+        "run_id": "20261203T202056-e2fb48020315",
+        "timestamp": "2005-04-04 14:00:00"
+      },
+      "prediction": 1.7001019716262817
+    },
+    {
+      "dataset": "co2",
+      "family": "cnn",
+      "payload": {
+        "run_id": "20261204T002804-ada8beebd4df",
+        "timestamp": "2025-01-01 00:00:00"
+      },
+      "prediction": 1251.2855021889845
+    },
+    {
+      "dataset": "co2_esp32",
+      "family": "cnn",
+      "payload": {
+        "run_id": "20261204T002938-77552622b050",
+        "timestamp": "2025-01-01 00:00:00"
+      },
+      "prediction": 1346.4066716038074
+    },
+    {
+      "dataset": "nox",
+      "family": "cnn",
+      "payload": {
+        "run_id": "20261203T202116-81bdc3c682e4",
+        "timestamp": "2005-04-04 14:00:00"
+      },
+      "prediction": 112.2715835571289
+    },
+    {
+      "dataset": "o3",
+      "family": "cnn",
+      "payload": {
+        "run_id": "20261203T202804-47cdc69055c7",
+        "timestamp": "2017-02-28 23:00:00",
+        "station": "Wanshouxigong"
+      },
+      "prediction": 48.52102279663086
+    },
+    {
+      "dataset": "so2",
+      "family": "cnn",
+      "payload": {
+        "run_id": "20261203T202223-e2c4ad51781f",
+        "timestamp": "2017-02-28 23:00:00",
+        "station": "Wanshouxigong"
+      },
+      "prediction": 12.24204158782959
+    },
+    {
+      "dataset": "co",
+      "family": "linear",
+      "payload": {
+        "run_id": "20261203T201428-66e1405dd2b4",
+        "timestamp": "2005-04-04 14:00:00"
+      },
+      "prediction": 1.3910309475805582
+    },
+    {
+      "dataset": "co2",
+      "family": "linear",
+      "payload": {
+        "run_id": "20261204T002745-29cfb2172799",
+        "timestamp": "2025-01-01 00:00:00"
+      },
+      "prediction": 1215.2810801247037
+    },
+    {
+      "dataset": "co2_esp32",
+      "family": "linear",
+      "payload": {
+        "run_id": "20261204T002859-e685c8b72c43",
+        "timestamp": "2025-01-01 00:00:00"
+      },
+      "prediction": 1180.7402909359512
+    },
+    {
+      "dataset": "nox",
+      "family": "linear",
+      "payload": {
+        "run_id": "20261203T201445-d08960bbe6af",
+        "timestamp": "2005-04-04 14:00:00"
+      },
+      "prediction": 322.4933504050409
+    },
+    {
+      "dataset": "o3",
+      "family": "linear",
+      "payload": {
+        "run_id": "20261203T201659-351e76535a8b",
+        "timestamp": "2017-02-28 23:00:00",
+        "station": "Wanshouxigong"
+      },
+      "prediction": 44.297962336691
+    },
+    {
+      "dataset": "so2",
+      "family": "linear",
+      "payload": {
+        "run_id": "20261203T201524-f395013db422",
+        "timestamp": "2017-02-28 23:00:00",
+        "station": "Wanshouxigong"
+      },
+      "prediction": 18.81425269932174
+    },
+    {
+      "dataset": "co",
+      "family": "lstm",
+      "payload": {
+        "run_id": "20261201T161106-b7153127f70e",
+        "timestamp": "2005-04-04 14:00:00"
+      },
+      "prediction": 1.837618112564087
+    },
+    {
+      "dataset": "co2",
+      "family": "lstm",
+      "payload": {
+        "run_id": "20261204T002828-8196cf8df6c6",
+        "timestamp": "2025-01-01 00:00:00"
+      },
+      "prediction": 1580.8730816787327
+    },
+    {
+      "dataset": "co2_esp32",
+      "family": "lstm",
+      "payload": {
+        "run_id": "20261204T003003-1713ad4a4bfe",
+        "timestamp": "2025-01-01 00:00:00"
+      },
+      "prediction": 1429.350438593067
+    },
+    {
+      "dataset": "nox",
+      "family": "lstm",
+      "payload": {
+        "run_id": "20261201T161118-7e2d6810dd95",
+        "timestamp": "2005-04-04 14:00:00"
+      },
+      "prediction": 121.00601196289062
+    },
+    {
+      "dataset": "o3",
+      "family": "lstm",
+      "payload": {
+        "run_id": "20261201T165728-327dbd49029e",
+        "timestamp": "2017-02-28 23:00:00",
+        "station": "Wanshouxigong"
+      },
+      "prediction": 46.04844284057617
+    },
+    {
+      "dataset": "so2",
+      "family": "lstm",
+      "payload": {
+        "run_id": "20261201T161209-3fa401ac1817",
+        "timestamp": "2017-02-28 23:00:00",
+        "station": "Wanshouxigong"
+      },
+      "prediction": 7.134373664855957
+    },
+    {
+      "dataset": "co",
+      "family": "mlp",
+      "payload": {
+        "run_id": "20261203T200803-6c52184583b6",
+        "timestamp": "2005-04-04 14:00:00"
+      },
+      "prediction": 1.4346767663955688
+    },
+    {
+      "dataset": "co2",
+      "family": "mlp",
+      "payload": {
+        "run_id": "20261204T002434-ca6e55d7acf3",
+        "timestamp": "2025-01-01 00:00:00"
+      },
+      "prediction": 1472.1756770191637
+    },
+    {
+      "dataset": "co2_esp32",
+      "family": "mlp",
+      "payload": {
+        "run_id": "20261204T002917-f4f3be063ef2",
+        "timestamp": "2025-01-01 00:00:00"
+      },
+      "prediction": 1366.1398972769969
+    },
+    {
+      "dataset": "nox",
+      "family": "mlp",
+      "payload": {
+        "run_id": "20261203T201042-bf8950dd800b",
+        "timestamp": "2005-04-04 14:00:00"
+      },
+      "prediction": 100.41019439697266
+    },
+    {
+      "dataset": "o3",
+      "family": "mlp",
+      "payload": {
+        "run_id": "20261203T201302-72906ca79fd1",
+        "timestamp": "2017-02-28 23:00:00",
+        "station": "Wanshouxigong"
+      },
+      "prediction": 58.342994689941406
+    },
+    {
+      "dataset": "so2",
+      "family": "mlp",
+      "payload": {
+        "run_id": "20261203T201121-6b99fdcaf386",
+        "timestamp": "2017-02-28 23:00:00",
+        "station": "Wanshouxigong"
+      },
+      "prediction": 11.380660057067871
+    },
+    {
+      "dataset": "thermal",
+      "family": "linear",
+      "prediction": 31.334079778104027
+    },
+    {
+      "dataset": "thermal",
+      "family": "mlp",
+      "prediction": 31.79632362257867
+    },
+    {
+      "dataset": "thermal",
+      "family": "cnn",
+      "prediction": 34.62445868708906
+    },
+    {
+      "dataset": "thermal",
+      "family": "lstm",
+      "prediction": 35.35587227499068
+    }
+  ],
+  "elapsed_seconds": 162.34025489998749,
+  "source": "actual recorded observations; no fitting"
+}

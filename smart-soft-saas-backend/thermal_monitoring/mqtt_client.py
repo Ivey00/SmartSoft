@@ -3,6 +3,7 @@ from collections import deque
 import logging
 import threading
 import time
+from app_environment import require_local_hardware
 import paho.mqtt.client as mqtt
 from .data_validator import parse_payload, utc_now
 
@@ -11,6 +12,7 @@ LOG = logging.getLogger(__name__)
 
 class SensorSubscriber:
     def __init__(self, config, monotonic=time.monotonic):
+        require_local_hardware()
         self.config = config
         self.monotonic = monotonic
         self.lock = threading.RLock()

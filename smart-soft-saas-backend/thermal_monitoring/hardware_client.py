@@ -2,12 +2,14 @@
 import requests
 import psutil
 import time
+from app_environment import require_local_hardware
 from .data_validator import number, utc_now
 from .sensor_mapping import FEATURES, discover, build_mapping, extract
 
 
 class HardwareClient:
     def __init__(self, config):
+        require_local_hardware()
         self.config = config
         self.session = requests.Session()
         self.mapping = build_mapping([])

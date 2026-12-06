@@ -8,6 +8,8 @@ import numpy as np
 import pandas as pd
 from utils.supervision import SensorSupervisor,SupervisionConfig,check_input_health
 from .pipeline import ARTIFACTS,CANDIDATE_FEATURES,SEQUENCE,load_bundle,infer_bundle,engineer_frame,load_data
+from app_environment import require_local_hardware, project_path
+from utils.config import PROJECT_ROOT, ASSET_ROOT
 
 
 class ThermalRuntime:
@@ -18,7 +20,7 @@ class ThermalRuntime:
             # Preserve the recorded validation recommendation; selection is a runtime override.
             if model != self.deployment['recommended']:
                 from utils.persistence import ExperimentRun
-                run=ExperimentRun(Path(self.deployment['runs'][model]))
+                run=ExperimentRun(project_path(self.deployment['runs'][model],ASSET_ROOT))
                 predictions=pd.read_csv(run.read_artifact('thermal_predictions'))
                 validation=predictions[predictions.partition.eq('validation')]
                 residual=(validation.actual-validation.predicted).dropna().to_numpy()
@@ -99,6 +101,7 @@ def replay(frame=None,limit=None,dropout=False,model=None):
 
 def live_loop(duration_seconds=60,callback=None,stop_event=None,model=None):
     """Independent two-second hardware deadline: never waits for MQTT to permit inference."""
+    require_local_hardware()
     from .configuration import load_config
     from .hardware_client import HardwareClient
     from .mqtt_client import SensorSubscriber

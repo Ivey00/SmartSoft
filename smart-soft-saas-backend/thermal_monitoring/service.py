@@ -5,7 +5,8 @@ from threading import Lock,Thread,Event
 import time
 import pandas as pd
 from .pipeline import ARTIFACTS,load_data,FAULTS
-from .runtime import replay,live_loop
+from .runtime import replay
+from app_environment import require_local_hardware
 from utils.fault_simulation import inject_fault
 
 _LOCK=Lock();_STOP=Event();_THREAD=None
@@ -60,10 +61,12 @@ def replay_payload(limit=600,fault=None,model=None):
 
 
 def live_status():
+    require_local_hardware()
     with _LOCK:return _LIVE|{'rows':list(_LIVE['rows'])}
 
 
 def control(action,model=None):
+    require_local_hardware()
     global _THREAD
     if action=='stop':
         _STOP.set()
@@ -90,3 +93,10 @@ def control(action,model=None):
         _STOP.clear();_LIVE.update(status='RUNNING',rows=[],error=None,active_model=model)
         _THREAD=Thread(target=worker,name='thermal-live-inference',daemon=True);_THREAD.start()
     return live_status()
+
+
+def live_loop(**kwargs):
+    """Lazy local-only transport import; no hardware initialization in production."""
+    require_local_hardware()
+    from .runtime import live_loop as run
+    return run(**kwargs)

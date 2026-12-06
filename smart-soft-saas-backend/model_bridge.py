@@ -12,10 +12,11 @@ import sys
 
 import numpy as np
 
-from utils.config import get_dataset_config
+from utils.config import PROJECT_ROOT, get_dataset_config
 from utils.persistence import DEFAULT_RESULTS_ROOT, MODEL_DIRECTORIES
 
 CLASSES = {'linear':'LinearSensor','cnn':'CNNInference','lstm':'LSTMPredictor','mlp':'MLPInference'}
+MODEL_CODE_ROOT=PROJECT_ROOT/'smart-soft-saas-backend/smart-sensors-models'
 PREPARATION_KEYS = ('preprocessing_feature_schema','preprocessing_metadata',
                     'preprocessing_preparation','preprocessing_scaler')
 
@@ -27,10 +28,10 @@ def inference_context_rows(manifest):
 
 
 def implementation_info(model_id):
-    folder = DEFAULT_RESULTS_ROOT / MODEL_DIRECTORIES[model_id]
+    folder = MODEL_CODE_ROOT / MODEL_DIRECTORIES[model_id]
     return {
         'implementation_available': (folder/'inference.py').is_file(),
-        'directory': folder.relative_to(DEFAULT_RESULTS_ROOT.parent.parent).as_posix(),
+        'directory': folder.relative_to(PROJECT_ROOT).as_posix(),
         'inference_class': CLASSES[model_id],
         'input_layout': {'linear':'(batch, window × features)', 'cnn':'(batch, features, window)',
                          'lstm':'(batch, window, features)', 'mlp':'(batch, window × features)'}[model_id],
@@ -69,7 +70,7 @@ def _load_file(name, path):
 @lru_cache(maxsize=4)
 def family_module(model_id):
     if model_id not in CLASSES: raise ValueError('Unsupported model family.')
-    directory = DEFAULT_RESULTS_ROOT / MODEL_DIRECTORIES[model_id]
+    directory = MODEL_CODE_ROOT / MODEL_DIRECTORIES[model_id]
     absent = object()
     saved = {key:sys.modules.get(key,absent) for key in ('model','config')}
     try:

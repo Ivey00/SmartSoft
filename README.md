@@ -1,6 +1,6 @@
-# SmartSoft shared backend foundation
+# SmartSoft research platform
 
-SmartSoft prepares identical same-hour soft-sensor data for Linear Regression, MLP, LSTM (Firdaous), and 1D CNN on CO, NOx, SO2, and O3. The shared foundation includes preparation, evaluation contracts, scientific displays, sensor supervision, and portable result persistence. **No model architecture, real training, real benchmark performance, frontend, API server, or device integration is implemented.** The professor's `projet_soft_sensor` remains read-only.
+SmartSoft provides a React dashboard and Python API for trained Linear Regression, MLP, LSTM and 1D CNN soft sensors, historical CO, NOx, SO2, O3 and CO2 datasets, scientific evaluation, replay and sensor fault simulation. The recorded thermal experiment has four additional fitted models. Local development also supports opt-in hardware telemetry and ESP32/DHT11 acquisition. The professor's `projet_soft_sensor` remains read-only.
 
 ## Windows environment
 
@@ -76,3 +76,8 @@ Read [shared utilities documentation](smart-soft-saas-backend/utils/README.md), 
 # CO₂ extension
 
 CO₂ is available as a fifth pollutant with separate Full-feature and ESP32-compatible profiles. See [the CO₂ workflow](docs/co2.md), [dataset audit](datasets/reports/co2/dataset_audit.md), and `datasets/reports/co2/` for real model results, scientific figures and the executed analysis notebook. Existing CO, NOx, SO₂ and O₃ runs are preserved. Live ESP32/MQTT data remain disconnected.
+## Local development and cloud demonstration
+
+SmartSoft now supports an explicit `development` / `production` mode. Local development retains PC hardware telemetry and opt-in ESP32/DHT11 MQTT acquisition. The production Docker build excludes their navigation, live controls, API routes, transport modules and background workers. It demonstrates saved model predictions, datasets, replay, fault simulations, metrics and recorded thermal experiments without physical hardware.
+
+See [Render deployment instructions](deployment/README.md) and the [production validation report](deployment/PRODUCTION_REPORT.md) for the architecture, commands, measured resources and manual deployment steps. Render Free failed the 512 MiB memory test; the prepared configuration selects the paid 2 GB plan, which must be reviewed before deployment. No commit, push or deployment has been performed automatically.

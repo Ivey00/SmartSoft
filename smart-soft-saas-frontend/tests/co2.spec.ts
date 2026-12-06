@@ -24,7 +24,9 @@ test('fifth pollutant and both genuine CO2 experimental profiles',async({page,re
     }
     if(profile==='co2'){
       await page.getByLabel('Inference endpoint').fill('2024-12-20T12:00');
+      const inference=page.waitForResponse(r=>r.url().endsWith('/api/inference')&&r.request().method()==='POST',{timeout:85000});
       await page.getByRole('button',{name:'Run historical inference'}).click();
+      expect((await inference).ok()).toBeTruthy();
       await expect(page.getByText('UNAVAILABLE',{exact:true})).toBeVisible();
     }
     // Earliest saved validation endpoint with complete inputs; shared by A/B.

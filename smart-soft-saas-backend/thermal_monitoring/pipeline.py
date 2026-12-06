@@ -14,7 +14,7 @@ import pandas as pd
 import torch
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import StandardScaler
-from utils.config import PROJECT_ROOT, get_dataset_config, FeatureEngineeringConfig, TimeSeriesConfig
+from utils.config import PROJECT_ROOT, ASSET_ROOT, get_dataset_config, FeatureEngineeringConfig, TimeSeriesConfig
 from utils.preprocessing import clean_dataset
 from utils.data_loader import load_dataset
 from utils.feature_engineering import FeatureEngineer
@@ -25,10 +25,11 @@ from utils.persistence import create_experiment, ExperimentRun
 from utils.supervision import SupervisionConfig, SensorSupervisor, evaluate_fault_events
 from utils.fault_simulation import inject_fault
 from .storage import CANDIDATE_FEATURES, write_json
+from app_environment import project_path
 
 MODULE=Path(__file__).resolve().parent
-ARTIFACTS=MODULE/'artifacts'
-REPORTS=MODULE/'reports'/'pipeline'
+ARTIFACTS=ASSET_ROOT/'smart-soft-saas-backend/thermal_monitoring/artifacts'
+REPORTS=ASSET_ROOT/'smart-soft-saas-backend/thermal_monitoring/reports/pipeline'
 SOURCE=get_dataset_config('thermal').source_path
 SEQUENCE=15
 FAULTS=('spike','offset','drift','frozen','missing','disconnection')
@@ -234,7 +235,7 @@ def load_bundle(directory=None):
     torch.set_num_threads(2)
     if directory is None:
         deployment=json.loads((ARTIFACTS/'deployment.json').read_text());directory=deployment['runs'][deployment['recommended']]
-    directory=Path(directory).resolve()
+    directory=project_path(directory,ASSET_ROOT)
     if not directory.is_relative_to(ARTIFACTS.resolve()):raise ValueError('Untrusted thermal model directory')
     run=ExperimentRun(directory);prep=run.load_joblib('preparation');family=run.manifest['model_id']
     if family=='linear':model=run.load_joblib('model')

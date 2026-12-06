@@ -15,13 +15,13 @@ import time
 import joblib
 import pandas as pd
 
-from .config import PROJECT_ROOT, get_dataset_config
+from .config import PROJECT_ROOT, ASSET_ROOT, get_dataset_config
 from .data_inspection import _json_safe
 from .metrics import hardware_info
 from .preprocessing_reports import _source_hashes
 from .result_schema import SCHEMA_VERSION, MODEL_DIRECTORIES, RUN_STATUSES, safe_component, safe_artifact_path, validate_manifest, validate_predictions, validate_history
 
-DEFAULT_RESULTS_ROOT = PROJECT_ROOT / "smart-soft-saas-backend" / "smart-sensors-models"
+DEFAULT_RESULTS_ROOT = ASSET_ROOT / "smart-soft-saas-backend" / "smart-sensors-models"
 
 
 def _task_source_hashes(dataset_id):

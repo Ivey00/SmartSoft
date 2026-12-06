@@ -12,6 +12,7 @@ import logging
 import math
 import time
 import uuid
+from app_environment import require_local_hardware
 from thermal_monitoring.configuration import load_config
 from thermal_monitoring.data_validator import utc_now
 from thermal_monitoring.dashboard import Dashboard
@@ -25,6 +26,7 @@ LOG = logging.getLogger(__name__)
 
 class Collector:
     def __init__(self, config, hardware=None, subscriber=None, clock=time.monotonic, sleep=time.sleep, dashboard=None):
+        require_local_hardware()
         self.config, self.clock, self.sleep = config, clock, sleep
         self.hardware = hardware or HardwareClient(config)
         self.subscriber = subscriber or SensorSubscriber(config)

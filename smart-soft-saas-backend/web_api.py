@@ -5,6 +5,7 @@ Run from the project root: .\.venv\Scripts\python.exe smart-soft-saas-backend\we
 from __future__ import annotations
 
 import argparse
+import os
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import hashlib
@@ -21,13 +22,14 @@ from urllib.parse import parse_qs, unquote, urlparse
 import numpy as np
 import pandas as pd
 
-from utils.config import PROJECT_ROOT, get_dataset_config
+from utils.config import PROJECT_ROOT, ASSET_ROOT, get_dataset_config
 from utils.data_loader import load_dataset
 from utils.persistence import DEFAULT_RESULTS_ROOT, MODEL_DIRECTORIES, ExperimentRun, read_predictions
 from model_bridge import create_predictor, implementation_info, inference_readiness, replay_history, inference_context_rows
+from app_environment import environment, is_production, capabilities
 
-FRONTEND = PROJECT_ROOT / 'smart-soft-saas-frontend' / 'dist'
-REPORTS = PROJECT_ROOT / 'datasets' / 'reports'
+FRONTEND = Path(os.environ.get('SMARTSOFT_FRONTEND_DIR',str(PROJECT_ROOT/'smart-soft-saas-frontend/dist'))).resolve()
+REPORTS = ASSET_ROOT / 'datasets' / 'reports'
 LABELS = {'co': 'CO', 'nox': 'NOx', 'so2': 'SO₂', 'o3': 'O₃','co2':'CO₂','co2_esp32':'CO₂'}
 MODEL_LABELS = {'linear': 'Linear Regression', 'cnn': 'CNN', 'lstm': 'LSTM', 'mlp': 'MLP'}
 INFERENCE_LOCK = Lock()
@@ -72,7 +74,7 @@ def comparison_group(manifest, metrics):
     return hashlib.sha256(json.dumps(signature,sort_keys=True).encode()).hexdigest()
 
 
-def inventory():
+def _scan_inventory():
     records = []
     warnings = []
     for file in sorted(DEFAULT_RESULTS_ROOT.glob('*/results/*/*/manifest.json')):
@@ -92,6 +94,16 @@ def inventory():
         except (ValueError,FileNotFoundError,OSError,KeyError) as exc:
             warnings.append({'path':file.relative_to(DEFAULT_RESULTS_ROOT).as_posix(),'message':str(exc)})
     return sorted(records,key=lambda r:r['created_at'],reverse=True), warnings
+
+
+@lru_cache(maxsize=1)
+def _production_inventory():
+    # Deployment assets are immutable and hash-verified on unpack/load.
+    return _scan_inventory()
+
+
+def inventory():
+    return _production_inventory() if is_production() else _scan_inventory()
 
 
 def runs():
@@ -136,7 +148,7 @@ def catalog():
             last_valid_timestamp=valid.timestamp.iloc[-1] if len(valid) else None,
             missing_target_pct=float(f[c.target_column].isna().mean()*100),
             trend=recent[['timestamp', c.target_column]].rename(columns={c.target_column:'value'}).to_dict('records')))
-    return dict(version='1.0.0', mode='historical', datasets=tasks, runs=records,
+    return dict(version='1.0.0', mode='historical', environment=environment(), capabilities=capabilities(), datasets=tasks, runs=records,
                 models=[{'id': k, 'label': v, **implementation_info(k),
                          'trained_tasks':sorted({r['dataset_id'] for r in records if r['model_id'] == k and not r['smoke'] and r['status']=='COMPLETED' and 'model_checkpoint' in r['artifact_paths']}),
                          'evaluated_tasks':sorted({r['dataset_id'] for r in records if r['model_id'] == k and not r['smoke'] and r['metrics']}),
@@ -339,6 +351,8 @@ class Handler(BaseHTTPRequestHandler):
             parsed = urlparse(self.path)
             path = unquote(parsed.path)
             q = parse_qs(parsed.query)
+            if is_production() and path in {'/api/thermal/live','/api/thermal/control','/connectivity'}:
+                return self.respond({'error':'Not found'},404)
             if path.startswith('/api/thermal/'):
                 from thermal_monitoring import service as thermal
                 if path == '/api/thermal/summary': return self.respond(thermal.summary())
@@ -391,8 +405,12 @@ class Handler(BaseHTTPRequestHandler):
             self.respond({'error':f'Backend operation failed: {type(exc).__name__}. See the local server log.'},500)
 
     def do_POST(self):
+        if is_production() and self.path == '/api/thermal/control':
+            return self.respond({'error':'Not found'},404)
         origin = self.headers.get('Origin')
         allowed_origins={f'http://{host}:{port}' for host in ('127.0.0.1','localhost') for port in (self.server.server_port,5173)}
+        if is_production():
+            allowed_origins={v.rstrip('/') for v in (os.environ.get('SMARTSOFT_PUBLIC_URL',''),os.environ.get('RENDER_EXTERNAL_URL','')) if v}
         if origin and origin not in allowed_origins:
             return self.respond({'error':'This local service accepts same-origin research clients only.'},403)
         if self.path not in {'/api/inference','/api/thermal/control'}: return self.respond({'error':'Unknown endpoint.'},404)
@@ -413,9 +431,10 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--port',type=int,default=8765)
+    parser.add_argument('--port',type=int,default=int(os.environ.get('PORT','10000' if is_production() else '8765')))
+    parser.add_argument('--host',default='0.0.0.0' if is_production() else '127.0.0.1')
     args = parser.parse_args()
-    server = ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
+    server = ThreadingHTTPServer((args.host,args.port),Handler)
     print(f'Smart Sensors local API and built frontend: http://127.0.0.1:{args.port}',flush=True)
     try: server.serve_forever()
     except KeyboardInterrupt: pass

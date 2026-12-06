@@ -3,9 +3,11 @@
 from dataclasses import dataclass
 from pathlib import Path
 import math
+import os
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DATASETS_DIR = PROJECT_ROOT / "datasets"
+ASSET_ROOT = Path(os.environ.get('SMARTSOFT_DATA_ROOT',str(PROJECT_ROOT))).resolve()
+DATASETS_DIR = ASSET_ROOT / "datasets"
 
 
 @dataclass(frozen=True)
